@@ -15,18 +15,16 @@ async function runEp(ep) {
     await S.startWorker('lama', 'lama-worker', '?csp=worker');
     await sleep(1500); res.memBaseline = S.baseline();
     const logStart = (await S.serverLog()).length; const t0 = Date.now();
-    const load = await S.call('lama', 'load', { ep, logLevel: 'verbose' }, 900000);
-    if (!load.ok) { res.error = { stage: 'load', ...load.error }; res.consoleTail = ((await S.call('lama', 'consoleLines')).result || {}).lines; return res; }
+    const load = await S.call('lama', 'load', { ep, logLevel: 'verbose', debug: !!process.env.ORTDEBUG }, 900000);
+    if (!load.ok) { res.error = { stage: 'load', ...load.error }; res.console = (await S.call('lama', 'consoleLines')).result; return res; }
     res.load = load.result; res.memAfterLoad = S.mem(t0, Date.now());
     const run = await S.call('lama', 'run', { image: IMAGE, reps: 4, returnOutput: true, returnInput: true }, 1800000);
-    if (!run.ok) { res.error = { stage: 'run', ...run.error }; res.consoleTail = ((await S.call('lama', 'consoleLines')).result || {}).lines; return res; }
+    if (!run.ok) { res.error = { stage: 'run', ...run.error }; res.console = (await S.call('lama', 'consoleLines')).result; return res; }
     const r = run.result; fs.mkdirSync(path.join(TMP, 'lama-' + ep), { recursive: true });
     fs.writeFileSync(path.join(TMP, 'lama-' + ep, 'out.f32'), Buffer.from(r.output, 'base64')); fs.writeFileSync(path.join(TMP, 'lama-input.rgba'), Buffer.from(r.input, 'base64')); fs.writeFileSync(path.join(TMP, 'lama-mask.f32'), Buffer.from(r.mask, 'base64'));
     delete r.output; delete r.input; delete r.mask; res.run = r;
     res.memPeakRun = S.mem(t0, Date.now());
-    const lines = ((await S.call('lama', 'consoleLines')).result || {}).lines || [];
-    res.ortLogLines = lines.filter((l) => /cpu|CPUExecutionProvider|not supported|fallback|assigned|Rerouting|partition|Warning|warn/i.test(l)).slice(0, 60);
-    res.ortLogCount = lines.length;
+    res.console = (await S.call('lama', 'consoleLines')).result;
     const d = await S.drain(); const slog = (await S.serverLog()).slice(logStart);
     res.server = { modelBytes: slog.filter((e) => e.path.startsWith('/models/') && e.status < 300).reduce((s, e) => s + e.bytes, 0), ranged: slog.filter((e) => e.range).length, notFound: slog.filter((e) => e.status >= 400).map((e) => e.path) };
     res.csp = { pageViolations: d.pageViolations, workerViolations: d.instLog.filter((x) => x.kind === 'csp-violation') };
@@ -59,3 +57,5 @@ function compare() {
   const cmp = compare(); writeLog('m0-lama-compare.json', cmp); console.log(JSON.stringify(cmp));
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });
+
+

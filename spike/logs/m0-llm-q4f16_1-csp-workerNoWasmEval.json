@@ -1,0 +1,167 @@
+{
+ "build": "q4f16_1",
+ "cspOnWorkerScript": "workerNoWasmEval",
+ "error": {
+  "stage": "load",
+  "message": "CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".",
+  "stack": ""
+ },
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:65459/app/"
+ },
+ "adapter": {
+  "f16": true,
+  "maxBuf": 2147483648,
+  "maxStorage": 2147483644
+ },
+ "memBaseline": {
+  "total_priv_MB": 0,
+  "total_ws_MB": 0,
+  "by_type_priv_MB": {},
+  "by_type_ws_MB": {},
+  "max_single_process_priv_MB": {},
+  "samples": 0
+ },
+ "drain": {
+  "lockLog": [
+   {
+    "type": "lock",
+    "who": "llm",
+    "api": "Cache.add",
+    "url": "http://127.0.0.1:65459/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+    "ok": true
+   },
+   {
+    "type": "lock",
+    "who": "llm",
+    "api": "Cache.add",
+    "url": "http://127.0.0.1:65459/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+    "ok": true
+   }
+  ],
+  "instLog": [
+   {
+    "type": "inst",
+    "who": "llm",
+    "kind": "csp-violation",
+    "detail": {
+     "directive": "script-src",
+     "blocked": "wasm-eval",
+     "sample": "",
+     "source": "http://127.0.0.1:65459/vendor/web-llm/index.js"
+    }
+   }
+  ],
+  "swLog": [
+   {
+    "type": "sw-seen",
+    "url": "http://127.0.0.1:65459/vendor/web-llm/index.js",
+    "path": "/vendor/web-llm/index.js",
+    "dest": "script",
+    "mode": "cors",
+    "method": "GET",
+    "range": null,
+    "clientId": "36f15e94-a3bb-4150-a055-9b939484b168",
+    "fromPage": false,
+    "allowed": true
+   },
+   {
+    "type": "sw-seen",
+    "url": "http://127.0.0.1:65459/app/workers/llm-worker.mjs?csp=workerNoWasmEval",
+    "path": "/app/workers/llm-worker.mjs",
+    "dest": "worker",
+    "mode": "same-origin",
+    "method": "GET",
+    "range": null,
+    "clientId": "36f15e94-a3bb-4150-a055-9b939484b168",
+    "fromPage": false,
+    "allowed": true
+   },
+   {
+    "type": "sw-seen",
+    "url": "http://127.0.0.1:65459/app/workers/lockdown.mjs",
+    "path": "/app/workers/lockdown.mjs",
+    "dest": "worker",
+    "mode": "cors",
+    "method": "GET",
+    "range": null,
+    "clientId": "25f2ed56-bd7a-41a4-854d-11623cfa0250",
+    "fromPage": false,
+    "allowed": true
+   },
+   {
+    "type": "sw-seen",
+    "url": "http://127.0.0.1:65459/app/workers/instr.mjs",
+    "path": "/app/workers/instr.mjs",
+    "dest": "worker",
+    "mode": "cors",
+    "method": "GET",
+    "range": null,
+    "clientId": "25f2ed56-bd7a-41a4-854d-11623cfa0250",
+    "fromPage": false,
+    "allowed": true
+   },
+   {
+    "type": "sw-seen",
+    "url": "http://127.0.0.1:65459/vendor/web-llm/index.js",
+    "path": "/vendor/web-llm/index.js",
+    "dest": "worker",
+    "mode": "cors",
+    "method": "GET",
+    "range": null,
+    "clientId": "25f2ed56-bd7a-41a4-854d-11623cfa0250",
+    "fromPage": false,
+    "allowed": true
+   },
+   {
+    "type": "sw-seen",
+    "url": "http://127.0.0.1:65459/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+    "path": "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+    "dest": "",
+    "mode": "cors",
+    "method": "GET",
+    "range": null,
+    "clientId": "25f2ed56-bd7a-41a4-854d-11623cfa0250",
+    "fromPage": false,
+    "allowed": true
+   },
+   {
+    "type": "sw-seen",
+    "url": "http://127.0.0.1:65459/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+    "path": "/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+    "dest": "",
+    "mode": "cors",
+    "method": "GET",
+    "range": null,
+    "clientId": "25f2ed56-bd7a-41a4-854d-11623cfa0250",
+    "fromPage": false,
+    "allowed": true
+   }
+  ],
+  "blocked": [],
+  "pageViolations": [],
+  "workersCreated": [
+   {
+    "url": "/app/workers/llm-worker.mjs?csp=workerNoWasmEval",
+    "opts": {
+     "type": "module",
+     "name": "llm"
+    }
+   }
+  ],
+  "blobUrls": []
+ },
+ "serverLogDuringFailedLoad": [
+  "200 GET /vendor/web-llm/index.js",
+  "200 GET /app/workers/llm-worker.mjs",
+  "200 GET /app/workers/lockdown.mjs",
+  "200 GET /app/workers/instr.mjs",
+  "200 GET /vendor/web-llm/index.js",
+  "200 GET /models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+  "200 GET /models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm"
+ ],
+ "progress": [],
+ "finishedAt": "2026-12-07T14:43:50.401Z"
+}

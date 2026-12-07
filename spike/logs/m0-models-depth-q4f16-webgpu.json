@@ -11,7 +11,7 @@
  "browser": "Edg/158.0.4370.61",
  "sw": {
   "ok": true,
-  "scope": "http://127.0.0.1:57276/app/"
+  "scope": "http://127.0.0.1:51275/app/"
  },
  "workerInfo": {
   "gpu": {
@@ -47,62 +47,62 @@
   "hasPerformanceMemory": false
  },
  "memBaseline": {
-  "total_priv_MB": 907.5,
-  "total_ws_MB": 1333.4,
+  "total_priv_MB": 913.5,
+  "total_ws_MB": 1374.1,
   "by_type_priv_MB": {
-   "renderer": 222.9,
-   "gpu-process": 605.2,
-   "browser": 69,
-   "utility": 29.5,
-   "crashpad-handler": 2.9
+   "browser": 70.3,
+   "renderer": 222.8,
+   "crashpad-handler": 2.9,
+   "utility": 32.3,
+   "gpu-process": 585.2
   },
   "by_type_ws_MB": {
-   "renderer": 462.1,
-   "gpu-process": 609.8,
-   "browser": 196.4,
-   "utility": 82.2,
-   "crashpad-handler": 10.9
+   "browser": 200.3,
+   "renderer": 465.1,
+   "crashpad-handler": 10.8,
+   "utility": 97.6,
+   "gpu-process": 600.2
   },
   "max_single_process_priv_MB": {
-   "renderer": 41.5,
-   "gpu-process": 605.2,
-   "browser": 69,
-   "utility": 15.3,
-   "crashpad-handler": 2.9
+   "browser": 70.3,
+   "renderer": 41.8,
+   "crashpad-handler": 2.9,
+   "utility": 15.4,
+   "gpu-process": 585.2
   },
-  "samples": 3
+  "samples": 1
  },
  "load": {
-  "loadMs": 3905.2999999523163,
-  "processorMs": 28.19999998807907,
-  "modelMs": 3877.099999964237
+  "loadMs": 2945.800000011921,
+  "processorMs": 25,
+  "modelMs": 2920.800000011921
  },
- "loadWallMs": 3930,
+ "loadWallMs": 2951,
  "memAfterLoad": {
-  "total_priv_MB": 1189,
-  "total_ws_MB": 1624.1,
+  "total_priv_MB": 1160.6,
+  "total_ws_MB": 1624.4,
   "by_type_priv_MB": {
-   "renderer": 501.5,
-   "gpu-process": 596.7,
-   "browser": 70.9,
-   "utility": 23.9,
-   "crashpad-handler": 2.9
+   "browser": 67.9,
+   "renderer": 453.6,
+   "crashpad-handler": 2.9,
+   "utility": 33,
+   "gpu-process": 603.3
   },
   "by_type_ws_MB": {
-   "renderer": 720.8,
-   "gpu-process": 617.9,
-   "browser": 204.4,
-   "utility": 76.5,
-   "crashpad-handler": 10.9
+   "browser": 200.9,
+   "renderer": 688.8,
+   "crashpad-handler": 10.8,
+   "utility": 99.5,
+   "gpu-process": 624.4
   },
   "max_single_process_priv_MB": {
-   "renderer": 317.7,
-   "gpu-process": 596.7,
-   "browser": 70.9,
-   "utility": 15.9,
-   "crashpad-handler": 2.9
+   "browser": 67.9,
+   "renderer": 268.4,
+   "crashpad-handler": 2.9,
+   "utility": 16.1,
+   "gpu-process": 603.3
   },
-  "samples": 7
+  "samples": 5
  },
  "perImage": [
   {
@@ -120,9 +120,9 @@
     350,
     518
    ],
-   "preMs": 206,
-   "modelMs": 11748,
-   "totalMs": 11954
+   "preMs": 182,
+   "modelMs": 8504,
+   "totalMs": 8686
   },
   {
    "image": "ext02.jpg",
@@ -139,9 +139,9 @@
     350,
     518
    ],
-   "preMs": 70,
-   "modelMs": 635,
-   "totalMs": 704
+   "preMs": 47,
+   "modelMs": 591,
+   "totalMs": 638
   },
   {
    "image": "ext03.jpg",
@@ -158,9 +158,9 @@
     350,
     518
    ],
-   "preMs": 78,
-   "modelMs": 681,
-   "totalMs": 759
+   "preMs": 94,
+   "modelMs": 1026,
+   "totalMs": 1120
   },
   {
    "image": "ext04.jpg",
@@ -177,9 +177,9 @@
     350,
     518
    ],
-   "preMs": 53,
-   "modelMs": 1077,
-   "totalMs": 1129
+   "preMs": 39,
+   "modelMs": 1579,
+   "totalMs": 1618
   },
   {
    "image": "ext05.jpg",
@@ -196,9 +196,9 @@
     518,
     686
    ],
-   "preMs": 110,
-   "modelMs": 6041,
-   "totalMs": 6151
+   "preMs": 39,
+   "modelMs": 3803,
+   "totalMs": 3842
   },
   {
    "image": "ext06.jpg",
@@ -215,9 +215,9 @@
     350,
     518
    ],
-   "preMs": 43,
-   "modelMs": 2137,
-   "totalMs": 2181
+   "preMs": 33,
+   "modelMs": 1872,
+   "totalMs": 1905
   },
   {
    "image": "ext07.jpg",
@@ -235,8 +235,8 @@
     518
    ],
    "preMs": 31,
-   "modelMs": 1752,
-   "totalMs": 1783
+   "modelMs": 1851,
+   "totalMs": 1882
   },
   {
    "image": "ext08.jpg",
@@ -253,9 +253,9 @@
     350,
     518
    ],
-   "preMs": 34,
-   "modelMs": 2380,
-   "totalMs": 2414
+   "preMs": 29,
+   "modelMs": 2092,
+   "totalMs": 2121
   },
   {
    "image": "ext09.jpg",
@@ -272,9 +272,9 @@
     350,
     518
    ],
-   "preMs": 91,
-   "modelMs": 2620,
-   "totalMs": 2711
+   "preMs": 25,
+   "modelMs": 1629,
+   "totalMs": 1654
   },
   {
    "image": "ext10.jpg",
@@ -291,47 +291,55 @@
     546,
     518
    ],
-   "preMs": 76,
-   "modelMs": 4468,
-   "totalMs": 4544
+   "preMs": 34,
+   "modelMs": 3012,
+   "totalMs": 3046
   }
  ],
+ "repeatSameImageMs": [
+  1668,
+  1096,
+  1439,
+  1621,
+  1459
+ ],
+ "repeatSameImageMedianMs": 1459,
  "run": {
-  "firstTotalMs": 11954,
-  "medianTotalMsExclFirst": 2181,
-  "minTotalMs": 704,
-  "maxTotalMs": 6151,
-  "medianModelMsExclFirst": 2137
+  "firstTotalMs": 8686,
+  "medianTotalMsExclFirst": 1882,
+  "minTotalMs": 638,
+  "maxTotalMs": 3842,
+  "medianModelMsExclFirst": 1851
  },
  "memPeakRun": {
-  "total_priv_MB": 1726,
-  "total_ws_MB": 2141.2,
+  "total_priv_MB": 1768.3,
+  "total_ws_MB": 2193.5,
   "by_type_priv_MB": {
-   "renderer": 646.6,
-   "gpu-process": 1320.2,
-   "browser": 82.6,
-   "utility": 34,
-   "crashpad-handler": 3.9
+   "browser": 88.3,
+   "renderer": 636.5,
+   "crashpad-handler": 3.9,
+   "utility": 34.2,
+   "gpu-process": 1313.4
   },
   "by_type_ws_MB": {
-   "renderer": 852.6,
-   "gpu-process": 1370.1,
-   "browser": 215.5,
-   "utility": 100.6,
-   "crashpad-handler": 20.3
+   "browser": 219.3,
+   "renderer": 849.9,
+   "crashpad-handler": 20.1,
+   "utility": 101.4,
+   "gpu-process": 1368.4
   },
   "max_single_process_priv_MB": {
-   "renderer": 462.8,
-   "gpu-process": 1320.2,
-   "browser": 82.6,
-   "utility": 16,
-   "crashpad-handler": 3.9
+   "browser": 88.3,
+   "renderer": 451.2,
+   "crashpad-handler": 3.9,
+   "utility": 16.3,
+   "gpu-process": 1313.4
   },
-  "samples": 96
+  "samples": 104
  },
- "wallRunMs": 39057,
+ "wallRunMs": 38513,
  "server": {
-  "requests": 16,
+  "requests": 21,
   "modelBytes": 19126766,
   "vendorBytes": 21640503,
   "ranged": 0,
@@ -352,15 +360,62 @@
   "inst": []
  },
  "lockdown": {
-  "calls": 14,
+  "calls": 19,
   "blocked": [],
   "apis": [
    "fetch"
   ]
  },
  "swSaw": {
-  "total": 19,
+  "total": 24,
   "blocked": 0
+ },
+ "netAudit": {
+  "serverPaths": 16,
+  "interestingPaths": 15,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "model-config-or-tokenizer": {
+    "n": 2,
+    "seenBySW": 2,
+    "seenBySWFromWorker": 2,
+    "seenByLockdown": 2,
+    "notSeenByLockdown": []
+   },
+   "model-weights": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "library-module": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs"
+    ]
+   },
+   "ort-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "other": {
+    "n": 10,
+    "seenBySW": 10,
+    "seenBySWFromWorker": 10,
+    "seenByLockdown": 10,
+    "notSeenByLockdown": []
+   }
+  }
  },
  "cacheInfo": {
   "names": [
@@ -368,9 +423,9 @@
   ],
   "entries": {
    "uwe-models-v1": [
-    "http://127.0.0.1:57276/models/onnx-community/depth-anything-v2-small/preprocessor_config.json",
-    "http://127.0.0.1:57276/models/onnx-community/depth-anything-v2-small/config.json",
-    "http://127.0.0.1:57276/models/onnx-community/depth-anything-v2-small/onnx/model_q4f16.onnx"
+    "http://127.0.0.1:51275/models/onnx-community/depth-anything-v2-small/preprocessor_config.json",
+    "http://127.0.0.1:51275/models/onnx-community/depth-anything-v2-small/config.json",
+    "http://127.0.0.1:51275/models/onnx-community/depth-anything-v2-small/onnx/model_q4f16.onnx"
    ]
   },
   "usage": 19130644,
@@ -378,25 +433,25 @@
  },
  "warmLoad": {
   "ok": true,
-  "loadMs": 4786.900000035763,
+  "loadMs": 3405.100000023842,
   "error": null,
   "serverRequests": [
    "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
    "/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm"
   ],
   "onnxFetchedFromServer": false,
-  "wallMs": 4803
+  "wallMs": 3423
  },
  "consoleTail": [
-  "error: \u001b[0;93m2026-12-07 18:51:59.892100 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
-  "error: \u001b[0;93m2026-12-07 18:51:59.897499 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
+  "error: \u001b[0;93m2026-12-07 19:56:51.050499 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+  "error: \u001b[0;93m2026-12-07 19:56:51.054499 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
  ],
  "browserErrors": [
-  "console.error: \u001b[0;93m2026-12-07 18:51:15.659699 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
-  "console.error: \u001b[0;93m2026-12-07 18:51:15.670899 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m",
-  "console.error: \u001b[0;93m2026-12-07 18:51:59.892100 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
-  "console.error: \u001b[0;93m2026-12-07 18:51:59.897499 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
+  "console.error: \u001b[0;93m2026-12-07 19:56:08.967400 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:56:08.973800 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:56:51.050499 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:56:51.054499 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
  ],
- "finishedAt": "2026-12-07T13:22:03.754Z",
- "totalWallMs": 63807
+ "finishedAt": "2026-12-07T14:26:53.817Z",
+ "totalWallMs": 55277
 }

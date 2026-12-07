@@ -70,10 +70,16 @@ function info(file) {
   out.ops = Object.fromEntries(Object.entries(out.ops).sort((a, b) => b[1] - a[1]));
   return out;
 }
-module.exports = { info };
+function nodes(file) {
+  const buf = fs.readFileSync(file); const m = reader(buf, 0, buf.length); const out = [];
+  while (m.more()) { const [f, wt] = m.tag(); if (f === 7) { const [a, b] = m.bytes(); const g = reader(buf, a, b); while (g.more()) { const [gf, gwt] = g.tag(); if (gf === 1) { const [c, d] = g.bytes(); const n = reader(buf, c, d); const o = { inputs: [], outputs: [], name: '', op: '' }; while (n.more()) { const [nf, nwt] = n.tag(); const s = () => { const [x, y] = n.bytes(); return buf.toString('utf8', x, y); }; if (nf === 1) o.inputs.push(s()); else if (nf === 2) o.outputs.push(s()); else if (nf === 3) o.name = s(); else if (nf === 4) o.op = s(); else n.skip(nwt); } out.push(o); } else g.skip(gwt); } } else m.skip(wt); }
+  return out;
+}
+module.exports = { info, nodes };
 if (require.main === module) {
   const args = process.argv.slice(2); const write = args.includes('--write');
   const res = args.filter((a) => a !== '--write').map(info);
   console.log(JSON.stringify(res, null, 1));
   if (write) fs.writeFileSync(path.join(__dirname, '..', 'logs', 'onnx-info.json'), JSON.stringify(res, null, 1));
 }
+

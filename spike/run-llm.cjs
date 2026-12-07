@@ -6,8 +6,8 @@ const fs = require('fs'); const path = require('path');
 const Ajv = require('ajv');
 const { session, writeLog, sleep, audit } = require('./lib/harness.cjs');
 const BUILDS = {
-  q4f16_1: { dir: 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC', id: 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC', lib: 'libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm', vram: 944.62 },
-  q4f32_1: { dir: 'Qwen2.5-0.5B-Instruct-q4f32_1-MLC', id: 'Qwen2.5-0.5B-Instruct-q4f32_1-MLC', lib: 'libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm', vram: 1060.2 },
+  q4f16_1: { dir: 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC', id: 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC', lib: 'Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm', vram: 944.62 },
+  q4f32_1: { dir: 'Qwen2.5-0.5B-Instruct-q4f32_1-MLC', id: 'Qwen2.5-0.5B-Instruct-q4f32_1-MLC', lib: 'Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm', vram: 1060.2 },
 };
 const INTENTS = ['saturation_up', 'saturation_down', 'contrast_up', 'contrast_down', 'brighter', 'darker', 'warmer', 'cooler', 'less_green', 'less_magenta', 'more_red', 'less_red', 'dehaze_up', 'dehaze_down', 'clearer_water', 'auto_correct', 'reset_all', 'undo', 'redo', 'show_original', 'match_reference_prompt', 'propose_removal'];
 const REGION = { type: 'object', properties: { region: { type: 'string', pattern: '^[A-Za-z0-9 -]{1,40}$' } }, required: ['region'], additionalProperties: false };
@@ -38,7 +38,7 @@ async function runBuild(key, cspName) {
     const logStart = (await S.serverLog()).length; const t0 = Date.now();
     const qs = cspName && cspName !== 'none' ? '?csp=' + cspName : '';
     const load = await S.json(`window.uwe.llmLoad(${JSON.stringify({ dir: B.dir, id: B.id, lib: B.lib, qs, vram: B.vram })}).then(r=>({ok:true,r}),e=>({ok:false,e:String(e&&e.message||e),stack:String(e&&e.stack||'').slice(0,600)}))`);
-    if (!load.ok) { res.error = { stage: 'load', message: load.e, stack: load.stack }; res.drain = await S.drain(); return res; }
+    if (!load.ok) { res.error = { stage: 'load', message: load.e, stack: load.stack }; res.drain = await S.drain(); res.serverLogDuringFailedLoad = (await S.serverLog()).slice(logStart).map((e) => e.status + ' ' + e.method + ' ' + e.path + (e.range ? ' [' + e.range + ']' : '')); res.progress = await S.json('window.uwe.progress'); return res; }
     res.load = load.r; res.memAfterLoad = S.mem(t0, Date.now());
     res.appConfig = await S.json('window.uwe.appConfig');
     const slog = (await S.serverLog()).slice(logStart);
@@ -50,7 +50,7 @@ async function runBuild(key, cspName) {
     const ajv = new Ajv({ strict: false, allErrors: true }); const validate = ajv.compile(SCHEMA_FULL);
     const runs = { constrained: [], unconstrained: [] };
     for (const mode of ['constrained', 'unconstrained']) {
-      for (const [rid, text] of REQUESTS) {
+      for (const [rid, text] of REQUESTS.slice(0, Number(process.env.LLM_REQUESTS || REQUESTS.length))) {
         const r = await S.json(`window.uwe.llmChat(${JSON.stringify({ system: SYSTEM, user: text, schema: mode === 'constrained' ? SCHEMA_FULL : null, maxTokens: 256 })}).then(r=>({ok:true,r}),e=>({ok:false,e:String(e&&e.message||e)}))`);
         if (!r.ok) { runs[mode].push({ id: rid, request: text, error: r.e }); continue; }
         let parsed = null, parseOk = false; try { parsed = JSON.parse(r.r.text); parseOk = true; } catch (e) { /* invalid json */ }
@@ -76,7 +76,8 @@ async function runBuild(key, cspName) {
     res.lockdown = { calls: d.lockLog.length, blocked: d.lockLog.filter((x) => !x.ok).map((x) => x.url), apis: [...new Set(d.lockLog.map((x) => x.api))], urls: [...new Set(d.lockLog.map((x) => x.url.replace(S.origin, '')))].slice(0, 60) };
     res.swSaw = { total: d.swLog.length, blocked: d.blocked.length, fromWorker: d.swLog.filter((x) => !x.fromPage).length, paths: [...new Set(d.swLog.map((x) => x.path))].slice(0, 80) };
     res.netAudit = audit((await S.serverLog()).slice(logStart), d);
-XX (e) { res.error = { stage: 'harness', message: e.message }; }
+    res.browserErrors = S.b.errors.slice(0, 10);
+  } catch (e) { res.error = { stage: 'harness', message: e.message }; }
   finally { await S.close(); }
   return res;
 }
@@ -86,9 +87,13 @@ function median(a) { const s = a.slice().sort((x, y) => x - y); return s.length 
   let keys = args.filter((a) => !a.startsWith('--')); if (!keys.length) keys = Object.keys(BUILDS);
   for (const k of keys) {
     const r = await runBuild(k, csp); r.finishedAt = new Date().toISOString();
-    writeLog('m0-llm-' + k + (csp === 'worker' ? '' : '-csp-' + csp) + '.json', r);
+    writeLog('m0-llm-' + k + (csp === 'worker' ? '' : '-csp-' + csp) + (process.env.LLM_TAG ? '-' + process.env.LLM_TAG : '') + '.json', r);
     console.log(k, r.error ? 'ERROR ' + JSON.stringify(r.error).slice(0, 500) : 'ok', r.load && Math.round(r.load.loadMs) + ' ms', JSON.stringify(r.summary), 'peak', r.memPeakRun && r.memPeakRun.total_priv_MB);
   }
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });
+
+
+
+
 

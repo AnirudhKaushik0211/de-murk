@@ -1,0 +1,139 @@
+{
+ "url": "/models/Xenova/clipseg-rd64-refined/onnx/model_q4f16.onnx",
+ "variants": [
+  {
+   "label": "webgpu default",
+   "opts": {
+    "executionProviders": [
+     "webgpu"
+    ]
+   },
+   "result": {
+    "ok": false,
+    "ms": 7047,
+    "error": "242055704",
+    "type": "number"
+   },
+   "consoleHints": []
+  },
+  {
+   "label": "webgpu, optimisation disabled",
+   "opts": {
+    "executionProviders": [
+     "webgpu"
+    ],
+    "graphOptimizationLevel": "disabled"
+   },
+   "result": {
+    "ok": false,
+    "ms": 6382.899999976158,
+    "error": "245917360",
+    "type": "number"
+   },
+   "consoleHints": []
+  },
+  {
+   "label": "webgpu, basic optimisation",
+   "opts": {
+    "executionProviders": [
+     "webgpu"
+    ],
+    "graphOptimizationLevel": "basic"
+   },
+   "result": {
+    "ok": false,
+    "ms": 6113.400000035763,
+    "error": "245011600",
+    "type": "number"
+   },
+   "consoleHints": []
+  },
+  {
+   "label": "webgpu, free dimensions fixed",
+   "opts": {
+    "executionProviders": [
+     "webgpu"
+    ],
+    "freeDimensionOverrides": {
+     "image_batch_size": 1,
+     "sequence_length": 7,
+     "num_channels": 3,
+     "height": 352,
+     "width": 352,
+     "batch_size": 1
+    }
+   },
+   "result": {
+    "ok": false,
+    "ms": 6293,
+    "error": "245030624",
+    "type": "number"
+   },
+   "consoleHints": [
+    "error: \u001b[0;93m2026-12-07 19:21:11.050899 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Where node '/text_model/Where'\u001b[m",
+    "error: \u001b[0;93m2026-12-07 19:21:11.128399 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Pow node '/vision_model/embeddings/Pow'\u001b[m",
+    "error: \u001b[0;93m2026-12-07 19:21:11.144898 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Pow node '/decoder/Pow'\u001b[m",
+    "error: \u001b[0;93m2026-12-07 19:21:11.221498 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Pow node '/decoder/Pow'\u001b[m",
+    "error: \u001b[0;93m2026-12-07 19:21:11.222699 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Where node '/text_model/Where'\u001b[m",
+    "error: \u001b[0;93m2026-12-07 19:21:11.223699 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Pow node '/vision_model/embeddings/Pow'\u001b[m",
+    "error: \u001b[0;93m2026-12-07 19:21:11.235899 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Pow node '/decoder/Pow'\u001b[m",
+    "error: \u001b[0;93m2026-12-07 19:21:11.236598 [W:onnxruntime:, constant_folding.cc:278 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Where node '/text_model/Where'\u001b[m"
+   ]
+  },
+  {
+   "label": "webgpu, NCHW layout",
+   "opts": {
+    "executionProviders": [
+     {
+      "name": "webgpu",
+      "preferredLayout": "NCHW"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "ms": 6179.5,
+    "error": "245589912",
+    "type": "number"
+   },
+   "consoleHints": []
+  },
+  {
+   "label": "webgpu+wasm fallback list",
+   "opts": {
+    "executionProviders": [
+     "webgpu",
+     "wasm"
+    ]
+   },
+   "result": {
+    "ok": false,
+    "ms": 5441.900000035763,
+    "error": "242055704",
+    "type": "number"
+   },
+   "consoleHints": []
+  },
+  {
+   "label": "wasm only",
+   "opts": {
+    "executionProviders": [
+     "wasm"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "ms": 4817.600000023842,
+    "inputs": [
+     "input_ids",
+     "pixel_values",
+     "attention_mask"
+    ],
+    "outputs": [
+     "logits"
+    ]
+   },
+   "consoleHints": []
+  }
+ ]
+}

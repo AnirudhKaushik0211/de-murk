@@ -18,8 +18,9 @@ async function decode512(name) {
   return cx.getImageData(0, 0, 512, 512).data;
 }
 const tasks = {
-  async load({ ep, logLevel }) {
+  async load({ ep, logLevel, debug }) {
     ort.env.logLevel = logLevel || 'warning';
+    if (debug) ort.env.debug = true;
     const t0 = performance.now();
     session = await ort.InferenceSession.create('/models/Carve/LaMa-ONNX/lama_fp32.onnx', { executionProviders: [ep], logSeverityLevel: logLevel === 'verbose' ? 0 : 2, graphOptimizationLevel: 'all' });
     return { loadMs: performance.now() - t0, inputNames: session.inputNames, outputNames: session.outputNames, ortVersion: ort.env.versions, meta: session.inputMetadata || null };
@@ -44,8 +45,14 @@ const tasks = {
     if (returnInput) { res.input = b64(new Uint8Array(rgba.buffer, rgba.byteOffset, rgba.byteLength)); res.mask = b64(mask); }
     return res;
   },
+  async probeSession({ url, opts, logLevel }) {
+    ort.env.logLevel = logLevel || 'warning';
+    const t0 = performance.now();
+    try { const s = await ort.InferenceSession.create(url, opts); const r = { ok: true, ms: performance.now() - t0, inputs: s.inputNames, outputs: s.outputNames }; await s.release(); return r; }
+    catch (e) { return { ok: false, ms: performance.now() - t0, error: String(e && e.message || e), type: typeof e }; }
+  },
   async dispose() { if (session) await session.release(); session = null; return {}; },
-  async consoleLines() { return { lines: self.__uweConsole.slice(-400) }; },
+  async consoleLines() { return { lines: self.__uweConsole.slice(-60), important: self.__uweImportant.slice(0, 120), total: self.__uweTotalLines(), tail: self.__uweTail.slice(-80) }; },
 };
 self.onmessage = async (ev) => {
   const { id, task, args } = ev.data;
@@ -53,4 +60,8 @@ self.onmessage = async (ev) => {
   catch (e) { self.postMessage({ id, ok: false, error: { name: e && e.name, message: String(e && e.message || e), stack: String(e && e.stack || '').split('\n').slice(0, 6).join('\n') } }); }
 };
 self.postMessage({ id: 0, ok: true, result: 'ready' });
+
+
+
+
 

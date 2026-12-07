@@ -1,0 +1,3 @@
+webgpu ERROR {"stage":"run","message":"449183832","stack":""} 32992 ms load undefined peak undefined
+wasm ok 16997 ms load {"first":26216,"median":27261,"dims":[1,3,512,512],"min":0,"max":253.9231719970703} peak 1734.7
+{"wasm":{"knownMAE":0,"holeMAEvsInput":18.3920282093963}}

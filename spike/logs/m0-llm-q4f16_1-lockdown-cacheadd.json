@@ -1,0 +1,374 @@
+{
+ "build": "q4f16_1",
+ "cspOnWorkerScript": "worker",
+ "error": null,
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:53093/app/"
+ },
+ "adapter": {
+  "f16": true,
+  "maxBuf": 2147483648,
+  "maxStorage": 2147483644
+ },
+ "memBaseline": {
+  "total_priv_MB": 0,
+  "total_ws_MB": 0,
+  "by_type_priv_MB": {},
+  "by_type_ws_MB": {},
+  "max_single_process_priv_MB": {},
+  "samples": 0
+ },
+ "load": {
+  "loadMs": 16654.19999998808,
+  "progressEvents": 19,
+  "lastProgress": {
+   "ms": 16654,
+   "p": 1,
+   "text": "Finish loading on WebGPU - intel"
+  }
+ },
+ "memAfterLoad": {
+  "total_priv_MB": 1672.4,
+  "total_ws_MB": 1994.8,
+  "by_type_priv_MB": {
+   "utility": 32.7,
+   "renderer": 599.2,
+   "browser": 128.9,
+   "gpu-process": 981.7,
+   "crashpad-handler": 3
+  },
+  "by_type_ws_MB": {
+   "utility": 106.8,
+   "renderer": 613.7,
+   "browser": 264.8,
+   "gpu-process": 1070.9,
+   "crashpad-handler": 11
+  },
+  "max_single_process_priv_MB": {
+   "utility": 15.1,
+   "renderer": 512.4,
+   "browser": 128.9,
+   "gpu-process": 981.7,
+   "crashpad-handler": 3
+  },
+  "samples": 22
+ },
+ "appConfig": {
+  "model_list": [
+   {
+    "model": "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+    "model_id": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+    "model_lib": "http://127.0.0.1:53093/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+    "vram_required_MB": 944.62,
+    "low_resource_required": true,
+    "overrides": {
+     "context_window_size": 4096
+    }
+   }
+  ],
+  "useIndexedDBCache": false
+ },
+ "network": {
+  "requests": 18,
+  "bytes": 304527864,
+  "modelBytes": 290875248,
+  "vendorBytes": 13644618,
+  "ranged": 0,
+  "notFound": [],
+  "modelPaths": [
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+   "/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin"
+  ]
+ },
+ "cacheInfo": {
+  "names": [
+   "webllm/config",
+   "webllm/wasm",
+   "webllm/model"
+  ],
+  "entries": {
+   "webllm/config": [
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json"
+   ],
+   "webllm/wasm": [
+    "http://127.0.0.1:53093/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm"
+   ],
+   "webllm/model": [
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+    "http://127.0.0.1:53093/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin"
+   ]
+  },
+  "usage": 290888980,
+  "quota": 11028307220
+ },
+ "cacheSummary": {
+  "webllm/config": {
+   "entries": 1,
+   "sample": [
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json"
+   ]
+  },
+  "webllm/wasm": {
+   "entries": 1,
+   "sample": [
+    "<origin>/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm"
+   ]
+  },
+  "webllm/model": {
+   "entries": 10,
+   "sample": [
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin"
+   ]
+  }
+ },
+ "runs": {
+  "constrained": [
+   {
+    "id": "R01",
+    "request": "less green",
+    "ms": 78680,
+    "finish": "stop",
+    "completionTokens": 62,
+    "decodeTokPerS": 6.21903227781971,
+    "prefillTokPerS": 3.0942346998815604,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "less_green"
+    ],
+    "clarify": false,
+    "text": "{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"less_green\",\n      \"amount\": \"lot\"\n   \n    ,\n    \"target\": \"global\"\n    }\n  ]\n  \n  ,\n  \"clarify\": null,\n  \"unsupported\": []\n}"
+   },
+   {
+    "id": "R03",
+    "request": "brighter water",
+    "ms": 13335,
+    "finish": "stop",
+    "completionTokens": 85,
+    "decodeTokPerS": 7.333746584224508,
+    "prefillTokPerS": 115.33279439504177,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "brighter",
+     "less_red"
+    ],
+    "clarify": false,
+    "text": "{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"brighter\",\n      \"amount\": \"lot\"\n    ,\n    \"target\": \"global\"\n  },\n  {\n    \"intent\": \"less_red\",\n    \"amount\": \"lot\"\n  ,\n  \"target\": \"global\"\n  }\n] , \n\"clarify\": null,\n\"unsupported\": []\n}"
+   }
+  ],
+  "unconstrained": [
+   {
+    "id": "R01",
+    "request": "less green",
+    "ms": 4975,
+    "finish": "stop",
+    "completionTokens": 17,
+    "decodeTokPerS": 5.885382182340938,
+    "prefillTokPerS": 94.62461128387383,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [],
+    "intents": null,
+    "clarify": null,
+    "text": "{\n  \"intent\": less_green,\n  \"amount\": \"lot\"\n}"
+   },
+   {
+    "id": "R03",
+    "request": "brighter water",
+    "ms": 14069,
+    "finish": "stop",
+    "completionTokens": 53,
+    "decodeTokPerS": 6.7757740018974175,
+    "prefillTokPerS": 33.55809941978987,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [],
+    "intents": null,
+    "clarify": null,
+    "text": "```json\n{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"brighter\",\n      \"amount\": \"bright\"\n    }\n  ],\n  \"clarify\": null,\n  \"unsupported\": []\n}\n```"
+   }
+  ]
+ },
+ "summary": {
+  "constrainedValid": 2,
+  "unconstrainedValid": 0,
+  "total": 12,
+  "constrainedMedianMs": 78680,
+  "decodeTokPerSMedian": 7.333746584224508
+ },
+ "memPeakRun": {
+  "total_priv_MB": 2334.2,
+  "total_ws_MB": 2628.5,
+  "by_type_priv_MB": {
+   "utility": 42.4,
+   "renderer": 707.2,
+   "browser": 133.8,
+   "gpu-process": 1532.8,
+   "crashpad-handler": 3.9
+  },
+  "by_type_ws_MB": {
+   "utility": 133.9,
+   "renderer": 675.5,
+   "browser": 266.6,
+   "gpu-process": 1634.8,
+   "crashpad-handler": 20.4
+  },
+  "max_single_process_priv_MB": {
+   "utility": 15.1,
+   "renderer": 690,
+   "browser": 133.8,
+   "gpu-process": 1532.8,
+   "crashpad-handler": 3.9
+  },
+  "samples": 304
+ },
+ "runtimeStats": "prefill: 33.5581 tokens/sec, decoding: 6.7758 tokens/sec",
+ "warmLoad": {
+  "ok": true,
+  "loadMs": 3696.5,
+  "error": null,
+  "serverRequests": [
+   "200 /app/workers/llm-worker.mjs",
+   "200 /app/workers/lockdown.mjs",
+   "200 /app/workers/instr.mjs",
+   "200 /vendor/web-llm/index.js",
+   "200 /app/sw.js"
+  ],
+  "shardBytesFromServer": 0,
+  "wallMs": 3710
+ },
+ "csp": {
+  "pageViolations": [],
+  "workerViolations": []
+ },
+ "workerBehaviour": {
+  "workersCreatedByPage": [
+   {
+    "url": "/app/workers/llm-worker.mjs?csp=worker",
+    "opts": {
+     "type": "module",
+     "name": "llm"
+    }
+   },
+   {
+    "url": "/app/workers/llm-worker.mjs?csp=worker",
+    "opts": {
+     "type": "module",
+     "name": "llm"
+    }
+   }
+  ],
+  "blobUrlsInPage": [],
+  "inst": []
+ },
+ "lockdown": {
+  "calls": 12,
+  "blocked": [],
+  "apis": [
+   "Cache.add"
+  ],
+  "urls": [
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+   "/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin"
+  ]
+ },
+ "swSaw": {
+  "total": 21,
+  "blocked": 0,
+  "fromWorker": 21,
+  "paths": [
+   "/vendor/web-llm/index.js",
+   "/app/workers/llm-worker.mjs",
+   "/app/workers/lockdown.mjs",
+   "/app/workers/instr.mjs",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+   "/models/libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin"
+  ]
+ },
+ "netAudit": {
+  "serverPaths": 17,
+  "interestingPaths": 13,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "other": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/web-llm/index.js"
+    ]
+   },
+   "model-config-or-tokenizer": {
+    "n": 3,
+    "seenBySW": 3,
+    "seenBySWFromWorker": 3,
+    "seenByLockdown": 3,
+    "notSeenByLockdown": []
+   },
+   "webllm-lib-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "model-weights": {
+    "n": 8,
+    "seenBySW": 8,
+    "seenBySWFromWorker": 8,
+    "seenByLockdown": 8,
+    "notSeenByLockdown": []
+   }
+  }
+ },
+ "browserErrors": [],
+ "finishedAt": "2026-12-07T14:43:25.723Z"
+}

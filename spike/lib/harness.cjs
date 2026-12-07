@@ -16,7 +16,7 @@ async function session(opts) {
   opts = opts || {};
   const srv = await start({ range: opts.range !== false });
   if (srv.address !== '127.0.0.1') throw new Error('server bound to ' + srv.address);
-  const b = await openEdge({ exe: EXES[opts.browser || 'edge'], args: opts.args || [] });
+  const b = await openEdge({ exe: EXES[opts.browser || process.env.UWE_BROWSER || 'edge'], args: opts.args || [] });
   const sampler = startSampler(b.dir, 250);
   const pagePath = opts.page || '/app/index.html?csp=page';
   await b.goto(srv.origin + pagePath);
@@ -51,4 +51,5 @@ function audit(serverEntries, drained) {
 }
 function writeLog(name, obj) { fs.mkdirSync(LOGS, { recursive: true }); fs.writeFileSync(path.join(LOGS, name), JSON.stringify(obj, null, 1)); }
 module.exports = { audit, session, sleep, sha256File, b64ToF32, writeLog, LOGS };
+
 

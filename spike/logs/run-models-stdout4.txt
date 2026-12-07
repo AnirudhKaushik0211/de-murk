@@ -1,0 +1,3 @@
+depth-uint8-wasm ok load 2531 ms; run {"firstTotalMs":6313,"medianTotalMsExclFirst":3021,"minTotalMs":2587,"maxTotalMs":7480,"medianModelMsExclFirst":2989} ; peak 1451.8 MB
+depth-q4f16-webgpu ok load 2946 ms; run {"firstTotalMs":8686,"medianTotalMsExclFirst":1882,"minTotalMs":638,"maxTotalMs":3842,"medianModelMsExclFirst":1851} ; peak 1768.3 MB
+clipseg-uint8-wasm ok load 4623 ms; run {"firstTotalMs":18925,"medianTotalMsExclFirst":17122,"minTotalMs":15084,"maxTotalMs":32430,"medianModelMsExclFirst":17022} ; peak 1860.8 MB

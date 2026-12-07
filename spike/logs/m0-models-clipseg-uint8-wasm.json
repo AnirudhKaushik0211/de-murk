@@ -1,0 +1,414 @@
+{
+ "config": "clipseg-uint8-wasm",
+ "cfg": {
+  "model": "clipseg",
+  "dtype": "uint8",
+  "device": "wasm"
+ },
+ "images": 10,
+ "maxSide": 640,
+ "error": null,
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:61557/app/"
+ },
+ "workerInfo": {
+  "gpu": {
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-formats-tier1",
+    "texture-compression-bc",
+    "dual-source-blending",
+    "core-features-and-limits",
+    "float32-filterable",
+    "indirect-first-instance",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "texture-formats-tier2",
+    "timestamp-query",
+    "clip-distances",
+    "shader-f16",
+    "primitive-index",
+    "texture-component-swizzle",
+    "subgroups"
+   ],
+   "f16": true,
+   "maxBufferSize": 2147483648
+  },
+  "sab": false,
+  "coi": false,
+  "version": "3.8.1",
+  "hasPerformanceMemory": false
+ },
+ "memBaseline": {
+  "total_priv_MB": 907.3,
+  "total_ws_MB": 1372.7,
+  "by_type_priv_MB": {
+   "renderer": 226,
+   "utility": 32.1,
+   "browser": 66.9,
+   "crashpad-handler": 2.9,
+   "gpu-process": 579.4
+  },
+  "by_type_ws_MB": {
+   "renderer": 469.3,
+   "utility": 98.1,
+   "browser": 200,
+   "crashpad-handler": 10.9,
+   "gpu-process": 594.5
+  },
+  "max_single_process_priv_MB": {
+   "renderer": 44.7,
+   "utility": 15.3,
+   "browser": 66.9,
+   "crashpad-handler": 2.9,
+   "gpu-process": 579.4
+  },
+  "samples": 3
+ },
+ "load": {
+  "loadMs": 4623.400000035763,
+  "tokenizerMs": 187.80000001192093,
+  "modelMs": 4435.600000023842
+ },
+ "loadWallMs": 4629,
+ "memAfterLoad": {
+  "total_priv_MB": 1491.5,
+  "total_ws_MB": 1938.5,
+  "by_type_priv_MB": {
+   "renderer": 808.7,
+   "utility": 32.9,
+   "browser": 206.8,
+   "crashpad-handler": 2.9,
+   "gpu-process": 579.4
+  },
+  "by_type_ws_MB": {
+   "renderer": 1034.2,
+   "utility": 99.5,
+   "browser": 342.7,
+   "crashpad-handler": 10.9,
+   "gpu-process": 594.5
+  },
+  "max_single_process_priv_MB": {
+   "renderer": 627.3,
+   "utility": 16.1,
+   "browser": 206.8,
+   "crashpad-handler": 2.9,
+   "gpu-process": 579.4
+  },
+  "samples": 9
+ },
+ "perImage": [
+  {
+   "image": "ext01.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 301,
+   "modelMs": 18625,
+   "totalMs": 18925
+  },
+  {
+   "image": "ext02.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 103,
+   "modelMs": 16607,
+   "totalMs": 16710
+  },
+  {
+   "image": "ext03.jpg",
+   "w": 640,
+   "h": 425,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 119,
+   "modelMs": 15507,
+   "totalMs": 15626
+  },
+  {
+   "image": "ext04.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 100,
+   "modelMs": 17022,
+   "totalMs": 17122
+  },
+  {
+   "image": "ext05.jpg",
+   "w": 640,
+   "h": 480,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 144,
+   "modelMs": 20539,
+   "totalMs": 20683
+  },
+  {
+   "image": "ext06.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 167,
+   "modelMs": 32263,
+   "totalMs": 32430
+  },
+  {
+   "image": "ext07.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 245,
+   "modelMs": 22993,
+   "totalMs": 23238
+  },
+  {
+   "image": "ext08.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 110,
+   "modelMs": 24613,
+   "totalMs": 24723
+  },
+  {
+   "image": "ext09.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 161,
+   "modelMs": 15641,
+   "totalMs": 15803
+  },
+  {
+   "image": "ext10.jpg",
+   "w": 608,
+   "h": 640,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 123,
+   "modelMs": 14961,
+   "totalMs": 15084
+  }
+ ],
+ "repeatSameImageMs": [
+  27183,
+  30482,
+  22995,
+  16150,
+  12826
+ ],
+ "repeatSameImageMedianMs": 22995,
+ "singlePromptMs": [
+  1990,
+  2084,
+  2162,
+  2098,
+  2122
+ ],
+ "singlePromptFirstMs": 1990,
+ "singlePromptMedianExclFirstMs": 2122,
+ "run": {
+  "firstTotalMs": 18925,
+  "medianTotalMsExclFirst": 17122,
+  "minTotalMs": 15084,
+  "maxTotalMs": 32430,
+  "medianModelMsExclFirst": 17022
+ },
+ "memPeakRun": {
+  "total_priv_MB": 1860.8,
+  "total_ws_MB": 2257.4,
+  "by_type_priv_MB": {
+   "renderer": 1152.6,
+   "utility": 34,
+   "browser": 206.8,
+   "crashpad-handler": 3.8,
+   "gpu-process": 613.4
+  },
+  "by_type_ws_MB": {
+   "renderer": 1320.5,
+   "utility": 110.6,
+   "browser": 342.7,
+   "crashpad-handler": 20.1,
+   "gpu-process": 632.4
+  },
+  "max_single_process_priv_MB": {
+   "renderer": 975.1,
+   "utility": 16.1,
+   "browser": 206.8,
+   "crashpad-handler": 3.8,
+   "gpu-process": 613.4
+  },
+  "samples": 907
+ },
+ "wallRunMs": 337082,
+ "server": {
+  "requests": 28,
+  "modelBytes": 140371439,
+  "vendorBytes": 21640503,
+  "ranged": 0,
+  "notFound": [],
+  "modelPaths": [
+   "/models/Xenova/clipseg-rd64-refined/tokenizer.json",
+   "/models/Xenova/clipseg-rd64-refined/tokenizer_config.json",
+   "/models/Xenova/clipseg-rd64-refined/preprocessor_config.json",
+   "/models/Xenova/clipseg-rd64-refined/config.json",
+   "/models/Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx"
+  ]
+ },
+ "csp": {
+  "pageViolations": [],
+  "workerViolations": []
+ },
+ "workerBehaviour": {
+  "workersCreated": 1,
+  "blobUrlsInPage": 0,
+  "inst": []
+ },
+ "lockdown": {
+  "calls": 26,
+  "blocked": [],
+  "apis": [
+   "fetch"
+  ]
+ },
+ "swSaw": {
+  "total": 31,
+  "blocked": 0
+ },
+ "netAudit": {
+  "serverPaths": 18,
+  "interestingPaths": 17,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "model-config-or-tokenizer": {
+    "n": 4,
+    "seenBySW": 4,
+    "seenBySWFromWorker": 4,
+    "seenByLockdown": 4,
+    "notSeenByLockdown": []
+   },
+   "model-weights": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "library-module": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs"
+    ]
+   },
+   "ort-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "other": {
+    "n": 10,
+    "seenBySW": 10,
+    "seenBySWFromWorker": 10,
+    "seenByLockdown": 10,
+    "notSeenByLockdown": []
+   }
+  }
+ },
+ "cacheInfo": {
+  "names": [
+   "uwe-models-v1"
+  ],
+  "entries": {
+   "uwe-models-v1": [
+    "http://127.0.0.1:61557/models/Xenova/clipseg-rd64-refined/tokenizer_config.json",
+    "http://127.0.0.1:61557/models/Xenova/clipseg-rd64-refined/tokenizer.json",
+    "http://127.0.0.1:61557/models/Xenova/clipseg-rd64-refined/preprocessor_config.json",
+    "http://127.0.0.1:61557/models/Xenova/clipseg-rd64-refined/config.json",
+    "http://127.0.0.1:61557/models/Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx"
+   ]
+  },
+  "usage": 140377108,
+  "quota": 10877795348
+ },
+ "warmLoad": {
+  "ok": true,
+  "loadMs": 1739.3999999761581,
+  "error": null,
+  "serverRequests": [
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm",
+   "/app/sw.js"
+  ],
+  "onnxFetchedFromServer": false,
+  "wallMs": 1749
+ },
+ "consoleTail": [],
+ "browserErrors": [
+  "console.error: \u001b[0;93m2026-12-07 19:57:25.193799 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:57:43.224199 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:58:00.048999 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:58:18.324599 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:58:40.314599 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:59:14.966799 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:59:41.272399 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 20:00:07.380399 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 20:00:24.936799 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 20:00:41.265199 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m"
+ ],
+ "finishedAt": "2026-12-07T14:32:47.660Z",
+ "totalWallMs": 353840
+}

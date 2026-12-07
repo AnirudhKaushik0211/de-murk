@@ -1,0 +1,2 @@
+q4f16_1 ok 8216 ms {"constrainedValid":12,"unconstrainedValid":0,"total":12,"constrainedMedianMs":14420,"decodeTokPerSMedian":9.197379739406117} peak 2378
+q4f32_1 ok 7737 ms {"constrainedValid":12,"unconstrainedValid":0,"total":12,"constrainedMedianMs":23148,"decodeTokPerSMedian":5.012399092460428} peak 2485.9

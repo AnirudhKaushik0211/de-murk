@@ -1,0 +1,261 @@
+{
+ "startedAt": "2026-12-07T14:38:08.402Z",
+ "swLayerAlone": {
+  "label": "Pages-like: no worker CSP header, lockdown disabled (lock=off): service worker gate alone",
+  "workerQs": "?lock=off",
+  "crossUrl": "http://localhost:56899/app/__cross-origin-probe",
+  "sw": {
+   "ok": true,
+   "scope": "http://127.0.0.1:56899/app/"
+  },
+  "probe": {
+   "fetch": "rejected: Failed to fetch",
+   "xhrResult": "error event",
+   "xhr": "sent",
+   "ws": "constructed",
+   "wsResult": "error event",
+   "redefine": "redefined: () => 'restored'",
+   "assign": "threw: Cannot assign to read only property 'fetch' of object '#<DedicatedWorkerGlobalScope>'"
+  },
+  "pageReceivedSwBlocked": [
+   "http://localhost:56899/app/__cross-origin-probe",
+   "http://localhost:56899/app/__cross-origin-probe"
+  ],
+  "pageReceivedLockdownReports": [],
+  "swSawCross": [
+   {
+    "url": "http://localhost:56899/app/__cross-origin-probe",
+    "allowed": false,
+    "mode": "cors"
+   },
+   {
+    "url": "http://localhost:56899/app/__cross-origin-probe",
+    "allowed": false,
+    "mode": "cors"
+   }
+  ],
+  "serverReceivedCross": [
+   "GET /app/__ws-probe 404"
+  ],
+  "violations": [],
+  "cdpRequestsCross": [
+   "http://localhost:56899/app/__cross-origin-probe",
+   "http://localhost:56899/app/__cross-origin-probe"
+  ]
+ },
+ "lockdownOn": {
+  "label": "Pages-like: no worker CSP header, lockdown first, service worker present",
+  "workerQs": "",
+  "crossUrl": "http://localhost:62504/app/__cross-origin-probe",
+  "sw": {
+   "ok": true,
+   "scope": "http://127.0.0.1:62504/app/"
+  },
+  "probe": {
+   "fetch": "rejected: uwe-blocked",
+   "xhr": "threw: uwe-blocked",
+   "ws": "threw: uwe-blocked",
+   "redefine": "threw: Cannot redefine property: fetch",
+   "assign": "threw: Cannot assign to read only property 'fetch' of object '#<DedicatedWorkerGlobalScope>'"
+  },
+  "pageReceivedSwBlocked": [],
+  "pageReceivedLockdownReports": [
+   "fetch http://localhost:62504/app/__cross-origin-probe",
+   "xhr http://localhost:62504/app/__cross-origin-probe",
+   "WebSocket ws://localhost:62504/app/__ws-probe"
+  ],
+  "swSawCross": [],
+  "serverReceivedCross": [],
+  "violations": [],
+  "cdpRequestsCross": []
+ },
+ "headerCspOnly": {
+  "label": "worker script served WITH the design CSP header, lockdown disabled",
+  "workerQs": "?csp=worker&lock=off",
+  "crossUrl": "http://localhost:51803/app/__cross-origin-probe",
+  "sw": {
+   "ok": true,
+   "scope": "http://127.0.0.1:51803/app/"
+  },
+  "probe": {
+   "fetch": "rejected: Failed to fetch",
+   "xhrResult": "error event",
+   "xhr": "sent",
+   "ws": "constructed",
+   "wsResult": "error event",
+   "redefine": "redefined: () => 'restored'",
+   "assign": "threw: Cannot assign to read only property 'fetch' of object '#<DedicatedWorkerGlobalScope>'"
+  },
+  "pageReceivedSwBlocked": [],
+  "pageReceivedLockdownReports": [],
+  "swSawCross": [],
+  "serverReceivedCross": [],
+  "violations": [
+   {
+    "type": "inst",
+    "who": "tf",
+    "kind": "csp-violation",
+    "detail": {
+     "directive": "connect-src",
+     "blocked": "http://localhost:51803/app/__cross-origin-probe",
+     "sample": "",
+     "source": "http://127.0.0.1:51803/app/workers/tf-worker.mjs"
+    }
+   },
+   {
+    "type": "inst",
+    "who": "tf",
+    "kind": "csp-violation",
+    "detail": {
+     "directive": "connect-src",
+     "blocked": "http://localhost:51803/app/__cross-origin-probe",
+     "sample": "",
+     "source": "http://127.0.0.1:51803/app/workers/tf-worker.mjs"
+    }
+   },
+   {
+    "type": "inst",
+    "who": "tf",
+    "kind": "csp-violation",
+    "detail": {
+     "directive": "connect-src",
+     "blocked": "ws://localhost:51803/app/__ws-probe",
+     "sample": "",
+     "source": "http://127.0.0.1:51803/app/workers/tf-worker.mjs"
+    }
+   }
+  ],
+  "cdpRequestsCross": [
+   "http://localhost:51803/app/__cross-origin-probe"
+  ]
+ },
+ "pageCsp": {
+  "label": "page fetch to example.com under the design CSP",
+  "result": "rejected: Failed to fetch",
+  "pageViolations": [
+   {
+    "directive": "connect-src",
+    "blocked": "https://example.com/",
+    "sample": ""
+   }
+  ]
+ },
+ "variants": [
+  {
+   "label": "design worker CSP (script-src self wasm-unsafe-eval; worker-src self; connect-src self)",
+   "qs": "?csp=worker",
+   "sw": {
+    "ok": true,
+    "scope": "http://127.0.0.1:50143/app/"
+   },
+   "load": {
+    "ok": true,
+    "loadMs": 7307
+   },
+   "run": "ok",
+   "violations": [],
+   "otherInst": [],
+   "blobUrlsInPage": 0,
+   "workersCreatedByPage": [
+    "/app/workers/tf-worker.mjs?csp=worker"
+   ],
+   "browserErrors": []
+  },
+  {
+   "label": "worker CSP WITHOUT wasm-unsafe-eval",
+   "qs": "?csp=workerNoWasmEval",
+   "sw": {
+    "ok": true,
+    "scope": "http://127.0.0.1:49952/app/"
+   },
+   "load": {
+    "ok": false,
+    "error": "no available backend found. ERR: [wasm] RuntimeError: Aborted(CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".). Build with -sASSERTIONS for more info."
+   },
+   "violations": [
+    {
+     "type": "inst",
+     "who": "tf",
+     "kind": "csp-violation",
+     "detail": {
+      "directive": "script-src",
+      "blocked": "wasm-eval",
+      "sample": "",
+      "source": "http://127.0.0.1:49952/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs"
+     }
+    },
+    {
+     "type": "inst",
+     "who": "tf",
+     "kind": "csp-violation",
+     "detail": {
+      "directive": "script-src",
+      "blocked": "wasm-eval",
+      "sample": "",
+      "source": "http://127.0.0.1:49952/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs"
+     }
+    }
+   ],
+   "otherInst": [],
+   "blobUrlsInPage": 0,
+   "workersCreatedByPage": [
+    "/app/workers/tf-worker.mjs?csp=workerNoWasmEval"
+   ],
+   "browserErrors": [
+    "console.error: wasm streaming compile failed: CompileError: WebAssembly.instantiateStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".",
+    "console.error: falling back to ArrayBuffer instantiation",
+    "console.error: failed to asynchronously prepare wasm: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".",
+    "console.error: Aborted(CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".)",
+    "exception: RuntimeError: Aborted(CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".). Build with -sASSERTIONS for more info."
+   ]
+  },
+  {
+   "label": "worker CSP with ORT proxy worker enabled (env.wasm.proxy=true), worker-src self only",
+   "qs": "?csp=worker",
+   "loadArgs": {
+    "device": "wasm",
+    "proxy": true
+   },
+   "sw": {
+    "ok": true,
+    "scope": "http://127.0.0.1:61960/app/"
+   },
+   "load": {
+    "ok": true,
+    "loadMs": 5355
+   },
+   "run": "ok",
+   "violations": [],
+   "otherInst": [],
+   "blobUrlsInPage": 0,
+   "workersCreatedByPage": [
+    "/app/workers/tf-worker.mjs?csp=worker"
+   ],
+   "browserErrors": []
+  },
+  {
+   "label": "same, worker-src self blob:",
+   "qs": "?csp=workerBlob",
+   "loadArgs": {
+    "device": "wasm",
+    "proxy": true
+   },
+   "sw": {
+    "ok": true,
+    "scope": "http://127.0.0.1:55558/app/"
+   },
+   "load": {
+    "ok": true,
+    "loadMs": 5229
+   },
+   "run": "ok",
+   "violations": [],
+   "otherInst": [],
+   "blobUrlsInPage": 0,
+   "workersCreatedByPage": [
+    "/app/workers/tf-worker.mjs?csp=workerBlob"
+   ],
+   "browserErrors": []
+  }
+ ]
+}

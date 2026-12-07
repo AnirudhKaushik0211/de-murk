@@ -1,0 +1,98 @@
+{
+ "node": [
+  {
+   "mode": "range-on",
+   "address": "127.0.0.1",
+   "first8MB": {
+    "status": 206,
+    "contentRange": "bytes 0-8388607/19126267",
+    "acceptRanges": "bytes",
+    "bytes": 8388608,
+    "matches": true
+   },
+   "tail": {
+    "status": 206,
+    "contentRange": "bytes 16777216-19126266/19126267",
+    "bytes": 2349051,
+    "matches": true
+   },
+   "unsatisfiable": {
+    "status": 416,
+    "contentRange": "bytes */19126267"
+   },
+   "chunkedAssembly": {
+    "chunks": 3,
+    "bytes": 19126267,
+    "sha256": "eca72971aea64216d767c70c534160de53b5435b588d362bac6dbd5a73f9bf1e",
+    "expectedSha256": "eca72971aea64216d767c70c534160de53b5435b588d362bac6dbd5a73f9bf1e",
+    "ok": true
+   }
+  },
+  {
+   "mode": "range-off",
+   "address": "127.0.0.1",
+   "first8MB": {
+    "status": 200,
+    "contentRange": null,
+    "acceptRanges": null,
+    "bytes": 19126267,
+    "matches": true
+   },
+   "tail": {
+    "status": 200,
+    "contentRange": null,
+    "bytes": 19126267,
+    "matches": true
+   },
+   "unsatisfiable": {
+    "status": 200,
+    "contentRange": null
+   },
+   "chunkedAssembly": {
+    "chunks": 1,
+    "bytes": 19126267,
+    "sha256": "eca72971aea64216d767c70c534160de53b5435b588d362bac6dbd5a73f9bf1e",
+    "expectedSha256": "eca72971aea64216d767c70c534160de53b5435b588d362bac6dbd5a73f9bf1e",
+    "ok": true
+   }
+  }
+ ],
+ "browser": [
+  {
+   "mode": "range-on",
+   "sw": {
+    "ok": true,
+    "scope": "http://127.0.0.1:61303/app/"
+   },
+   "page": {
+    "status": 206,
+    "contentRange": "bytes 0-1023/19126267",
+    "bytes": 1024
+   },
+   "swSawRange": [
+    "bytes=0-1023"
+   ],
+   "serverSawRange": [
+    "206 bytes=0-1023"
+   ]
+  },
+  {
+   "mode": "range-off",
+   "sw": {
+    "ok": true,
+    "scope": "http://127.0.0.1:56675/app/"
+   },
+   "page": {
+    "status": 200,
+    "contentRange": null,
+    "bytes": 19126267
+   },
+   "swSawRange": [
+    "bytes=0-1023"
+   ],
+   "serverSawRange": [
+    "200 bytes=0-1023"
+   ]
+  }
+ ]
+}

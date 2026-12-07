@@ -1,0 +1,736 @@
+{
+ "build": "q4f32_1",
+ "cspOnWorkerScript": "worker",
+ "error": null,
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:51573/app/"
+ },
+ "adapter": {
+  "f16": true,
+  "maxBuf": 2147483648,
+  "maxStorage": 2147483644
+ },
+ "memBaseline": {
+  "total_priv_MB": 907.2,
+  "total_ws_MB": 1360,
+  "by_type_priv_MB": {
+   "utility": 32.4,
+   "gpu-process": 580.9,
+   "renderer": 221.5,
+   "browser": 69.4,
+   "crashpad-handler": 3
+  },
+  "by_type_ws_MB": {
+   "utility": 97.1,
+   "gpu-process": 596,
+   "renderer": 456.3,
+   "browser": 199.7,
+   "crashpad-handler": 10.9
+  },
+  "max_single_process_priv_MB": {
+   "utility": 15.5,
+   "gpu-process": 580.9,
+   "renderer": 30.3,
+   "browser": 69.4,
+   "crashpad-handler": 3
+  },
+  "samples": 3
+ },
+ "load": {
+  "loadMs": 7737.200000047684,
+  "progressEvents": 19,
+  "lastProgress": {
+   "ms": 7737,
+   "p": 1,
+   "text": "Finish loading on WebGPU - intel"
+  }
+ },
+ "memAfterLoad": {
+  "total_priv_MB": 1803.5,
+  "total_ws_MB": 2253.2,
+  "by_type_priv_MB": {
+   "utility": 32.7,
+   "gpu-process": 1023.5,
+   "renderer": 686.9,
+   "browser": 127.5,
+   "crashpad-handler": 3
+  },
+  "by_type_ws_MB": {
+   "utility": 107.7,
+   "gpu-process": 1112.2,
+   "renderer": 843.4,
+   "browser": 264,
+   "crashpad-handler": 10.9
+  },
+  "max_single_process_priv_MB": {
+   "utility": 15.8,
+   "gpu-process": 1023.5,
+   "renderer": 498.9,
+   "browser": 127.5,
+   "crashpad-handler": 3
+  },
+  "samples": 16
+ },
+ "appConfig": {
+  "model_list": [
+   {
+    "model": "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
+    "model_id": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
+    "model_lib": "http://127.0.0.1:51573/models/libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",
+    "vram_required_MB": 1060.2,
+    "low_resource_required": true,
+    "overrides": {
+     "context_window_size": 4096
+    }
+   }
+  ],
+  "useIndexedDBCache": false
+ },
+ "network": {
+  "requests": 18,
+  "bytes": 304497310,
+  "modelBytes": 290845588,
+  "vendorBytes": 13644618,
+  "ranged": 0,
+  "notFound": [],
+  "modelPaths": [
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/mlc-chat-config.json",
+   "/models/libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tokenizer.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tensor-cache.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_0.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_2.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_4.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_6.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_5.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_3.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_7.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_1.bin"
+  ]
+ },
+ "cacheInfo": {
+  "names": [
+   "webllm/config",
+   "webllm/wasm",
+   "webllm/model"
+  ],
+  "entries": {
+   "webllm/config": [
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/mlc-chat-config.json"
+   ],
+   "webllm/wasm": [
+    "http://127.0.0.1:51573/models/libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm"
+   ],
+   "webllm/model": [
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tokenizer.json",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tensor-cache.json",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_4.bin",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_2.bin",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_6.bin",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_0.bin",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_7.bin",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_5.bin",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_3.bin",
+    "http://127.0.0.1:51573/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_1.bin"
+   ]
+  },
+  "usage": 290859284,
+  "quota": 11028277524
+ },
+ "cacheSummary": {
+  "webllm/config": {
+   "entries": 1,
+   "sample": [
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/mlc-chat-config.json"
+   ]
+  },
+  "webllm/wasm": {
+   "entries": 1,
+   "sample": [
+    "<origin>/models/libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm"
+   ]
+  },
+  "webllm/model": {
+   "entries": 10,
+   "sample": [
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tokenizer.json",
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tensor-cache.json",
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_4.bin",
+    "<origin>/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_2.bin"
+   ]
+  }
+ },
+ "runs": {
+  "constrained": [
+   {
+    "id": "R01",
+    "request": "less green",
+    "ms": 67332,
+    "finish": "stop",
+    "completionTokens": 59,
+    "decodeTokPerS": 4.022860947807054,
+    "prefillTokPerS": 4.027165404951183,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "less_green"
+    ],
+    "clarify": false,
+    "text": "{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"less_green\",\n      \"amount\": \"lot\"\n   \n    ,\n    \"target\": \"global\"\n    }\n  ],\n  \"clarify\": null,\n  \"unsupported\": []\n}"
+   },
+   {
+    "id": "R03",
+    "request": "brighter water",
+    "ms": 17292,
+    "finish": "stop",
+    "completionTokens": 85,
+    "decodeTokPerS": 5.5506363408178165,
+    "prefillTokPerS": 99.95796160604569,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "brighter",
+     "less_red"
+    ],
+    "clarify": false,
+    "text": "{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"brighter\",\n      \"amount\": \"lot\"\n    ,\n    \"target\": \"global\"\n  },\n  {\n    \"intent\": \"less_red\",\n    \"amount\": \"lot\"\n  ,\n  \"target\": \"global\"\n  }\n] , \n\"clarify\": null,\n\"unsupported\": []\n}"
+   },
+   {
+    "id": "R05",
+    "request": "a lot warmer",
+    "ms": 18794,
+    "finish": "stop",
+    "completionTokens": 101,
+    "decodeTokPerS": 5.957309917273433,
+    "prefillTokPerS": 107.69463036456764,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "contrast_up"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"contrast_up\",\"amount\":\"lot\" ,\"target\":\"global\"}],\"clarify\":{\"question\":\"a lot warmer\",\"options\":[{\"label\":\"warm\",\"intent\":\"contrast_down\"},{\"label\":\"cold\",\"intent\":\"contrast_up\"}]},\"unsupported\":[\n  {\"clause\":\"contrast_down\",\"reason\":\"contrast_down is not an option for 'contrast_up'\"},\n  {\"clause\":\"contrast_up\",\"reason\":\"contrast_up is not an option for 'contrast_down'\"}\n]}"
+   },
+   {
+    "id": "R09",
+    "request": "it looks too sickly green, fix it",
+    "ms": 22464,
+    "finish": "stop",
+    "completionTokens": 121,
+    "decodeTokPerS": 5.6468462363579786,
+    "prefillTokPerS": 185.96787827557057,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "contrast_down"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"contrast_down\",\"amount\":\"normal\",\"target\":\"global\"}],\"clarify\":{\"question\":\"It looks too sickly green.\",\"options\":[\n  {\"label\":\"contrast_down\",\"intent\":\"contrast_down\"},\n  {\"label\":\"less_green\",\"intent\":\"contrast_down\"},\n  {\"label\":\"dehaze_down\",\"intent\":\"dehaze_down\"}\n]}\n,\"unsupported\":[\n  {\"clause\":\"contrast_down\",\"reason\":\"Contrast down is not an available intent.\"},\n  {\"clause\":\"less_green\",\"reason\":\"Less than green is not a valid intent.\"}\n]}"
+   },
+   {
+    "id": "R11",
+    "request": "this photo feels murky",
+    "ms": 23148,
+    "finish": "stop",
+    "completionTokens": 103,
+    "decodeTokPerS": 4.834535647716445,
+    "prefillTokPerS": 106.06284840599531,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "contrast_down"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"contrast_down\",\"amount\":\"normal\",\"target\":\"global\"}],\"clarify\":{\"question\":\"This photo looks blurry.\",\"options\":[\n  {\"label\":\"contrast_down\",\"intent\":\"contrast_down\"},\n  {\"label\":\"less_magenta\",\"intent\":\"contrast_down\"},\n  {\"label\":\"less_red\",\"intent\":\"contrast_down\"}\n]}\n,\"unsupported\":[\n  {\n    \"clause\":\"contrast_down\",\n    \"reason\":\"Contrast is already set to 'normal'.\"\n  }\n]}"
+   },
+   {
+    "id": "R14",
+    "request": "it's way too dark",
+    "ms": 17566,
+    "finish": "stop",
+    "completionTokens": 93,
+    "decodeTokPerS": 5.852789617682349,
+    "prefillTokPerS": 118.33671177263427,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "contrast_down"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"contrast_down\",\"amount\":\"normal\",\"target\":\"global\"}],\"clarify\":{\"question\":\"太暗了？\",\"options\":[\n  {\"label\":\"比正常亮度低\",\"intent\":\"contrast_down\"},\n  {\"label\":\"比正常亮度高\",\"intent\":\"contrast_up\"}\n]},\"unsupported\":[\n  {\"clause\":\"contrast_down\",\"reason\":\"这个指令只能用于提高对比度，不能用来降低对比度。\"}\n]}"
+   },
+   {
+    "id": "R15",
+    "request": "tone down the colours, they're too intense",
+    "ms": 20910,
+    "finish": "stop",
+    "completionTokens": 115,
+    "decodeTokPerS": 5.775456337151604,
+    "prefillTokPerS": 191.60425013262858,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "contrast_down"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"contrast_down\",\"amount\":\"normal\",\"target\":\"global\"}],\"clarify\":{\"question\":\"Reduce the intensity of colours to make them softer\",\"options\":[\n  {\"label\":\"contrast_down\",\"intent\":\"contrast_down\"},\n  {\"label\":\"contrast_up\",\"intent\":\"contrast_down\"},\n  {\"label\":\"less_magenta\",\"intent\":\"contrast_down\"}\n]}\n,\"unsupported\":[\n  {\n    \"clause\":\"tone down the tones, they're too intense\",\n    \"reason\":\"The request is ambiguous and could be interpreted differently.\"\n  }\n]}"
+   },
+   {
+    "id": "R17",
+    "request": "less green and a bit more contrast",
+    "ms": 47702,
+    "finish": "stop",
+    "completionTokens": 157,
+    "decodeTokPerS": 3.427690022526123,
+    "prefillTokPerS": 102.97104529955247,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "contrast_up",
+     "less_green"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"contrast_up\",\"amount\":\"bit\" ,\"target\":\"global\"},{\"intent\":\"less_green\",\"amount\":\"bit\" , \"target\":\"global\"}],\"clarify\":{\"question\":\"Less green and a bit more contrast\",\"options\":[\n  {\"label\":\"contrast_down\",\"intent\":\"contrast_down\"},\n  {\"label\":\"less_green\",\"intent\":\"less_green\"},\n  {\"label\":\"less_magenta\",\"intent\":\"less_magenta\"}\n]}\n,\"unsupported\":[\n  {\"clause\":\"less_green\",\"reason\":\"Less green is not an action that can be performed with the 'less_green' intent.\"},\n  {\"clause\":\"less_magenta\",\"reason\":\"Less magenta is not an action that can be performed with the 'less_magenta' intent.\"}\n]}"
+   },
+   {
+    "id": "R21",
+    "request": "make it better",
+    "ms": 22393,
+    "finish": "stop",
+    "completionTokens": 77,
+    "decodeTokPerS": 5.012399092460428,
+    "prefillTokPerS": 29.689234184239734,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "saturation_up",
+     "contrast_down"
+    ],
+    "clarify": false,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"saturation_up\",\"amount\":\"bit\" ,\"target\":\"global\"},{\"intent\":\"contrast_down\",\"amount\":\"normal\" , \"target\":\"global\"}],\"clarify\":null,\"unsupported\":[\n  {\"clause\":\"saturation_down\",\"reason\":\"unsure about saturation\"},\n  {\"clause\":\"contrast_up\",\"reason\":\"unsure about contrast\"}\n]}"
+   },
+   {
+    "id": "R23",
+    "request": "more vivid",
+    "ms": 26416,
+    "finish": "stop",
+    "completionTokens": 86,
+    "decodeTokPerS": 3.859163242584276,
+    "prefillTokPerS": 48.778253600584904,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "contrast_up"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"contrast_up\",\"amount\":\"normal\",\"target\":\"global\"}],\"clarify\":{\"question\":\"More vivid?\",\"options\":[{\"label\":\"Contrast up\",\"intent\":\"contrast_up\"},{\"label\":\"Contrast down\",\"intent\":\"contrast_down\"},{\"label\":\"Darker\",\"intent\":\"darker\"}]},\"unsupported\":[\n  {\"clause\":\"more_vivid\",\"reason\":\"no such intent\"}\n]}"
+   },
+   {
+    "id": "R26",
+    "request": "remove the diver",
+    "ms": 29643,
+    "finish": "stop",
+    "completionTokens": 113,
+    "decodeTokPerS": 4.185914398082265,
+    "prefillTokPerS": 75.0666479597234,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "clearer_water"
+    ],
+    "clarify": true,
+    "text": "{\"v\":1,\"ops\":[{\"intent\":\"clearer_water\",\"amount\":\"lot\",\"target\":\"global\"}],\"clarify\":{\"question\":\"remove the diver\",\"options\":[\n  {\"label\":\"less_red\",\"intent\":\"contrast_down\"},\n  {\"label\":\"less_green\",\"intent\":\"saturation_down\"},\n  {\"label\":\"more_red\",\"intent\":\"contrast_up\"}\n]},\"unsupported\":[\n  {\"clause\":\"remove the diver\",\"reason\":\"The request is ambiguous because 'remove the diver' cannot be done with the specified intents and actions. Please try to\" }\n]}"
+   },
+   {
+    "id": "R28",
+    "request": "add a shark",
+    "ms": 34161,
+    "finish": "stop",
+    "completionTokens": 131,
+    "decodeTokPerS": 4.096075014927659,
+    "prefillTokPerS": 89.88197740440293,
+    "jsonParses": true,
+    "schemaValid": true,
+    "intents": [
+     "saturation_down",
+     "contrast_down",
+     "less_red"
+    ],
+    "clarify": false,
+    "text": "{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"saturation_down\",\n      \"amount\": \"normal\"\n    ,\n    \"target\": \"global\"\n  },\n  {\n    \"intent\": \"contrast_down\",\n    \"amount\": \"normal\"\n  ,\n  \"target\": \"global\"\n} ,\n  {\"intent\": \"less_red\", \"amount\": \"normal\" , \"target\": \"global\"}\n] , \n\"clarify\": null,\n\"unsupported\": [{\"clause\": \"add a shark\", \"reason\": \"Ambiguous request, please provide more details or clarify the intent.\"}] }"
+   }
+  ],
+  "unconstrained": [
+   {
+    "id": "R01",
+    "request": "less green",
+    "ms": 49223,
+    "finish": "stop",
+    "completionTokens": 194,
+    "decodeTokPerS": 4.146676320784868,
+    "prefillTokPerS": 80.89324370440596,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [],
+    "intents": null,
+    "clarify": null,
+    "text": "{\n  \"intent\": less_green,\n  \"amount\": \"lot\",\n  \"clarify\": {\n    \"question\": \"What should I do to make the image look less green?\",\n    \"options\": [\n      {\"label\": \"Apply a color correction filter\", \"intent\": \"contrast_down\"},\n      {\"label\": \"Adjust the saturation level of the image\", \"intent\": \"saturation_up\"},\n      {\"label\": \"Use a contrast-enhancing tool like Adobe Photoshop or Lightroom\", \"intent\": \"contrast_down\"},\n      {\"label\": \"Reduce the brightness and increase the contrast\", \"intent\": \"less_green\"},\n      {\"label\": \"Apply dehazing effects\", \"intent\": \"dehaze_down\"},\n      {\"label\": \"Increase the saturation level of the image\", \"intent\": \"saturation_down\"},\n      {\"label\": \"Apply a global adjustment for better overall tone\", \"intent\": \"global\"}\n    ]\n  }\n}"
+   },
+   {
+    "id": "R03",
+    "request": "brighter water",
+    "ms": 13447,
+    "finish": "stop",
+    "completionTokens": 54,
+    "decodeTokPerS": 4.574999784061597,
+    "prefillTokPerS": 115.60693641469598,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [],
+    "intents": null,
+    "clarify": null,
+    "text": "```json\n{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"brighter\",\n      \"amount\": \"brighter\"\n    }\n  ],\n  \"clarify\": null,\n  \"unsupported\": []\n}\n```"
+   },
+   {
+    "id": "R05",
+    "request": "a lot warmer",
+    "ms": 4895,
+    "finish": "stop",
+    "completionTokens": 11,
+    "decodeTokPerS": 4.359387942204812,
+    "prefillTokPerS": 82.3710546574288,
+    "jsonParses": true,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": false,
+    "text": "{\"intent\":\"contrast_up\",\"amount\":\"lot\"}"
+   },
+   {
+    "id": "R09",
+    "request": "it looks too sickly green, fix it",
+    "ms": 7105,
+    "finish": "stop",
+    "completionTokens": 23,
+    "decodeTokPerS": 4.449478197685564,
+    "prefillTokPerS": 102.03608366846032,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": null,
+    "text": "```json\n{\n  \"intent\": \"contrast_down\",\n  \"amount\": \"contrast_down\"\n}\n```"
+   },
+   {
+    "id": "R11",
+    "request": "this photo feels murky",
+    "ms": 6849,
+    "finish": "stop",
+    "completionTokens": 23,
+    "decodeTokPerS": 4.630506619322179,
+    "prefillTokPerS": 102.69392433967883,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": null,
+    "text": "```json\n{\n  \"intent\": \"contrast_down\",\n  \"amount\": \"contrast_down\"\n}\n```"
+   },
+   {
+    "id": "R14",
+    "request": "it's way too dark",
+    "ms": 3641,
+    "finish": "stop",
+    "completionTokens": 12,
+    "decodeTokPerS": 6.1155278814907525,
+    "prefillTokPerS": 117.45513866231647,
+    "jsonParses": true,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": false,
+    "text": "{\"intent\":\"less_red\",\"amount\":\"contrast_down\"}"
+   },
+   {
+    "id": "R15",
+    "request": "tone down the colours, they're too intense",
+    "ms": 7334,
+    "finish": "stop",
+    "completionTokens": 23,
+    "decodeTokPerS": 4.974449418934089,
+    "prefillTokPerS": 75.65857349167689,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": null,
+    "text": "```json\n{\n  \"intent\": \"contrast_down\",\n  \"amount\": \"contrast_down\"\n}\n```"
+   },
+   {
+    "id": "R17",
+    "request": "less green and a bit more contrast",
+    "ms": 3298,
+    "finish": "stop",
+    "completionTokens": 11,
+    "decodeTokPerS": 8.00768737904384,
+    "prefillTokPerS": 106.48170761738751,
+    "jsonParses": true,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": false,
+    "text": "{\"intent\":\"contrast_up\",\"amount\":\"bit\"}"
+   },
+   {
+    "id": "R21",
+    "request": "make it better",
+    "ms": 34996,
+    "finish": "stop",
+    "completionTokens": 143,
+    "decodeTokPerS": 4.279351226257377,
+    "prefillTokPerS": 120.42768711311199,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": null,
+    "text": "Sure! Here's a more polished version of your request:\n\n---\n\n**Your Photo-Editing Request:**\n\n{\"v\":1,\"ops\":[{\"intent\":\"saturation_up\",\"amount\":\"bit\"},{\"intent\":\"contrast_down\",\"amount\":\"bit\"}],\"clarify\":null,\"unsupported\":[\n  {\"question\":\"What should I do with the saturation and contrast settings?\",\"options\":[\n    {\"label\":\"Increase saturation\",\"intent\":\"saturation_up\"},\n    {\"label\":\"Decrease saturation\",\"intent\":\"saturation_down\"}\n  ],\n  \"options\":[\"increase\",\"decrease\"],\n  \"supported\":[\"increase\",\"decrease\"]\n]}\n]}\n\n---\n\nIf you have any other questions or need further clarification, please let me know."
+   },
+   {
+    "id": "R23",
+    "request": "more vivid",
+    "ms": 2754,
+    "finish": "stop",
+    "completionTokens": 11,
+    "decodeTokPerS": 11.610356436175003,
+    "prefillTokPerS": 112.6328591846164,
+    "jsonParses": true,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": false,
+    "text": "{\"intent\":\"contrast_up\",\"amount\":\"lot\"}"
+   },
+   {
+    "id": "R26",
+    "request": "remove the diver",
+    "ms": 59536,
+    "finish": "length",
+    "completionTokens": 256,
+    "decodeTokPerS": 4.445141721595716,
+    "prefillTokPerS": 102.47079103736979,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": null,
+    "text": "```json\n{\n  \"v\": 1,\n  \"ops\": [],\n  \"clarify\": {\n    \"question\": \"Remove the 'd' from 'remove the diver'\",\n    \"options\": [\n      {\"label\": \"saturate\", \"intent\": \"saturation_down\"},\n      {\"label\": \"contrast\", \"intent\": \"contrast_down\"},\n      {\"label\": \"bolder\", \"intent\": \"bolder\"},\n      {\"label\": \"darker\", \"intent\": \"darker\"},\n      {\"label\": \"warmer\", \"intent\": \"warmer\"},\n      {\"label\": \"colder\", \"intent\": \"colder\"},\n      {\"label\": \"less_green\", \"intent\": \"less_green\"},\n      {\"label\": \"less_magenta\", \"intent\": \"less_magenta\"},\n      {\"label\": \"more_red\", \"intent\": \"more_red\"},\n      {\"label\": \"less_red\", \"intent\": \"less_red\"},\n      {\"label\": \"dehaze_up\", \"intent\": \"dehaze_up\"},\n      {\"label\": \"dehaze_down\", \"intent\": \"dehaze_down\"},\n      {\"label\": \"clearer_water\", \"intent\": \"clearer_water\"},\n      {\"label\": \""
+   },
+   {
+    "id": "R28",
+    "request": "add a shark",
+    "ms": 11979,
+    "finish": "stop",
+    "completionTokens": 52,
+    "decodeTokPerS": 5.134607252841303,
+    "prefillTokPerS": 105.03067484662576,
+    "jsonParses": false,
+    "schemaValid": false,
+    "errors": [
+     " must have required property 'v'",
+     " must have required property 'ops'"
+    ],
+    "intents": null,
+    "clarify": null,
+    "text": "```json\n{\n  \"v\": 1,\n  \"ops\": [\n    {\n      \"intent\": \"add\",\n      \"amount\": \"shark\"\n    }\n  ],\n  \"clarify\": null,\n  \"unsupported\": []\n}\n```"
+   }
+  ]
+ },
+ "summary": {
+  "constrainedValid": 12,
+  "unconstrainedValid": 0,
+  "total": 12,
+  "constrainedMedianMs": 23148,
+  "decodeTokPerSMedian": 5.012399092460428
+ },
+ "memPeakRun": {
+  "total_priv_MB": 2485.9,
+  "total_ws_MB": 2788.4,
+  "by_type_priv_MB": {
+   "utility": 34.6,
+   "gpu-process": 1668.4,
+   "renderer": 748.4,
+   "browser": 139.5,
+   "crashpad-handler": 3.9
+  },
+  "by_type_ws_MB": {
+   "utility": 109.6,
+   "gpu-process": 1767.8,
+   "renderer": 843.4,
+   "browser": 274.3,
+   "crashpad-handler": 20.2
+  },
+  "max_single_process_priv_MB": {
+   "utility": 15.8,
+   "gpu-process": 1668.4,
+   "renderer": 731,
+   "browser": 139.5,
+   "crashpad-handler": 3.9
+  },
+  "samples": 1508
+ },
+ "runtimeStats": "prefill: 105.0307 tokens/sec, decoding: 5.1346 tokens/sec",
+ "warmLoad": {
+  "ok": true,
+  "loadMs": 1911.1000000238419,
+  "error": null,
+  "serverRequests": [
+   "200 /app/workers/llm-worker.mjs",
+   "200 /app/workers/lockdown.mjs",
+   "200 /app/workers/instr.mjs",
+   "200 /vendor/web-llm/index.js",
+   "200 /app/sw.js"
+  ],
+  "shardBytesFromServer": 0,
+  "wallMs": 1917
+ },
+ "csp": {
+  "pageViolations": [],
+  "workerViolations": []
+ },
+ "workerBehaviour": {
+  "workersCreatedByPage": [
+   {
+    "url": "/app/workers/llm-worker.mjs?csp=worker",
+    "opts": {
+     "type": "module",
+     "name": "llm"
+    }
+   },
+   {
+    "url": "/app/workers/llm-worker.mjs?csp=worker",
+    "opts": {
+     "type": "module",
+     "name": "llm"
+    }
+   }
+  ],
+  "blobUrlsInPage": [],
+  "inst": []
+ },
+ "lockdown": {
+  "calls": 0,
+  "blocked": [],
+  "apis": [],
+  "urls": []
+ },
+ "swSaw": {
+  "total": 21,
+  "blocked": 0,
+  "fromWorker": 21,
+  "paths": [
+   "/vendor/web-llm/index.js",
+   "/app/workers/llm-worker.mjs",
+   "/app/workers/lockdown.mjs",
+   "/app/workers/instr.mjs",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/mlc-chat-config.json",
+   "/models/libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tokenizer.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tensor-cache.json",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_0.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_2.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_4.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_6.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_5.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_3.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_7.bin",
+   "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_1.bin"
+  ]
+ },
+ "netAudit": {
+  "serverPaths": 17,
+  "interestingPaths": 13,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "other": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/web-llm/index.js"
+    ]
+   },
+   "model-config-or-tokenizer": {
+    "n": 3,
+    "seenBySW": 3,
+    "seenBySWFromWorker": 3,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/mlc-chat-config.json",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tokenizer.json",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tensor-cache.json"
+    ]
+   },
+   "webllm-lib-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/models/libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm"
+    ]
+   },
+   "model-weights": {
+    "n": 8,
+    "seenBySW": 8,
+    "seenBySWFromWorker": 8,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_0.bin",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_2.bin",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_4.bin",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_6.bin",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_5.bin",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_3.bin",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_7.bin",
+     "/models/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_1.bin"
+    ]
+   }
+  }
+ },
+ "browserErrors": [],
+ "finishedAt": "2026-12-07T14:19:11.802Z"
+}

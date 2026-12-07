@@ -1,0 +1,209 @@
+{
+ "ep": "wasm",
+ "image": "ext06.jpg",
+ "error": null,
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:54149/app/"
+ },
+ "memBaseline": {
+  "total_priv_MB": 0,
+  "total_ws_MB": 0,
+  "by_type_priv_MB": {},
+  "by_type_ws_MB": {},
+  "max_single_process_priv_MB": {},
+  "samples": 0
+ },
+ "load": {
+  "loadMs": 16997.399999976158,
+  "inputNames": [
+   "image",
+   "mask"
+  ],
+  "outputNames": [
+   "output"
+  ],
+  "ortVersion": {
+   "common": "1.22.0-dev.20250409-89f8206ba4",
+   "web": "1.22.0-dev.20250409-89f8206ba4"
+  },
+  "meta": [
+   {
+    "name": "image",
+    "isTensor": true,
+    "type": "float32",
+    "shape": [
+     "batch",
+     3,
+     512,
+     512
+    ]
+   },
+   {
+    "name": "mask",
+    "isTensor": true,
+    "type": "float32",
+    "shape": [
+     "batch",
+     1,
+     512,
+     512
+    ]
+   }
+  ]
+ },
+ "memAfterLoad": {
+  "total_priv_MB": 1376,
+  "total_ws_MB": 1746.2,
+  "by_type_priv_MB": {
+   "utility": 34.3,
+   "renderer": 1174.3,
+   "crashpad-handler": 2.9,
+   "browser": 71.4,
+   "gpu-process": 97.9
+  },
+  "by_type_ws_MB": {
+   "utility": 101.8,
+   "renderer": 1309.7,
+   "crashpad-handler": 11,
+   "browser": 206,
+   "gpu-process": 126.7
+  },
+  "max_single_process_priv_MB": {
+   "utility": 16.5,
+   "renderer": 995.7,
+   "crashpad-handler": 2.9,
+   "browser": 71.4,
+   "gpu-process": 97.9
+  },
+  "samples": 38
+ },
+ "run": {
+  "outDims": [
+   1,
+   3,
+   512,
+   512
+  ],
+  "outType": "float32",
+  "min": 0,
+  "max": 253.9231719970703,
+  "mean": 76.69500857818196,
+  "nan": 0,
+  "firstMs": 26215.80000001192,
+  "times": [
+   26215.80000001192,
+   28429.100000023842,
+   27261.299999952316,
+   23826.100000023842
+  ],
+  "medianMs": 27261.299999952316
+ },
+ "memPeakRun": {
+  "total_priv_MB": 1734.7,
+  "total_ws_MB": 2129.4,
+  "by_type_priv_MB": {
+   "utility": 34.3,
+   "renderer": 1194.6,
+   "crashpad-handler": 3.8,
+   "browser": 86.7,
+   "gpu-process": 608.5
+  },
+  "by_type_ws_MB": {
+   "utility": 108.6,
+   "renderer": 1309.7,
+   "crashpad-handler": 20.2,
+   "browser": 311.4,
+   "gpu-process": 627.9
+  },
+  "max_single_process_priv_MB": {
+   "utility": 16.5,
+   "renderer": 1104.8,
+   "crashpad-handler": 3.8,
+   "browser": 86.7,
+   "gpu-process": 511.4
+  },
+  "samples": 343
+ },
+ "ortLogLines": [
+  "error: 2026-12-07 19:22:50.939900 [I:onnxruntime:, inference_session.cc:594 TraceSessionOptions] Session Options {  execution_mode:0 execution_order:DEFAULT enable_profiling:0 optimized_model_filepath:\"\" enable_mem_pattern:0 enable_mem_reuse:1 enable_cpu_mem_arena:0 profile_file_prefix: session_logid: session_log_severity_level:0 session_log_verbosity_level:0 max_num_graph_transformation_steps:10 graph_o",
+  "error: 2026-12-07 19:22:51.631300 [I:onnxruntime:, inference_session.cc:1847 Initialize] Adding default CPU execution provider.",
+  "error: 2026-12-07 19:22:51.743600 [I:onnxruntime:, graph_partitioner.cc:1070 InlineFunctionsAOT] This model does not have any local functions defined. AOT Inlining is not performed"
+ ],
+ "ortLogCount": 400,
+ "server": {
+  "modelBytes": 208044816,
+  "ranged": 0,
+  "notFound": []
+ },
+ "csp": {
+  "pageViolations": [],
+  "workerViolations": []
+ },
+ "workerBehaviour": {
+  "workersCreated": 1,
+  "blobUrlsInPage": 0,
+  "inst": []
+ },
+ "lockdown": {
+  "calls": 3,
+  "blocked": [],
+  "apis": [
+   "fetch"
+  ]
+ },
+ "netAudit": {
+  "serverPaths": 5,
+  "interestingPaths": 4,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "library-module": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/ort/ort-wasm-simd-threaded.jsep.mjs"
+    ]
+   },
+   "ort-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "model-weights": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "other": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   }
+  }
+ },
+ "browserErrors": [
+  "console.error: 2026-12-07 19:22:50.939900 [I:onnxruntime:, inference_session.cc:594 TraceSessionOptions] Session Options {  execution_mode:0 execution_order:DEFAULT enable_profiling:0 optimized_model_filepath:\"\" enable_mem_pattern:0 enable_mem_reuse:1 enable_cpu_mem_arena:0 profile_file_prefix: session_logid: session_log_severity_level:0 session_log_verbosity_level:0 max_num_graph_transformation_steps:10 graph_optimization_level:3 intra_op_param:OrtThreadPoolParams { thread_pool_size: 0 auto_set_affinity: 0 allow_spinning: 1 dynamic_block_base_: 0 stack_size: 0 affinity_str:  set_denormal_as_zero: 0 } inter_op_param:OrtThreadPoolParams { thread_pool_size: 0 auto_set_affinity: 0 allow_spinning: 1 dynamic_block_base_: 0 stack_size: 0 affinity_str:  set_denormal_as_zero: 0 } use_per_session_threads:0 thread_pool_allow_spinning:1 use_deterministic_compute:0 config_options: {   session.use_ort_model_bytes_directly: 1 } }",
+  "console.error: 2026-12-07 19:22:50.943600 [I:onnxruntime:, inference_session.cc:414 operator()] Flush-to-zero and denormal-as-zero are off",
+  "console.error: 2026-12-07 19:22:50.943999 [I:onnxruntime:, inference_session.cc:495 ConstructorCommon] Using global/env threadpools since use_per_session_threads_ is false",
+  "console.error: 2026-12-07 19:22:51.630800 [I:onnxruntime:, inference_session.cc:1810 Initialize] Initializing session.",
+  "console.error: 2026-12-07 19:22:51.631300 [I:onnxruntime:, inference_session.cc:1847 Initialize] Adding default CPU execution provider.",
+  "console.error: 2026-12-07 19:22:51.743600 [I:onnxruntime:, graph_partitioner.cc:1070 InlineFunctionsAOT] This model does not have any local functions defined. AOT Inlining is not performed",
+  "console.error: 2026-12-07 19:22:51.768199 [I:onnxruntime:, graph_transformer.cc:15 Apply] GraphTransformer EnsureUniqueDQForNodeUnit modified: 0 with status: OK",
+  "console.error: 2026-12-07 19:22:51.805800 [I:onnxruntime:, graph_transformer.cc:15 Apply] GraphTransformer Level1_RuleBasedTransformer modified: 1 with status: OK",
+  "console.error: 2026-12-07 19:22:52.039999 [I:onnxruntime:, graph_transformer.cc:15 Apply] GraphTransformer DoubleQDQPairsRemover modified: 0 with status: OK",
+  "console.error: 2026-12-07 19:22:52.422600 [I:onnxruntime:, constant_sharing.cc:248 ApplyImpl] Total shared scalar initializer count: 7032"
+ ],
+ "finishedAt": "2026-12-07T13:54:53.688Z"
+}

@@ -1,0 +1,408 @@
+{
+ "config": "clipseg-uint8-webgpu",
+ "cfg": {
+  "model": "clipseg",
+  "dtype": "uint8",
+  "device": "webgpu"
+ },
+ "images": 10,
+ "maxSide": 640,
+ "error": null,
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:60993/app/"
+ },
+ "workerInfo": {
+  "gpu": {
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-formats-tier1",
+    "texture-compression-bc",
+    "dual-source-blending",
+    "core-features-and-limits",
+    "float32-filterable",
+    "indirect-first-instance",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "texture-formats-tier2",
+    "timestamp-query",
+    "clip-distances",
+    "shader-f16",
+    "primitive-index",
+    "texture-component-swizzle",
+    "subgroups"
+   ],
+   "f16": true,
+   "maxBufferSize": 2147483648
+  },
+  "sab": false,
+  "coi": false,
+  "version": "3.8.1",
+  "hasPerformanceMemory": false
+ },
+ "memBaseline": {
+  "total_priv_MB": 911.4,
+  "total_ws_MB": 1373.5,
+  "by_type_priv_MB": {
+   "renderer": 227.8,
+   "utility": 32.4,
+   "crashpad-handler": 2.9,
+   "gpu-process": 579.2,
+   "browser": 69.1
+  },
+  "by_type_ws_MB": {
+   "renderer": 470.7,
+   "utility": 97.3,
+   "crashpad-handler": 10.9,
+   "gpu-process": 594,
+   "browser": 200.8
+  },
+  "max_single_process_priv_MB": {
+   "renderer": 42.2,
+   "utility": 15.5,
+   "crashpad-handler": 2.9,
+   "gpu-process": 579.2,
+   "browser": 69.1
+  },
+  "samples": 2
+ },
+ "load": {
+  "loadMs": 8295.600000023842,
+  "tokenizerMs": 327.60000002384186,
+  "modelMs": 7968
+ },
+ "loadWallMs": 8302,
+ "memAfterLoad": {
+  "total_priv_MB": 1531.8,
+  "total_ws_MB": 1979.8,
+  "by_type_priv_MB": {
+   "renderer": 836.2,
+   "utility": 33.1,
+   "crashpad-handler": 2.9,
+   "gpu-process": 596.6,
+   "browser": 205.5
+  },
+  "by_type_ws_MB": {
+   "renderer": 1056.3,
+   "utility": 100.7,
+   "crashpad-handler": 10.9,
+   "gpu-process": 617.6,
+   "browser": 348.4
+  },
+  "max_single_process_priv_MB": {
+   "renderer": 652.8,
+   "utility": 16.2,
+   "crashpad-handler": 2.9,
+   "gpu-process": 596.6,
+   "browser": 205.5
+  },
+  "samples": 15
+ },
+ "perImage": [
+  {
+   "image": "ext01.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 468,
+   "modelMs": 30508,
+   "totalMs": 30976
+  },
+  {
+   "image": "ext02.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 113,
+   "modelMs": 18533,
+   "totalMs": 18646
+  },
+  {
+   "image": "ext03.jpg",
+   "w": 640,
+   "h": 425,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 124,
+   "modelMs": 18827,
+   "totalMs": 18951
+  },
+  {
+   "image": "ext04.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 112,
+   "modelMs": 27777,
+   "totalMs": 27889
+  },
+  {
+   "image": "ext05.jpg",
+   "w": 640,
+   "h": 480,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 182,
+   "modelMs": 31326,
+   "totalMs": 31507
+  },
+  {
+   "image": "ext06.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 357,
+   "modelMs": 36709,
+   "totalMs": 37066
+  },
+  {
+   "image": "ext07.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 572,
+   "modelMs": 38603,
+   "totalMs": 39175
+  },
+  {
+   "image": "ext08.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 208,
+   "modelMs": 28241,
+   "totalMs": 28450
+  },
+  {
+   "image": "ext09.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 104,
+   "modelMs": 32283,
+   "totalMs": 32387
+  },
+  {
+   "image": "ext10.jpg",
+   "w": 608,
+   "h": 640,
+   "dims": [
+    6,
+    352,
+    352
+   ],
+   "preMs": 164,
+   "modelMs": 16650,
+   "totalMs": 16813
+  }
+ ],
+ "repeatSameImageMs": [
+  21522,
+  21312,
+  23234,
+  19323,
+  25588
+ ],
+ "repeatSameImageMedianMs": 21522,
+ "run": {
+  "firstTotalMs": 30976,
+  "medianTotalMsExclFirst": 28450,
+  "minTotalMs": 16813,
+  "maxTotalMs": 39175,
+  "medianModelMsExclFirst": 28241
+ },
+ "memPeakRun": {
+  "total_priv_MB": 2431,
+  "total_ws_MB": 2869.2,
+  "by_type_priv_MB": {
+   "renderer": 1151.7,
+   "utility": 34.3,
+   "crashpad-handler": 3.9,
+   "gpu-process": 1568.6,
+   "browser": 205.5
+  },
+  "by_type_ws_MB": {
+   "renderer": 1308.1,
+   "utility": 110.7,
+   "crashpad-handler": 20.1,
+   "gpu-process": 1709,
+   "browser": 348.4
+  },
+  "max_single_process_priv_MB": {
+   "renderer": 968.8,
+   "utility": 16.3,
+   "crashpad-handler": 3.9,
+   "gpu-process": 1568.6,
+   "browser": 205.5
+  },
+  "samples": 1027
+ },
+ "wallRunMs": 401750,
+ "server": {
+  "requests": 23,
+  "modelBytes": 140371439,
+  "vendorBytes": 21640503,
+  "ranged": 0,
+  "notFound": [],
+  "modelPaths": [
+   "/models/Xenova/clipseg-rd64-refined/tokenizer.json",
+   "/models/Xenova/clipseg-rd64-refined/tokenizer_config.json",
+   "/models/Xenova/clipseg-rd64-refined/preprocessor_config.json",
+   "/models/Xenova/clipseg-rd64-refined/config.json",
+   "/models/Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx"
+  ]
+ },
+ "csp": {
+  "pageViolations": [],
+  "workerViolations": []
+ },
+ "workerBehaviour": {
+  "workersCreated": 1,
+  "blobUrlsInPage": 0,
+  "inst": []
+ },
+ "lockdown": {
+  "calls": 21,
+  "blocked": [],
+  "apis": [
+   "fetch"
+  ]
+ },
+ "swSaw": {
+  "total": 26,
+  "blocked": 0
+ },
+ "netAudit": {
+  "serverPaths": 18,
+  "interestingPaths": 17,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "model-config-or-tokenizer": {
+    "n": 4,
+    "seenBySW": 4,
+    "seenBySWFromWorker": 4,
+    "seenByLockdown": 4,
+    "notSeenByLockdown": []
+   },
+   "model-weights": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "library-module": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs"
+    ]
+   },
+   "ort-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "other": {
+    "n": 10,
+    "seenBySW": 10,
+    "seenBySWFromWorker": 10,
+    "seenByLockdown": 10,
+    "notSeenByLockdown": []
+   }
+  }
+ },
+ "cacheInfo": {
+  "names": [
+   "uwe-models-v1"
+  ],
+  "entries": {
+   "uwe-models-v1": [
+    "http://127.0.0.1:60993/models/Xenova/clipseg-rd64-refined/tokenizer_config.json",
+    "http://127.0.0.1:60993/models/Xenova/clipseg-rd64-refined/tokenizer.json",
+    "http://127.0.0.1:60993/models/Xenova/clipseg-rd64-refined/preprocessor_config.json",
+    "http://127.0.0.1:60993/models/Xenova/clipseg-rd64-refined/config.json",
+    "http://127.0.0.1:60993/models/Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx"
+   ]
+  },
+  "usage": 140377108,
+  "quota": 10877795348
+ },
+ "warmLoad": {
+  "ok": true,
+  "loadMs": 5650.5,
+  "error": null,
+  "serverRequests": [
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm",
+   "/app/sw.js"
+  ],
+  "onnxFetchedFromServer": false,
+  "wallMs": 5663
+ },
+ "consoleTail": [
+  "error: \u001b[0;93m2026-12-07 19:10:34.194498 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+  "error: \u001b[0;93m2026-12-07 19:10:34.199998 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
+ ],
+ "browserErrors": [
+  "console.error: \u001b[0;93m2026-12-07 19:03:46.345500 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:03:46.354500 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:04:17.273299 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:04:37.492899 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:04:56.785299 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:05:25.078799 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:05:57.302099 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:06:37.823399 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:07:18.107799 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m",
+  "console.error: \u001b[0;93m2026-12-07 19:07:47.312099 [W:onnxruntime:, execution_frame.cc:876 VerifyOutputSizes] Expected shape from model of {-1,-1,-1,-1} does not match actual shape of {6,352,352} for output logits\u001b[m"
+ ],
+ "finishedAt": "2026-12-07T13:40:38.333Z",
+ "totalWallMs": 428441
+}

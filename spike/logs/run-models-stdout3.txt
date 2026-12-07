@@ -1,0 +1,3 @@
+clipseg-uint8-wasm ok load 4882 ms; run {"firstTotalMs":18828,"medianTotalMsExclFirst":18021,"minTotalMs":13589,"maxTotalMs":29422,"medianModelMsExclFirst":17931} ; peak 2019.8 MB
+clipseg-uint8-webgpu ok load 8296 ms; run {"firstTotalMs":30976,"medianTotalMsExclFirst":28450,"minTotalMs":16813,"maxTotalMs":39175,"medianModelMsExclFirst":28241} ; peak 2431 MB
+clipseg-q4f16-wasm ok load 9498 ms; run {"firstTotalMs":46367,"medianTotalMsExclFirst":34442,"minTotalMs":22639,"maxTotalMs":53935,"medianModelMsExclFirst":34268} ; peak 2165.9 MB

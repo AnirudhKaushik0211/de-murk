@@ -50,7 +50,7 @@ async function runConfig(name) {
     } else {
       const per = []; fs.mkdirSync(path.join(OUT, name), { recursive: true }); fs.mkdirSync(PIX, { recursive: true });
       for (const img of IMAGES) {
-        const args = cfg.model === 'clipseg' ? { image: img, maxSide: MAXSIDE, prompts: PROMPTS, returnLogits: true, returnPixels: true } : { image: img, maxSide: MAXSIDE, returnDepth: true, returnPixels: true };
+        const args = cfg.model === 'clipseg' ? { image: img, maxSide: MAXSIDE, prompts: PROMPTS, returnLogits: true, returnPixels: true, returnInputs: true } : { image: img, maxSide: MAXSIDE, returnDepth: true, returnPixels: true, returnInputs: true };
         const r = await S.call('tf', cfg.model + 'Run', args);
         if (!r.ok) { res.error = { stage: 'run ' + img, ...r.error }; break; }
         const x = r.result;
@@ -58,6 +58,7 @@ async function runConfig(name) {
         if (!fs.existsSync(pixFile)) fs.writeFileSync(pixFile, JSON.stringify({ w: x.w, h: x.h, rgba: x.rgba }));
         const data = cfg.model === 'clipseg' ? x.logits : x.depth;
         fs.writeFileSync(path.join(OUT, name, img + '.f32'), Buffer.from(data, 'base64'));
+        if (x.inputs) { const id = path.join(TMP, 'inputs-' + cfg.model); fs.mkdirSync(id, { recursive: true }); fs.writeFileSync(path.join(id, img + '.json'), JSON.stringify(x.inputs)); }
         per.push({ image: img, w: x.w, h: x.h, dims: x.dims, inputDims: x.inputDims, preMs: Math.round(x.preMs), modelMs: Math.round(x.modelMs), totalMs: Math.round(x.totalMs) });
       }
       res.perImage = per;
@@ -101,11 +102,13 @@ async function runConfig(name) {
   let names = process.argv.slice(2); if (names.includes('all')) names = Object.keys(CONFIGS);
   for (const n of names) {
     const t = Date.now(); const r = await runConfig(n); r.finishedAt = new Date().toISOString(); r.totalWallMs = Date.now() - t;
-    writeLog('m0-models-' + n + '.json', r);
+    writeLog('m0-models-' + n + (process.env.UWE_BROWSER ? '-' + process.env.UWE_BROWSER : '') + '.json', r);
     console.log(n, r.error ? 'ERROR ' + JSON.stringify(r.error).slice(0, 300) : 'ok', 'load', r.load && Math.round(r.load.loadMs), 'ms; run', String(JSON.stringify(r.run)).slice(0, 200), '; peak', r.memPeakRun && r.memPeakRun.total_priv_MB, 'MB');
   }
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });
+
+
 
 
 

@@ -9,17 +9,20 @@ async function probeRun(label, workerQs) {
   const S = await session({});
   const out = { label, workerQs };
   try {
-    await S.b.setBlocked(['https://example.com/*', 'http://example.com/*', 'wss://example.com/*']);
+    // cross-origin target that stays on this machine: localhost:<port> is a different origin from 127.0.0.1:<port> but the same loopback server, so any leak is visible in the server log and nothing reaches the internet.
+    const cross = 'http://localhost:' + S.srv.port + '/app/__cross-origin-probe';
+    out.crossUrl = cross;
     out.sw = await S.json('window.uwe.registerSW()');
     await S.startWorker('tf', 'tf-worker', workerQs);
-    out.probe = (await S.call('tf', 'probe', { url: 'https://example.com/' })).result;
+    out.probe = (await S.call('tf', 'probe', { url: cross, ws: 'ws://localhost:' + S.srv.port + '/app/__ws-probe' })).result;
     await sleep(800);
     const d = await S.drain();
     out.pageReceivedSwBlocked = d.blocked.map((b) => b.url);
     out.pageReceivedLockdownReports = d.lockLog.filter((x) => !x.ok).map((x) => x.api + ' ' + x.url);
-    out.swLogForExample = d.swLog.filter((x) => /example\.com/.test(x.url)).map((x) => ({ url: x.url, allowed: x.allowed, fromPage: x.fromPage, dest: x.dest }));
+    out.swSawCross = d.swLog.filter((x) => /__cross-origin-probe|__ws-probe/.test(x.url)).map((x) => ({ url: x.url, allowed: x.allowed, mode: x.mode }));
+    out.serverReceivedCross = (await S.serverLog()).filter((e) => /__cross-origin-probe|__ws-probe/.test(e.path)).map((e) => e.method + ' ' + e.path + ' ' + e.status);
     out.violations = d.instLog.filter((x) => x.kind === 'csp-violation');
-    out.cdpRequestsToExample = S.b.requests.filter((u) => /example\.com/.test(u));
+    out.cdpRequestsCross = S.b.requests.filter((u) => /__cross-origin-probe|__ws-probe/.test(u));
   } catch (e) { out.error = e.message; } finally { await S.close(); }
   return out;
 }
@@ -53,8 +56,10 @@ async function policyVariant(label, qs, loadArgs) {
 }
 (async () => {
   const res = { startedAt: new Date().toISOString() };
-  res.swLayerAlone = await probeRun('SW gate only (lockdown disabled with lock=off)', '?csp=worker&lock=off');
-  res.lockdownOn = await probeRun('lockdown first, SW also present', '?csp=worker');
+  // GitHub Pages sends no CSP header on worker scripts, so the Pages-like cases use no ?csp= parameter.
+  res.swLayerAlone = await probeRun('Pages-like: no worker CSP header, lockdown disabled (lock=off): service worker gate alone', '?lock=off');
+  res.lockdownOn = await probeRun('Pages-like: no worker CSP header, lockdown first, service worker present', '');
+  res.headerCspOnly = await probeRun('worker script served WITH the design CSP header, lockdown disabled', '?csp=worker&lock=off');
   res.pageCsp = await pageProbe();
   res.variants = [];
   res.variants.push(await policyVariant('design worker CSP (script-src self wasm-unsafe-eval; worker-src self; connect-src self)', '?csp=worker'));
@@ -63,7 +68,9 @@ async function policyVariant(label, qs, loadArgs) {
   res.variants.push(await policyVariant('same, worker-src self blob:', '?csp=workerBlob', { device: 'wasm', proxy: true }));
   writeLog('m0-csp-sw.json', res);
   const brief = (o) => JSON.stringify(o).slice(0, 700);
-  console.log('SW alone:', brief(res.swLayerAlone)); console.log('Lockdown:', brief(res.lockdownOn)); console.log('Page:', brief(res.pageCsp));
+  console.log('SW alone:', brief(res.swLayerAlone)); console.log('Header CSP only:', brief(res.headerCspOnly)); console.log('Lockdown:', brief(res.lockdownOn)); console.log('Page:', brief(res.pageCsp));
   for (const v of res.variants) console.log('Variant:', v.label, brief({ load: v.load, run: v.run, violations: v.violations, other: v.otherInst, err: v.error }));
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });
+
+

@@ -1,0 +1,260 @@
+{
+ "config": "minilm-q8-wasm",
+ "cfg": {
+  "model": "minilm",
+  "dtype": "q8",
+  "device": "wasm"
+ },
+ "images": 10,
+ "maxSide": 640,
+ "error": null,
+ "browser": "Chrome/158.0.8127.88",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:57844/app/"
+ },
+ "workerInfo": {
+  "gpu": {
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-formats-tier1",
+    "texture-compression-bc",
+    "dual-source-blending",
+    "core-features-and-limits",
+    "float32-filterable",
+    "indirect-first-instance",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "clip-distances",
+    "shader-f16",
+    "timestamp-query",
+    "texture-formats-tier2",
+    "primitive-index",
+    "texture-component-swizzle",
+    "subgroups"
+   ],
+   "f16": true,
+   "maxBufferSize": 2147483648
+  },
+  "sab": false,
+  "coi": false,
+  "version": "3.8.1",
+  "hasPerformanceMemory": false
+ },
+ "memBaseline": {
+  "total_priv_MB": 804.1,
+  "total_ws_MB": 1136.9,
+  "by_type_priv_MB": {
+   "utility": 20.9,
+   "renderer": 154.9,
+   "crashpad-handler": 2.9,
+   "browser": 46.6,
+   "gpu-process": 578.9
+  },
+  "by_type_ws_MB": {
+   "utility": 58.7,
+   "renderer": 319.9,
+   "crashpad-handler": 11.1,
+   "browser": 154.5,
+   "gpu-process": 592.7
+  },
+  "max_single_process_priv_MB": {
+   "utility": 12.7,
+   "renderer": 39.4,
+   "crashpad-handler": 2.9,
+   "browser": 46.6,
+   "gpu-process": 578.9
+  },
+  "samples": 3
+ },
+ "load": {
+  "loadMs": 3842.2999999523163
+ },
+ "loadWallMs": 3847,
+ "memAfterLoad": {
+  "total_priv_MB": 1085.7,
+  "total_ws_MB": 1374.3,
+  "by_type_priv_MB": {
+   "utility": 21.8,
+   "renderer": 431.7,
+   "crashpad-handler": 2.9,
+   "browser": 71.9,
+   "gpu-process": 578.9
+  },
+  "by_type_ws_MB": {
+   "utility": 62.9,
+   "renderer": 551.1,
+   "crashpad-handler": 11.1,
+   "browser": 184.7,
+   "gpu-process": 592.7
+  },
+  "max_single_process_priv_MB": {
+   "utility": 13.6,
+   "renderer": 332.3,
+   "crashpad-handler": 2.9,
+   "browser": 71.9,
+   "gpu-process": 578.9
+  },
+  "samples": 7
+ },
+ "run": {
+  "dims": [
+   8,
+   384
+  ],
+  "batch8FirstMs": 403.10000002384186,
+  "single": {
+   "firstMs": 30.30000001192093,
+   "medianMs": 30,
+   "times": [
+    30.30000001192093,
+    31,
+    21.80000001192093,
+    32.5,
+    30,
+    25.399999976158142,
+    29.30000001192093,
+    32.5,
+    29.69999998807907,
+    25.5,
+    25.5,
+    39.89999997615814
+   ]
+  }
+ },
+ "memPeakRun": {
+  "total_priv_MB": 1186.4,
+  "total_ws_MB": 1456,
+  "by_type_priv_MB": {
+   "utility": 21.9,
+   "renderer": 532.3,
+   "crashpad-handler": 2.9,
+   "browser": 71.9,
+   "gpu-process": 578.9
+  },
+  "by_type_ws_MB": {
+   "utility": 62.9,
+   "renderer": 632.6,
+   "crashpad-handler": 11.1,
+   "browser": 184.7,
+   "gpu-process": 592.7
+  },
+  "max_single_process_priv_MB": {
+   "utility": 13.7,
+   "renderer": 433,
+   "crashpad-handler": 2.9,
+   "browser": 71.9,
+   "gpu-process": 578.9
+  },
+  "samples": 9
+ },
+ "wallRunMs": 782,
+ "server": {
+  "requests": 6,
+  "modelBytes": 23685047,
+  "vendorBytes": 21640503,
+  "ranged": 0,
+  "notFound": [],
+  "modelPaths": [
+   "/models/Xenova/all-MiniLM-L6-v2/tokenizer.json",
+   "/models/Xenova/all-MiniLM-L6-v2/tokenizer_config.json",
+   "/models/Xenova/all-MiniLM-L6-v2/config.json",
+   "/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx"
+  ]
+ },
+ "csp": {
+  "pageViolations": [],
+  "workerViolations": []
+ },
+ "workerBehaviour": {
+  "workersCreated": 1,
+  "blobUrlsInPage": 0,
+  "inst": []
+ },
+ "lockdown": {
+  "calls": 5,
+  "blocked": [],
+  "apis": [
+   "fetch"
+  ]
+ },
+ "swSaw": {
+  "total": 10,
+  "blocked": 0
+ },
+ "netAudit": {
+  "serverPaths": 6,
+  "interestingPaths": 6,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "model-config-or-tokenizer": {
+    "n": 3,
+    "seenBySW": 3,
+    "seenBySWFromWorker": 3,
+    "seenByLockdown": 3,
+    "notSeenByLockdown": []
+   },
+   "model-weights": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "library-module": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs"
+    ]
+   },
+   "ort-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   }
+  }
+ },
+ "cacheInfo": {
+  "names": [
+   "uwe-models-v1"
+  ],
+  "entries": {
+   "uwe-models-v1": [
+    "http://127.0.0.1:57844/models/Xenova/all-MiniLM-L6-v2/tokenizer_config.json",
+    "http://127.0.0.1:57844/models/Xenova/all-MiniLM-L6-v2/tokenizer.json",
+    "http://127.0.0.1:57844/models/Xenova/all-MiniLM-L6-v2/config.json",
+    "http://127.0.0.1:57844/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx"
+   ]
+  },
+  "usage": 23690004,
+  "quota": 10761108244
+ },
+ "warmLoad": {
+  "ok": true,
+  "loadMs": 2339.5,
+  "error": null,
+  "serverRequests": [
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm"
+  ],
+  "onnxFetchedFromServer": false,
+  "wallMs": 2362
+ },
+ "consoleTail": [],
+ "browserErrors": [],
+ "finishedAt": "2026-12-07T14:44:20.475Z",
+ "totalWallMs": 15638
+}

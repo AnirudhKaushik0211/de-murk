@@ -1,0 +1,1309 @@
+{
+ "note": "Node onnxruntime-node 1.21.0 CPU on browser-preprocessed tensors",
+ "depth": {
+  "depth-uint8-wasm": {
+   "n": 10,
+   "minSpearman": 0.9650891179102106,
+   "meanSpearman": 0.9878735904152298,
+   "gate": true,
+   "per": [
+    {
+     "img": "ext01.jpg",
+     "spearman": 0.9978764694378505
+    },
+    {
+     "img": "ext02.jpg",
+     "spearman": 0.9857334154571593
+    },
+    {
+     "img": "ext03.jpg",
+     "spearman": 0.9933165499618009
+    },
+    {
+     "img": "ext04.jpg",
+     "spearman": 0.9706154761221326
+    },
+    {
+     "img": "ext05.jpg",
+     "spearman": 0.9920299386001351
+    },
+    {
+     "img": "ext06.jpg",
+     "spearman": 0.9816229523436775
+    },
+    {
+     "img": "ext07.jpg",
+     "spearman": 0.993592279351351
+    },
+    {
+     "img": "ext08.jpg",
+     "spearman": 0.9997992659950132
+    },
+    {
+     "img": "ext09.jpg",
+     "spearman": 0.9650891179102106
+    },
+    {
+     "img": "ext10.jpg",
+     "spearman": 0.9990604389729677
+    }
+   ]
+  },
+  "depth-q4f16-webgpu": {
+   "n": 10,
+   "minSpearman": 0.9166505273577213,
+   "meanSpearman": 0.9693026898339863,
+   "gate": false,
+   "per": [
+    {
+     "img": "ext01.jpg",
+     "spearman": 0.9906239322530853
+    },
+    {
+     "img": "ext02.jpg",
+     "spearman": 0.9511492969065147
+    },
+    {
+     "img": "ext03.jpg",
+     "spearman": 0.9863718065756961
+    },
+    {
+     "img": "ext04.jpg",
+     "spearman": 0.9412370229514496
+    },
+    {
+     "img": "ext05.jpg",
+     "spearman": 0.9648808750948014
+    },
+    {
+     "img": "ext06.jpg",
+     "spearman": 0.9611349460343515
+    },
+    {
+     "img": "ext07.jpg",
+     "spearman": 0.9871696876661845
+    },
+    {
+     "img": "ext08.jpg",
+     "spearman": 0.9977159688607954
+    },
+    {
+     "img": "ext09.jpg",
+     "spearman": 0.9166505273577213
+    },
+    {
+     "img": "ext10.jpg",
+     "spearman": 0.9960928346392642
+    }
+   ]
+  },
+  "depth-uint8-webgpu": {
+   "n": 10,
+   "minSpearman": 0.9649237195351694,
+   "meanSpearman": 0.9878280381779285,
+   "gate": true,
+   "per": [
+    {
+     "img": "ext01.jpg",
+     "spearman": 0.9978100110442284
+    },
+    {
+     "img": "ext02.jpg",
+     "spearman": 0.9841226873093005
+    },
+    {
+     "img": "ext03.jpg",
+     "spearman": 0.9936991757696606
+    },
+    {
+     "img": "ext04.jpg",
+     "spearman": 0.9714743102277114
+    },
+    {
+     "img": "ext05.jpg",
+     "spearman": 0.9921961820070532
+    },
+    {
+     "img": "ext06.jpg",
+     "spearman": 0.9818080054663635
+    },
+    {
+     "img": "ext07.jpg",
+     "spearman": 0.9934823210946174
+    },
+    {
+     "img": "ext08.jpg",
+     "spearman": 0.999707479290874
+    },
+    {
+     "img": "ext09.jpg",
+     "spearman": 0.9649237195351694
+    },
+    {
+     "img": "ext10.jpg",
+     "spearman": 0.9990564900343079
+    }
+   ]
+  },
+  "depth-q4f16-wasm": {
+   "n": 10,
+   "minSpearman": 0.9162259697777688,
+   "meanSpearman": 0.9690957116162744,
+   "gate": false,
+   "per": [
+    {
+     "img": "ext01.jpg",
+     "spearman": 0.9907971668272693
+    },
+    {
+     "img": "ext02.jpg",
+     "spearman": 0.9531007184220202
+    },
+    {
+     "img": "ext03.jpg",
+     "spearman": 0.9871348492489379
+    },
+    {
+     "img": "ext04.jpg",
+     "spearman": 0.9400396315357927
+    },
+    {
+     "img": "ext05.jpg",
+     "spearman": 0.9599766426092053
+    },
+    {
+     "img": "ext06.jpg",
+     "spearman": 0.9622012252196459
+    },
+    {
+     "img": "ext07.jpg",
+     "spearman": 0.9875029729246819
+    },
+    {
+     "img": "ext08.jpg",
+     "spearman": 0.9978091236844874
+    },
+    {
+     "img": "ext09.jpg",
+     "spearman": 0.9162259697777688
+    },
+    {
+     "img": "ext10.jpg",
+     "spearman": 0.996168815912934
+    }
+   ]
+  }
+ },
+ "clipseg": {
+  "clipseg-uint8-wasm": {
+   "n": 10,
+   "meanIoU_allNonEmpty": 0.6464114422011533,
+   "pairs": 31,
+   "meanIoU_masksAtLeast1pct": 0.6880867779465698,
+   "pairsAtLeast1pct": 28,
+   "minLogitPearson": 0.9460520208971052,
+   "per": [
+    {
+     "img": "ext01.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.8685768927510946,
+       "areaFrac": 0.423
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.8529577012601333,
+       "areaFrac": 0.0992
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9460520208971052
+    },
+    {
+     "img": "ext02.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9850932617002762,
+       "areaFrac": 0.423
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.8834819697557192,
+       "areaFrac": 0.0416
+      },
+      {
+       "p": "coral",
+       "iou": 0.9775932627591571,
+       "areaFrac": 0.4763
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9927202125142364
+    },
+    {
+     "img": "ext03.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9677406475825449,
+       "areaFrac": 0.7951
+      },
+      {
+       "p": "a fish",
+       "iou": 0.63772557030984,
+       "areaFrac": 0.0155
+      },
+      {
+       "p": "a diver",
+       "iou": 0.5947349570200573,
+       "areaFrac": 0.0446
+      },
+      {
+       "p": "coral",
+       "iou": 0.8215694870670759,
+       "areaFrac": 0.0169
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9885030928481751
+    },
+    {
+     "img": "ext04.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.985066874431892,
+       "areaFrac": 0.8036
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.03913679590343819,
+       "areaFrac": 0.0221
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9852587035803124
+    },
+    {
+     "img": "ext05.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.8511023362948338,
+       "areaFrac": 0.5081
+      },
+      {
+       "p": "a fish",
+       "iou": 0.6363636363636364,
+       "areaFrac": 0.0626
+      },
+      {
+       "p": "a diver",
+       "iou": 0.22926829268292684,
+       "areaFrac": 0.0016
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0.8331323485076877,
+       "areaFrac": 0.0455
+      }
+     ],
+     "logitPearson": 0.9945733423827141
+    },
+    {
+     "img": "ext06.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9804530473051497,
+       "areaFrac": 0.417
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.945260347129506,
+       "areaFrac": 0.0422
+      },
+      {
+       "p": "coral",
+       "iou": 0.9680754182406908,
+       "areaFrac": 0.4734
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9862829487474725
+    },
+    {
+     "img": "ext07.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9580485660916382,
+       "areaFrac": 0.3658
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0.0402
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0.0479
+      }
+     ],
+     "logitPearson": 0.9683329583821502
+    },
+    {
+     "img": "ext08.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.96402822223079,
+       "areaFrac": 0.4185
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.8261802575107297,
+       "areaFrac": 0.0368
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0.0212
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9506943084163814
+    },
+    {
+     "img": "ext09.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.5430566330488751,
+       "areaFrac": 0.0095
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.9244901708616572,
+       "areaFrac": 0.0415
+      },
+      {
+       "p": "the sky",
+       "iou": 0.013607399794450154,
+       "areaFrac": 0.1963
+      }
+     ],
+     "logitPearson": 0.9507710352151202
+    },
+    {
+     "img": "ext10.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9567771378648366,
+       "areaFrac": 0.6792
+      },
+      {
+       "p": "a fish",
+       "iou": 0.7808158822309765,
+       "areaFrac": 0.3114
+      },
+      {
+       "p": "a diver",
+       "iou": 0.014417591536147703,
+       "areaFrac": 0.0778
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9844684374675111
+    }
+   ]
+  },
+  "clipseg-q4f16-wasm": {
+   "n": 10,
+   "meanIoU_allNonEmpty": 0.4085510603498865,
+   "pairs": 39,
+   "meanIoU_masksAtLeast1pct": 0.5676678240672333,
+   "pairsAtLeast1pct": 28,
+   "minLogitPearson": 0.7344626508431437,
+   "per": [
+    {
+     "img": "ext01.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.7367130008176614,
+       "areaFrac": 0.423
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.5613511770396646,
+       "areaFrac": 0.0992
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.8750276928639812
+    },
+    {
+     "img": "ext02.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9510664306956886,
+       "areaFrac": 0.423
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.8993194904903158,
+       "areaFrac": 0.0416
+      },
+      {
+       "p": "coral",
+       "iou": 0.5198319242303587,
+       "areaFrac": 0.4763
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9513067665939821
+    },
+    {
+     "img": "ext03.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9377657711741458,
+       "areaFrac": 0.7951
+      },
+      {
+       "p": "a fish",
+       "iou": 0.0010095911155981827,
+       "areaFrac": 0.0155
+      },
+      {
+       "p": "a diver",
+       "iou": 0.3795189003436426,
+       "areaFrac": 0.0446
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0.0169
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9479538600879219
+    },
+    {
+     "img": "ext04.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.8608562558909748,
+       "areaFrac": 0.8036
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.13490575347873285,
+       "areaFrac": 0.0221
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.8564988211097996
+    },
+    {
+     "img": "ext05.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.7969475021772962,
+       "areaFrac": 0.5081
+      },
+      {
+       "p": "a fish",
+       "iou": 0.17470234586820702,
+       "areaFrac": 0.0626
+      },
+      {
+       "p": "a diver",
+       "iou": 0.03879227976304223,
+       "areaFrac": 0.0016
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0.6763765978367748,
+       "areaFrac": 0.0455
+      }
+     ],
+     "logitPearson": 0.9652347265987645
+    },
+    {
+     "img": "ext06.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.9434833602111128,
+       "areaFrac": 0.417
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.9123144104803493,
+       "areaFrac": 0.0422
+      },
+      {
+       "p": "coral",
+       "iou": 0.5580955303262759,
+       "areaFrac": 0.4734
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.9382323566662194
+    },
+    {
+     "img": "ext07.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.840154682684569,
+       "areaFrac": 0.3658
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.27531592249368153,
+       "areaFrac": 0.0402
+      },
+      {
+       "p": "the sky",
+       "iou": 0.1556985294117647,
+       "areaFrac": 0.0479
+      }
+     ],
+     "logitPearson": 0.905986559153303
+    },
+    {
+     "img": "ext08.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.933372992266508,
+       "areaFrac": 0.4185
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.5686689930209372,
+       "areaFrac": 0.0368
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0.0212
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.7344626508431437
+    },
+    {
+     "img": "ext09.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0,
+       "areaFrac": 0.0095
+      },
+      {
+       "p": "a fish",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.8620495495495496,
+       "areaFrac": 0.0415
+      },
+      {
+       "p": "the sky",
+       "iou": 0.46783535705351476,
+       "areaFrac": 0.1963
+      }
+     ],
+     "logitPearson": 0.9179422396206274
+    },
+    {
+     "img": "ext10.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.8725250093395874,
+       "areaFrac": 0.6792
+      },
+      {
+       "p": "a fish",
+       "iou": 0.8748199958856202,
+       "areaFrac": 0.3114
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0.0778
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": null,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": null,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.944761039522118
+    }
+   ]
+  },
+  "clipseg-uint8-webgpu": {
+   "n": 10,
+   "meanIoU_allNonEmpty": 0.040553243137215755,
+   "pairs": 60,
+   "meanIoU_masksAtLeast1pct": 0.08683887417337481,
+   "pairsAtLeast1pct": 28,
+   "minLogitPearson": -0.02087983706404328,
+   "per": [
+    {
+     "img": "ext01.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.049493956026523685,
+       "areaFrac": 0.423
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.09548055882848006,
+       "areaFrac": 0.0992
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.025975523846825704
+    },
+    {
+     "img": "ext02.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.07332666294164274,
+       "areaFrac": 0.423
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.046245855045002365,
+       "areaFrac": 0.0416
+      },
+      {
+       "p": "coral",
+       "iou": 0.3164652233585691,
+       "areaFrac": 0.4763
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.02636357190193831
+    },
+    {
+     "img": "ext03.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.16709494249554882,
+       "areaFrac": 0.7951
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0.0155
+      },
+      {
+       "p": "a diver",
+       "iou": 0.04022079116835327,
+       "areaFrac": 0.0446
+      },
+      {
+       "p": "coral",
+       "iou": 0.014538326458937396,
+       "areaFrac": 0.0169
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.05108948850259644
+    },
+    {
+     "img": "ext04.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.1785040315663064,
+       "areaFrac": 0.8036
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.07260871304556547,
+       "areaFrac": 0.0221
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.010785799540306312
+    },
+    {
+     "img": "ext05.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.21525363604114933,
+       "areaFrac": 0.5081
+      },
+      {
+       "p": "a fish",
+       "iou": 0.00834575260804769,
+       "areaFrac": 0.0626
+      },
+      {
+       "p": "a diver",
+       "iou": 0.001706111378450501,
+       "areaFrac": 0.0016
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0.08349588831516543,
+       "areaFrac": 0.0455
+      }
+     ],
+     "logitPearson": 0.023862916464631193
+    },
+    {
+     "img": "ext06.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.04580313569077614,
+       "areaFrac": 0.417
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.07143280925541383,
+       "areaFrac": 0.0422
+      },
+      {
+       "p": "coral",
+       "iou": 0.10549997680639525,
+       "areaFrac": 0.4734
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": 0.05600028806932995
+    },
+    {
+     "img": "ext07.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.2810740648067059,
+       "areaFrac": 0.3658
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.029288702928870293,
+       "areaFrac": 0.0402
+      },
+      {
+       "p": "the sky",
+       "iou": 0.10083098190478657,
+       "areaFrac": 0.0479
+      }
+     ],
+     "logitPearson": 0.045471164182718564
+    },
+    {
+     "img": "ext08.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.09020352999424602,
+       "areaFrac": 0.4185
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0.03733495219304902,
+       "areaFrac": 0.0368
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0.039231488346603914,
+       "areaFrac": 0.0212
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": -0.008741176824293255
+    },
+    {
+     "img": "ext09.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0,
+       "areaFrac": 0.0095
+      },
+      {
+       "p": "a fish",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "a diver",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0.0415
+      },
+      {
+       "p": "the sky",
+       "iou": 0.050920741570237654,
+       "areaFrac": 0.1963
+      }
+     ],
+     "logitPearson": 0.0007046717974296218
+    },
+    {
+     "img": "ext10.jpg",
+     "prompts": [
+      {
+       "p": "water",
+       "iou": 0.11899625949468756,
+       "areaFrac": 0.6792
+      },
+      {
+       "p": "a fish",
+       "iou": 0.060649981627403746,
+       "areaFrac": 0.3114
+      },
+      {
+       "p": "a diver",
+       "iou": 0.03914751433602745,
+       "areaFrac": 0.0778
+      },
+      {
+       "p": "coral",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "sand",
+       "iou": 0,
+       "areaFrac": 0
+      },
+      {
+       "p": "the sky",
+       "iou": 0,
+       "areaFrac": 0
+      }
+     ],
+     "logitPearson": -0.02087983706404328
+    }
+   ]
+  }
+ }
+}

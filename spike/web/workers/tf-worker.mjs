@@ -60,7 +60,7 @@ const tasks = {
     state.cs.model = await T.CLIPSegForImageSegmentation.from_pretrained(id, { dtype, device });
     return { loadMs: performance.now() - t0, tokenizerMs: tTok - t0, modelMs: performance.now() - tTok };
   },
-  async clipsegRun({ image, maxSide, prompts, returnLogits, returnPixels }) {
+  async clipsegRun({ image, maxSide, prompts, returnLogits, returnPixels, returnInputs }) {
     const im = await decode(image, maxSide); const raw = toRaw(im);
     const t0 = performance.now();
     const text = state.cs.tok(prompts, { padding: true, truncation: true });
@@ -71,6 +71,7 @@ const tasks = {
     const res = { dims: out.logits.dims, preMs: t1 - t0, modelMs: t2 - t1, totalMs: t2 - t0 };
     if (returnLogits) res.logits = b64(out.logits.data);
     if (returnPixels) res.rgba = b64(im.rgba);
+    if (returnInputs) res.inputs = { pixel_values: { dims: pix.pixel_values.dims, data: b64(pix.pixel_values.data) }, input_ids: { dims: text.input_ids.dims, data: Array.from(text.input_ids.data, Number) }, attention_mask: { dims: text.attention_mask.dims, data: Array.from(text.attention_mask.data, Number) } };
     res.w = im.w; res.h = im.h;
     return res;
   },
@@ -83,7 +84,7 @@ const tasks = {
     state.dp.model = await T.AutoModelForDepthEstimation.from_pretrained(id, { dtype, device });
     return { loadMs: performance.now() - t0, processorMs: tP - t0, modelMs: performance.now() - tP };
   },
-  async depthRun({ image, maxSide, returnDepth, returnPixels }) {
+  async depthRun({ image, maxSide, returnDepth, returnPixels, returnInputs }) {
     const im = await decode(image, maxSide); const raw = toRaw(im);
     const t0 = performance.now();
     const inp = await state.dp.proc(raw);
@@ -94,17 +95,18 @@ const tasks = {
     const res = { dims: d.dims, inputDims: inp.pixel_values.dims, preMs: t1 - t0, modelMs: t2 - t1, totalMs: t2 - t0, w: im.w, h: im.h };
     if (returnDepth) res.depth = b64(d.data);
     if (returnPixels) res.rgba = b64(im.rgba);
+    if (returnInputs) res.inputs = { pixel_values: { dims: inp.pixel_values.dims, data: b64(inp.pixel_values.data) } };
     return res;
   },
   async dispose() { for (const k of Object.keys(state)) { const v = state[k]; if (v && v.model && v.model.dispose) await v.model.dispose(); } return {}; },
-  async consoleLines() { return { lines: self.__uweConsole.slice(-200) }; },
+  async consoleLines() { return { lines: self.__uweConsole.slice(-60), important: self.__uweImportant.slice(0, 120), total: self.__uweTotalLines(), tail: self.__uweTail.slice(-80) }; },
 };
 
-tasks.probe = async ({ url }) => {
+tasks.probe = async ({ url, ws }) => {
   const out = {};
   try { await fetch(url); out.fetch = 'resolved'; } catch (e) { out.fetch = 'rejected: ' + e.message; }
-  try { const x = new XMLHttpRequest(); x.open('GET', url); x.send(); out.xhr = 'sent'; } catch (e) { out.xhr = 'threw: ' + e.message; }
-  try { new WebSocket('wss://example.com/'); out.ws = 'constructed'; } catch (e) { out.ws = 'threw: ' + e.message; }
+  try { const x = new XMLHttpRequest(); x.open('GET', url); await new Promise((r) => { x.onload = () => { out.xhrResult = 'load ' + x.status; r(); }; x.onerror = () => { out.xhrResult = 'error event'; r(); }; x.send(); setTimeout(r, 3000); }); out.xhr = 'sent'; } catch (e) { out.xhr = 'threw: ' + e.message; }
+  try { const s = new WebSocket(ws || 'wss://example.com/'); out.ws = 'constructed'; await new Promise((r) => { s.onerror = () => { out.wsResult = 'error event'; r(); }; s.onopen = () => { out.wsResult = 'OPEN'; s.close(); r(); }; setTimeout(r, 3000); }); } catch (e) { out.ws = 'threw: ' + e.message; }
   try { 'use strict'; Object.defineProperty(self, 'fetch', { value: () => 'restored' }); out.redefine = 'redefined: ' + String(self.fetch).slice(0, 30); } catch (e) { out.redefine = 'threw: ' + e.message; }
   try { self.fetch = () => 'assigned'; out.assign = 'assignment ' + (String(self.fetch).includes('assigned') ? 'WORKED' : 'silently ignored'); } catch (e) { out.assign = 'threw: ' + e.message; }
   return out;
@@ -115,6 +117,10 @@ self.onmessage = async (ev) => {
   catch (e) { self.postMessage({ id, ok: false, error: { name: e && e.name, message: String(e && e.message || e), stack: String(e && e.stack || '').split('\n').slice(0, 6).join('\n') } }); }
 };
 self.postMessage({ id: 0, ok: true, result: 'ready' });
+
+
+
+
 
 
 

@@ -32,6 +32,12 @@ if (!OFF) {
   if (self.navigator && self.navigator.sendBeacon) {
     try { Object.defineProperty(self.navigator, 'sendBeacon', { value: (u) => { report('sendBeacon', String(u), false); throw new TypeError('uwe-blocked'); }, writable: false, configurable: false }); } catch (e) { /* ignore */ }
   }
+  // M0 finding: WebLLM downloads shards with Cache.prototype.add(url), which fetches internally and never calls self.fetch. Wrap add/addAll too (?lock=nocache skips this, to reproduce the gap).
+  if (self.Cache && !/[?&]lock=nocache\b/.test(self.location.search)) {
+    const P = self.Cache.prototype; const oAdd = P.add, oAll = P.addAll;
+    Object.defineProperty(P, 'add', { value: function add(req) { const a = allow(req); report('Cache.add', a.url, a.ok); if (!a.ok) return Promise.reject(new TypeError('uwe-blocked')); return oAdd.call(this, req); }, writable: false, configurable: false });
+    Object.defineProperty(P, 'addAll', { value: function addAll(reqs) { for (const r of reqs) { const a = allow(r); report('Cache.addAll', a.url, a.ok); if (!a.ok) return Promise.reject(new TypeError('uwe-blocked')); } return oAll.call(this, reqs); }, writable: false, configurable: false });
+  }
   if (typeof self.importScripts === 'function') {
     const orig = self.importScripts.bind(self);
     lock('importScripts', (...urls) => { for (const u of urls) { const a = allow(u); report('importScripts', a.url, a.ok); if (!a.ok) throw new TypeError('uwe-blocked'); } return orig(...urls); });

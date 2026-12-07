@@ -11,15 +11,15 @@
  "browser": "Edg/158.0.4370.61",
  "sw": {
   "ok": true,
-  "scope": "http://127.0.0.1:54805/app/"
+  "scope": "http://127.0.0.1:56376/app/"
  },
  "workerInfo": {
   "gpu": {
    "features": [
     "depth32float-stencil8",
     "rg11b10ufloat-renderable",
-    "bgra8unorm-storage",
     "texture-formats-tier1",
+    "bgra8unorm-storage",
     "texture-compression-bc",
     "dual-source-blending",
     "core-features-and-limits",
@@ -47,60 +47,60 @@
   "hasPerformanceMemory": false
  },
  "memBaseline": {
-  "total_priv_MB": 896,
-  "total_ws_MB": 1343.6,
+  "total_priv_MB": 905.9,
+  "total_ws_MB": 1356.8,
   "by_type_priv_MB": {
-   "gpu-process": 575.3,
-   "renderer": 223.3,
-   "utility": 23.2,
+   "renderer": 229.6,
    "crashpad-handler": 2.9,
-   "browser": 71.3
+   "utility": 30.7,
+   "browser": 65.4,
+   "gpu-process": 577.3
   },
   "by_type_ws_MB": {
-   "gpu-process": 590.7,
-   "renderer": 467.2,
-   "utility": 73.3,
-   "crashpad-handler": 10.9,
-   "browser": 201.6
+   "renderer": 472.8,
+   "crashpad-handler": 10.7,
+   "utility": 93.5,
+   "browser": 187.5,
+   "gpu-process": 592.4
   },
   "max_single_process_priv_MB": {
-   "gpu-process": 575.3,
-   "renderer": 43.9,
-   "utility": 15.2,
+   "renderer": 44.7,
    "crashpad-handler": 2.9,
-   "browser": 71.3
+   "utility": 13.8,
+   "browser": 65.4,
+   "gpu-process": 577.3
   },
-  "samples": 3
+  "samples": 2
  },
  "load": {
-  "loadMs": 4970,
-  "processorMs": 28.5,
-  "modelMs": 4941.5
+  "loadMs": 2530.800000011921,
+  "processorMs": 22.900000035762787,
+  "modelMs": 2508
  },
- "loadWallMs": 4978,
+ "loadWallMs": 2544,
  "memAfterLoad": {
-  "total_priv_MB": 1103.2,
-  "total_ws_MB": 1537.3,
+  "total_priv_MB": 1117.1,
+  "total_ws_MB": 1557,
   "by_type_priv_MB": {
-   "gpu-process": 575.3,
-   "renderer": 433.3,
-   "utility": 24,
+   "renderer": 441.7,
    "crashpad-handler": 2.9,
-   "browser": 68.3
+   "utility": 31.9,
+   "browser": 65.6,
+   "gpu-process": 577.3
   },
   "by_type_ws_MB": {
-   "gpu-process": 590.7,
-   "renderer": 660,
-   "utility": 76.7,
-   "crashpad-handler": 10.9,
-   "browser": 201.6
+   "renderer": 669.8,
+   "crashpad-handler": 10.7,
+   "utility": 95.8,
+   "browser": 189.9,
+   "gpu-process": 592.4
   },
   "max_single_process_priv_MB": {
-   "gpu-process": 575.3,
-   "renderer": 253.9,
-   "utility": 15.9,
+   "renderer": 256.8,
    "crashpad-handler": 2.9,
-   "browser": 68.3
+   "utility": 15,
+   "browser": 65.6,
+   "gpu-process": 577.3
   },
   "samples": 6
  },
@@ -120,9 +120,9 @@
     350,
     518
    ],
-   "preMs": 198,
-   "modelMs": 7942,
-   "totalMs": 8140
+   "preMs": 190,
+   "modelMs": 6123,
+   "totalMs": 6313
   },
   {
    "image": "ext02.jpg",
@@ -139,9 +139,9 @@
     350,
     518
    ],
-   "preMs": 50,
-   "modelMs": 5089,
-   "totalMs": 5138
+   "preMs": 69,
+   "modelMs": 4579,
+   "totalMs": 4648
   },
   {
    "image": "ext03.jpg",
@@ -158,9 +158,9 @@
     350,
     518
    ],
-   "preMs": 44,
-   "modelMs": 5379,
-   "totalMs": 5422
+   "preMs": 35,
+   "modelMs": 2942,
+   "totalMs": 2977
   },
   {
    "image": "ext04.jpg",
@@ -177,9 +177,9 @@
     350,
     518
    ],
-   "preMs": 37,
-   "modelMs": 4768,
-   "totalMs": 4805
+   "preMs": 36,
+   "modelMs": 2740,
+   "totalMs": 2775
   },
   {
    "image": "ext05.jpg",
@@ -196,9 +196,9 @@
     518,
     686
    ],
-   "preMs": 53,
-   "modelMs": 12525,
-   "totalMs": 12577
+   "preMs": 37,
+   "modelMs": 7443,
+   "totalMs": 7480
   },
   {
    "image": "ext06.jpg",
@@ -215,9 +215,9 @@
     350,
     518
    ],
-   "preMs": 26,
-   "modelMs": 2469,
-   "totalMs": 2495
+   "preMs": 23,
+   "modelMs": 2812,
+   "totalMs": 2835
   },
   {
    "image": "ext07.jpg",
@@ -234,9 +234,9 @@
     350,
     518
    ],
-   "preMs": 25,
-   "modelMs": 3402,
-   "totalMs": 3427
+   "preMs": 29,
+   "modelMs": 3289,
+   "totalMs": 3319
   },
   {
    "image": "ext08.jpg",
@@ -253,9 +253,9 @@
     350,
     518
    ],
-   "preMs": 72,
-   "modelMs": 3692,
-   "totalMs": 3763
+   "preMs": 32,
+   "modelMs": 2989,
+   "totalMs": 3021
   },
   {
    "image": "ext09.jpg",
@@ -272,9 +272,9 @@
     350,
     518
    ],
-   "preMs": 50,
-   "modelMs": 2667,
-   "totalMs": 2718
+   "preMs": 20,
+   "modelMs": 2567,
+   "totalMs": 2587
   },
   {
    "image": "ext10.jpg",
@@ -291,47 +291,55 @@
     546,
     518
    ],
-   "preMs": 39,
-   "modelMs": 4910,
-   "totalMs": 4950
+   "preMs": 37,
+   "modelMs": 4434,
+   "totalMs": 4471
   }
  ],
+ "repeatSameImageMs": [
+  2708,
+  3401,
+  3080,
+  3289,
+  2692
+ ],
+ "repeatSameImageMedianMs": 3080,
  "run": {
-  "firstTotalMs": 8140,
-  "medianTotalMsExclFirst": 4805,
-  "minTotalMs": 2495,
-  "maxTotalMs": 12577,
-  "medianModelMsExclFirst": 4768
+  "firstTotalMs": 6313,
+  "medianTotalMsExclFirst": 3021,
+  "minTotalMs": 2587,
+  "maxTotalMs": 7480,
+  "medianModelMsExclFirst": 2989
  },
  "memPeakRun": {
-  "total_priv_MB": 1390.3,
-  "total_ws_MB": 1779.7,
+  "total_priv_MB": 1451.8,
+  "total_ws_MB": 1862.3,
   "by_type_priv_MB": {
-   "gpu-process": 612.4,
-   "renderer": 704.3,
-   "utility": 34.1,
+   "renderer": 741.5,
    "crashpad-handler": 3.8,
-   "browser": 75.2
+   "utility": 33.8,
+   "browser": 95.1,
+   "gpu-process": 623.8
   },
   "by_type_ws_MB": {
-   "gpu-process": 632.2,
-   "renderer": 883.6,
-   "utility": 100.5,
-   "crashpad-handler": 20.2,
-   "browser": 221.3
+   "renderer": 923.3,
+   "crashpad-handler": 20,
+   "utility": 108.4,
+   "browser": 233.1,
+   "gpu-process": 643
   },
   "max_single_process_priv_MB": {
-   "gpu-process": 612.4,
-   "renderer": 551.4,
-   "utility": 16,
+   "renderer": 561.6,
    "crashpad-handler": 3.8,
-   "browser": 75.2
+   "utility": 16,
+   "browser": 95.1,
+   "gpu-process": 623.8
   },
-  "samples": 151
+  "samples": 167
  },
- "wallRunMs": 56132,
+ "wallRunMs": 61217,
  "server": {
-  "requests": 16,
+  "requests": 21,
   "modelBytes": 27259300,
   "vendorBytes": 21640503,
   "ranged": 0,
@@ -352,15 +360,62 @@
   "inst": []
  },
  "lockdown": {
-  "calls": 14,
+  "calls": 19,
   "blocked": [],
   "apis": [
    "fetch"
   ]
  },
  "swSaw": {
-  "total": 19,
+  "total": 24,
   "blocked": 0
+ },
+ "netAudit": {
+  "serverPaths": 16,
+  "interestingPaths": 15,
+  "notSeenBySW": [],
+  "outsideAllowlist": [],
+  "swBlocked": 0,
+  "lockBlocked": 0,
+  "byCategory": {
+   "model-config-or-tokenizer": {
+    "n": 2,
+    "seenBySW": 2,
+    "seenBySWFromWorker": 2,
+    "seenByLockdown": 2,
+    "notSeenByLockdown": []
+   },
+   "model-weights": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "library-module": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 0,
+    "notSeenByLockdown": [
+     "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs"
+    ]
+   },
+   "ort-wasm": {
+    "n": 1,
+    "seenBySW": 1,
+    "seenBySWFromWorker": 1,
+    "seenByLockdown": 1,
+    "notSeenByLockdown": []
+   },
+   "other": {
+    "n": 10,
+    "seenBySW": 10,
+    "seenBySWFromWorker": 10,
+    "seenByLockdown": 10,
+    "notSeenByLockdown": []
+   }
+  }
  },
  "cacheInfo": {
   "names": [
@@ -368,9 +423,9 @@
   ],
   "entries": {
    "uwe-models-v1": [
-    "http://127.0.0.1:54805/models/onnx-community/depth-anything-v2-small/preprocessor_config.json",
-    "http://127.0.0.1:54805/models/onnx-community/depth-anything-v2-small/config.json",
-    "http://127.0.0.1:54805/models/onnx-community/depth-anything-v2-small/onnx/model_uint8.onnx"
+    "http://127.0.0.1:56376/models/onnx-community/depth-anything-v2-small/preprocessor_config.json",
+    "http://127.0.0.1:56376/models/onnx-community/depth-anything-v2-small/config.json",
+    "http://127.0.0.1:56376/models/onnx-community/depth-anything-v2-small/onnx/model_uint8.onnx"
    ]
   },
   "usage": 27263252,
@@ -378,18 +433,17 @@
  },
  "warmLoad": {
   "ok": true,
-  "loadMs": 1568.199999988079,
+  "loadMs": 1180.7000000476837,
   "error": null,
   "serverRequests": [
    "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
-   "/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm",
-   "/app/sw.js"
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm"
   ],
   "onnxFetchedFromServer": false,
-  "wallMs": 1594
+  "wallMs": 1188
  },
  "consoleTail": [],
  "browserErrors": [],
- "finishedAt": "2026-12-07T13:23:22.219Z",
- "totalWallMs": 78461
+ "finishedAt": "2026-12-07T14:25:58.537Z",
+ "totalWallMs": 76687
 }
