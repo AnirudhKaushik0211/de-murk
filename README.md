@@ -30,3 +30,7 @@ The page CSP allows only same-origin loads (`connect-src 'self'`). Because a met
 ## Licence
 
 MIT, see `LICENSE`.
+
+## Verification results
+
+See docs/verification/batch1-smoke-edge.json and batch1-smoke-chrome.json (timings, checks) and docs/screenshots/.

@@ -1,0 +1,401 @@
+{
+ "when": "2026-12-07T15:38:26.152Z",
+ "checks": [
+  {
+   "name": "build scan clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "server bound to 127.0.0.1",
+   "ok": true,
+   "detail": "http://127.0.0.1:51584"
+  },
+  {
+   "name": "service worker controls the page after one reload",
+   "ok": true
+  },
+  {
+   "name": "LITE wording: no \"AI\", \"chat\", \"model\" or \"language layer\" in visible text or labels",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "product name comes from the constant",
+   "ok": true
+  },
+  {
+   "name": "every control has an accessible name",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "screenshots at 1400 px (loaded, auto-corrected, slider changed)",
+   "ok": true,
+   "detail": "saturation 0.22"
+  },
+  {
+   "name": "screenshots at 375 px",
+   "ok": true,
+   "detail": "saturation 0.22"
+  },
+  {
+   "name": "375 px layout has no horizontal scroll",
+   "ok": true
+  },
+  {
+   "name": "Auto-correct moved the sliders (red recovery > 0)",
+   "ok": true
+  },
+  {
+   "name": "(a) zero requests outside the page origin during the LITE session",
+   "ok": true,
+   "detail": "48 requests, all same-origin"
+  },
+  {
+   "name": "(a) no failed same-origin requests",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "(a) service worker blocked nothing, no CSP violations, no lockdown blocks",
+   "ok": true,
+   "detail": "registered blocked=0 violations=0"
+  },
+  {
+   "name": "page fetch to https://example.com is blocked by the meta CSP and the listener records it",
+   "ok": true,
+   "detail": {
+    "reached": false,
+    "violations": 1
+   }
+  },
+  {
+   "name": "worker lockdown blocks fetch to a foreign host",
+   "ok": true,
+   "detail": {
+    "name": "fetch",
+    "blocked": true,
+    "error": "uwe-blocked"
+   }
+  },
+  {
+   "name": "worker lockdown blocks xhr to a foreign host",
+   "ok": true,
+   "detail": {
+    "name": "xhr",
+    "blocked": true,
+    "error": "uwe-blocked"
+   }
+  },
+  {
+   "name": "worker lockdown blocks websocket to a foreign host",
+   "ok": true,
+   "detail": {
+    "name": "websocket",
+    "blocked": true,
+    "error": "uwe-blocked"
+   }
+  },
+  {
+   "name": "worker lockdown blocks eventsource to a foreign host",
+   "ok": true,
+   "detail": {
+    "name": "eventsource",
+    "blocked": true,
+    "error": "uwe-blocked"
+   }
+  },
+  {
+   "name": "worker lockdown blocks Cache.add to a foreign host",
+   "ok": true,
+   "detail": {
+    "name": "Cache.add",
+    "blocked": true,
+    "error": "uwe-blocked"
+   }
+  },
+  {
+   "name": "worker lockdown blocks Cache.addAll to a foreign host",
+   "ok": true,
+   "detail": {
+    "name": "Cache.addAll",
+    "blocked": true,
+    "error": "uwe-blocked"
+   }
+  },
+  {
+   "name": "worker: navigator.sendBeacon does not exist in workers, and fetch with keepalive-style beacons is covered by fetch",
+   "ok": true,
+   "detail": {
+    "name": "sendBeacon",
+    "blocked": false,
+    "error": "navigator.sendBeacon is not a function"
+   }
+  },
+  {
+   "name": "worker: dynamic import of a foreign module does not load (covered by the service worker layer)",
+   "ok": true,
+   "detail": {
+    "name": "importScripts-or-import",
+    "blocked": false,
+    "error": "Failed to fetch dynamically imported module: https://example.com/x.mjs"
+   }
+  },
+  {
+   "name": "worker: the page receives uwe-blocked messages naming the URLs (including Cache.add)",
+   "ok": true,
+   "detail": "fetch,xhr,WebSocket,EventSource,Cache.add,Cache.addAll,fetch"
+  },
+  {
+   "name": "worker: reassigning or redefining fetch, or replacing Cache.add, fails; foreign fetch still blocked afterwards",
+   "ok": true,
+   "detail": {
+    "reassigned": false,
+    "redefined": false,
+    "cacheReplaced": false
+   }
+  },
+  {
+   "name": "service worker layer alone: worker without lockdown cannot reach a foreign host and the page gets uwe-blocked",
+   "ok": true,
+   "detail": {
+    "swOnly": {
+     "reached": false,
+     "error": "Failed to fetch"
+    },
+    "swBlocked": 2
+   }
+  },
+  {
+   "name": "negative tests: the only off-origin attempts are the deliberate ones, and none got a response",
+   "ok": true,
+   "detail": {
+    "attempts": [
+     "https://example.com/x.mjs",
+     "https://example.com/"
+    ]
+   }
+  },
+  {
+   "name": "test input JPEG really contains EXIF, GPS and XMP canaries",
+   "ok": true
+  },
+  {
+   "name": "JPEG with EXIF opens",
+   "ok": true,
+   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 16 ms, analysis 66 ms."
+  },
+  {
+   "name": "(b) keyboard: Tab then Space on Auto-correct runs it",
+   "ok": true,
+   "detail": "4 Tab presses"
+  },
+  {
+   "name": "(b) keyboard: Tab to the contrast slider and ArrowRight x5 raises it by 5 steps",
+   "ok": true,
+   "detail": {
+    "before": 0.15,
+    "after": 0.2,
+    "tabs": 33
+   }
+  },
+  {
+   "name": "(b) slider exposes aria-valuetext",
+   "ok": true,
+   "detail": "Contrast, plus 20 percent"
+  },
+  {
+   "name": "(b) keyboard: Ctrl+Z undoes and Ctrl+Y redoes",
+   "ok": true,
+   "detail": {
+    "after": 0.2,
+    "undone": 0.19,
+    "redone": 0.2
+   }
+  },
+  {
+   "name": "(b) keyboard: Tab to Undo and Enter undoes",
+   "ok": true,
+   "detail": {
+    "viaButton": 0.19,
+    "undone": 0.19
+   }
+  },
+  {
+   "name": "(b) keyboard: holding Space on \"Hold to compare\" shows the original; releasing restores",
+   "ok": true,
+   "detail": {
+    "label1": "Preview of exif-input.jpg, 1200 by 800 pixels, showing the original version.",
+    "label2": "Preview of exif-input.jpg, 1200 by 800 pixels, showing the edited version."
+   }
+  },
+  {
+   "name": "canvas has a text alternative with file name and size",
+   "ok": true,
+   "detail": "Preview of exif-input.jpg, 1200 by 800 pixels, showing the edited version."
+  },
+  {
+   "name": "(b) keyboard: Tab then Enter on Export downloads a file",
+   "ok": true,
+   "detail": "Exported exif-input-corrected.jpg: 1200 by 800 pixels, 0.0 MB. Metadata was removed."
+  },
+  {
+   "name": "export file name is <name>-corrected.jpg",
+   "ok": true,
+   "detail": [
+    "exif-input-corrected.jpg"
+   ]
+  },
+  {
+   "name": "(c) exported JPEG is full size and decodes (SOF found)",
+   "ok": true,
+   "detail": {
+    "height": 800,
+    "width": 1200
+   }
+  },
+  {
+   "name": "(c) exported JPEG has no EXIF segment, no GPS canary, no XMP",
+   "ok": true,
+   "detail": {
+    "bytes": 14242,
+    "exif": false,
+    "canary": false,
+    "xmp": false
+   }
+  },
+  {
+   "name": "(c) none of the input ICC profile bytes are carried into the export (any profile present was written by the encoder)",
+   "ok": true,
+   "detail": {
+    "encoderProfilePresent": true
+   }
+  },
+  {
+   "name": "(c) exported PNG has only image chunks (no eXIf, tEXt, iTXt, zTXt)",
+   "ok": true,
+   "detail": "IHDR,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IEND"
+  },
+  {
+   "name": "(a) still zero off-origin requests after the keyboard and export session",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "(d) AC-34 / NFR-01: Auto-correct on a 12 MP image (open + analyse + correct + paint) under 5 s",
+   "ok": true,
+   "detail": {
+    "openMs": 526,
+    "decodeMs": 178,
+    "analyseMs": 260,
+    "clickToPaintMs": 267,
+    "endToEndMs": 793,
+    "limitMs": 5000
+   }
+  },
+  {
+   "name": "(d) AC-33 / NFR-01: slider drag to updated preview (drag-time preview), p95 under 150 ms over 100 drags",
+   "ok": true,
+   "detail": {
+    "n": 100,
+    "p50": 43.7,
+    "p95": 76.6,
+    "max": 111,
+    "workerMsP50": 35.3,
+    "workerMsP95": 45.1,
+    "size": "666 x 500"
+   }
+  },
+  {
+   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 168.5 ms, limit 150 ms, over",
+   "ok": true,
+   "info": true,
+   "detail": {
+    "n": 100,
+    "p50": 137.7,
+    "p95": 168.5,
+    "max": 197.7,
+    "workerMsP50": 137.1,
+    "workerMsP95": 168.3,
+    "size": "1333 x 1000"
+   }
+  },
+  {
+   "name": "(d) 12 MP full-size export completes",
+   "ok": true,
+   "detail": {
+    "width": 4000,
+    "height": 3000,
+    "bytes": 1833404,
+    "renderMs": 1165.7999999523163,
+    "encodeMs": 222.60000002384186,
+    "totalMs": 1390.800000011921
+   }
+  },
+  {
+   "name": "(d) main thread never blocked for more than 100 ms (long tasks observed during 12 MP session)",
+   "ok": true,
+   "detail": {
+    "count": 0,
+    "maxMs": 0,
+    "limitMs": 100
+   }
+  }
+ ],
+ "timings": {
+  "autoCorrect12MP": {
+   "openMs": 526,
+   "decodeMs": 178,
+   "analyseMs": 260,
+   "clickToPaintMs": 267,
+   "endToEndMs": 793,
+   "limitMs": 5000
+  },
+  "sliderDrag100": {
+   "limitMs": 150,
+   "dragPreview": {
+    "n": 100,
+    "p50": 43.7,
+    "p95": 76.6,
+    "max": 111,
+    "workerMsP50": 35.3,
+    "workerMsP95": 45.1,
+    "size": "666 x 500"
+   },
+   "fullPreview": {
+    "n": 100,
+    "p50": 137.7,
+    "p95": 168.5,
+    "max": 197.7,
+    "workerMsP50": 137.1,
+    "workerMsP95": 168.3,
+    "size": "1333 x 1000"
+   }
+  },
+  "export12MP": {
+   "width": 4000,
+   "height": 3000,
+   "bytes": 1833404,
+   "renderMs": 1165.7999999523163,
+   "encodeMs": 222.60000002384186,
+   "totalMs": 1390.800000011921
+  },
+  "longTasksMainThread": {
+   "count": 0,
+   "maxMs": 0,
+   "limitMs": 100
+  }
+ },
+ "device": {
+  "browser": "Chrome/158.0.8127.88",
+  "os": "Windows_NT 10.0.26200",
+  "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+  "logicalCores": 14,
+  "memoryGB": 31
+ },
+ "network": {
+  "requests": 48,
+  "distinctPaths": 18
+ }
+}

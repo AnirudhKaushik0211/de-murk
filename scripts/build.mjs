@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(here, '..');
-const SHIP = ['index.html', 'sw.js', 'css', 'src', 'vendor', 'LICENSE'];
+const SHIP = ['index.html', 'sw.js', 'css', 'src', 'vendor', 'data', 'LICENSE'];
 const TEXT = /\.(html|css|mjs|js|json)$/;
 
 function walk(dir, base = dir) {

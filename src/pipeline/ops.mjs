@@ -2,11 +2,18 @@
 //   red recovery, white balance, levels stretch, dehaze, exposure, (Lab) contrast and saturation.
 // buildPlan turns an EditState plus the analysis into plain numbers (gains, level limits, background light) so that a whole-image render and
 // a tiled render apply exactly the same numbers. renderRegion then runs the fused per-pixel pass over any rectangle of the image.
-import { SRGB_TO_LINEAR, linearToLab, labToLinear, encodeLinear } from '../core/colour.mjs';
+import { SRGB_TO_LINEAR, labToLinear, encodeLinear, LAB_F_LUT, LAB_F_STEPS, LAB_WHITE } from '../core/colour.mjs';
 import { percentileSorted } from '../core/stats.mjs';
 import { PIPELINE_CONSTANTS as K, assertValid } from '../core/schema.mjs';
 import { UweError } from '../core/errors.mjs';
 
+const [XN, , ZN] = LAB_WHITE;
+const invXN = 1 / XN;
+const invZN = 1 / ZN;
+const LUT = LAB_F_LUT;
+const LUT_N = LAB_F_STEPS;
+const LAB_EPS = 216 / 24389;
+const LAB_KAPPA = 24389 / 27;
 const lumaOf = (r, g, b) => 0.2126729 * r + 0.7151522 * g + 0.072175 * b;
 
 function trimmedMeans(S, n) {
@@ -30,38 +37,28 @@ function labShiftMultipliers(da, db) {
   return [shifted[0] / grey[0], shifted[1] / grey[1], shifted[2] / grey[2]];
 }
 
-export function buildPlan(state, analysis) {
-  assertValid(state);
-  if (state.regions.length || state.use_depth || state.global.colour_match) {
-    throw new UweError('E_NOT_IMPLEMENTED', 'Regions, depth and colour matching are not part of the LITE core yet', false);
-  }
-  const g = state.global;
+// Steps 2 to 4 depend only on the red, white-balance and levels parameters and the analysis sample. Sorting the sample is the costly part, so the
+// result is remembered for the last (analysis, parameters) pair: dragging exposure, contrast, saturation or dehaze does not repeat it.
+let stageCache = { analysis: null, key: '', stage: null };
+
+function computeStage(g, analysis) {
   const n = analysis.sampleCount;
   const S = Float32Array.from(analysis.sample);
-  const plan = {
-    red: 0, redGain: 0, redScale: 1,
-    wb: false, gain: [1, 1, 1],
-    levels: false, lo: [0, 0, 0], inv: [1, 1, 1], levelStrength: 0,
-    dehaze: 0, bg: [0, 0, 0], tmap: analysis.tmap,
-    exposure: 1, hasExposure: false,
-    contrast: g.contrast * K.contrastStrength, saturation: g.saturation,
-    identity: false,
-  };
+  const st = { red: 0, redGain: 0, redScale: 1, wb: false, gain: [1, 1, 1], levels: false, lo: [0, 0, 0], inv: [1, 1, 1], levelStrength: 0 };
 
   // step 2: red recovery
   const rr = g.red_recovery;
   if (rr !== 0) {
-    plan.red = rr;
-    plan.redGain = rr > 0 ? rr * Math.max(0, analysis.means.g - analysis.means.r) : 0;
-    plan.redScale = rr < 0 ? 1 + K.redRecoveryNegativeGain * rr : 1;
+    st.red = rr;
+    st.redGain = rr > 0 ? rr * Math.max(0, analysis.means.g - analysis.means.r) : 0;
+    st.redScale = rr < 0 ? 1 + K.redRecoveryNegativeGain * rr : 1;
+    for (let i = 0; i < n; i++) S[3 * i] = redOne(st, S[3 * i], S[3 * i + 1]);
   }
-  const redOne = (r, gg) => (plan.red > 0 ? r + plan.redGain * Math.max(0, 1 - r) * gg : plan.red < 0 ? r * plan.redScale : r);
-  if (plan.red !== 0) for (let i = 0; i < n; i++) S[3 * i] = redOne(S[3 * i], S[3 * i + 1]);
 
   // step 3: white balance (gray-world on the trimmed set, blended in log space) and manual temperature and tint
   const wbs = g.white_balance;
   if (wbs.strength > 0 || wbs.temp !== 0 || wbs.tint !== 0) {
-    plan.wb = true;
+    st.wb = true;
     const gains = [1, 1, 1];
     if (wbs.strength > 0) {
       const m = trimmedMeans(S, n);
@@ -72,7 +69,7 @@ export function buildPlan(state, analysis) {
       const mm = labShiftMultipliers(wbs.tint * K.tintLabShift, wbs.temp * K.tempLabShift);
       for (let c = 0; c < 3; c++) gains[c] *= mm[c];
     }
-    plan.gain = gains;
+    st.gain = gains;
     for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) S[3 * i + c] *= gains[c];
   }
 
@@ -85,16 +82,35 @@ export function buildPlan(state, analysis) {
       chan.sort();
       const lo = percentileSorted(chan, lv.clip_low);
       const hi = percentileSorted(chan, 1 - lv.clip_high);
-      if (hi - lo > 1e-4) { plan.lo[c] = lo; plan.inv[c] = 1 / (hi - lo); plan.levels = true; }
+      if (hi - lo > 1e-4) { st.lo[c] = lo; st.inv[c] = 1 / (hi - lo); st.levels = true; }
     }
-    plan.levelStrength = lv.strength;
+    st.levelStrength = lv.strength;
   }
+  return st;
+}
 
+const redOne = (st, r, gg) => (st.red > 0 ? r + st.redGain * Math.max(0, 1 - r) * gg : st.red < 0 ? r * st.redScale : r);
+
+export function buildPlan(state, analysis) {
+  assertValid(state);
+  if (state.regions.length || state.use_depth || state.global.colour_match) {
+    throw new UweError('E_NOT_IMPLEMENTED', 'Regions, depth and colour matching are not part of the LITE core yet', false);
+  }
+  const g = state.global;
+  const key = JSON.stringify([g.red_recovery, g.white_balance, g.levels]);
+  if (stageCache.analysis !== analysis || stageCache.key !== key) stageCache = { analysis, key, stage: computeStage(g, analysis) };
+  const plan = {
+    ...stageCache.stage,
+    dehaze: 0, bg: [0, 0, 0], tmap: analysis.tmap,
+    exposure: 1, hasExposure: false,
+    contrast: g.contrast * K.contrastStrength, saturation: g.saturation,
+    identity: false,
+  };
   // step 5: dehaze. The background light goes through the same earlier per-channel steps so that it is expressed in the same space as the pixels.
   if (g.dehaze > 0) {
     plan.dehaze = g.dehaze;
     let [r, gg, b] = analysis.background;
-    r = redOne(r, gg);
+    r = redOne(plan, r, gg);
     const bgv = [r * plan.gain[0], gg * plan.gain[1], b * plan.gain[2]];
     if (plan.levels) for (let c = 0; c < 3; c++) {
       const st = Math.min(1, Math.max(0, (bgv[c] - plan.lo[c]) * plan.inv[c]));
@@ -113,7 +129,10 @@ export function buildPlan(state, analysis) {
 
 // Renders the rectangle (x0, y0, w, h) of a W x H image. src and out are full-size RGBA buffers; only the rectangle is written.
 // Returns the number of channel values that had to be clamped: [below zero, above one].
-export function renderRegion(src, out, W, H, x0, y0, w, h, plan) {
+export function renderRegion(src0, out0, W, H, x0, y0, w, h, plan) {
+  // Plain Uint8Array views over the same bytes: stores into a Uint8ClampedArray pay for clamping and rounding on every write, and every value written here is already an integer 0..255.
+  const src = src0 instanceof Uint8Array ? src0 : new Uint8Array(src0.buffer, src0.byteOffset, src0.length);
+  const out = out0 instanceof Uint8Array ? out0 : new Uint8Array(out0.buffer, out0.byteOffset, out0.length);
   if (plan.identity) {
     for (let y = y0; y < y0 + h; y++) {
       const a = (y * W + x0) * 4;
@@ -130,8 +149,6 @@ export function renderRegion(src, out, W, H, x0, y0, w, h, plan) {
   const labOn = plan.hasLab, con = plan.contrast, sat = plan.saturation;
   const tmin = K.dehazeMinTransmission;
   const prot = K.saturationChromaProtect;
-  const lab = [0, 0, 0];
-  const rgb = [0, 0, 0];
   let clipLow = 0, clipHigh = 0;
 
   // bilinear lookup tables for the transmission map (position-based, so tiling does not change the result)
@@ -179,20 +196,39 @@ export function renderRegion(src, out, W, H, x0, y0, w, h, plan) {
       if (expOn) { r *= expM; g *= expM; b *= expM; }
       if (labOn) {
         r = r < 0 ? 0 : r > 1 ? 1 : r; g = g < 0 ? 0 : g > 1 ? 1 : g; b = b < 0 ? 0 : b > 1 ? 1 : b;
-        linearToLab(r, g, b, lab);
-        let L = lab[0], A = lab[1], Bb = lab[2];
+        // linear sRGB -> XYZ (D65, scaled by the white point) -> f(t) by table -> Lab
+        let u = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) * invXN * LUT_N;
+        let i0 = u | 0;
+        const fx = LUT[i0] + (LUT[i0 + 1] - LUT[i0]) * (u - i0);
+        u = (0.2126729 * r + 0.7151522 * g + 0.072175 * b) * LUT_N;
+        i0 = u | 0;
+        const fy = LUT[i0] + (LUT[i0 + 1] - LUT[i0]) * (u - i0);
+        u = (0.0193339 * r + 0.119192 * g + 0.9503041 * b) * invZN * LUT_N;
+        i0 = u | 0;
+        const fz = LUT[i0] + (LUT[i0 + 1] - LUT[i0]) * (u - i0);
+        let L = 116 * fy - 16;
+        let A = 500 * (fx - fy);
+        let Bb = 200 * (fy - fz);
         if (con !== 0) { const x = L / 100; L = 100 * (x + con * (x * x * (3 - 2 * x) - x)); }
         if (sat !== 0) {
           const C = Math.sqrt(A * A + Bb * Bb);
           let t = C / prot; t = t > 1 ? 1 : t;
           const wC = t * t * (3 - 2 * t);
-          let u = (L - 90) / 10; u = u < 0 ? 0 : u > 1 ? 1 : u;
-          const wH = 1 - u * u * (3 - 2 * u);
+          let uu = (L - 90) / 10; uu = uu < 0 ? 0 : uu > 1 ? 1 : uu;
+          const wH = 1 - uu * uu * (3 - 2 * uu);
           let fct = 1 + sat * wC * wH; if (fct < 0) fct = 0;
           A *= fct; Bb *= fct;
         }
-        labToLinear(L, A, Bb, rgb);
-        r = rgb[0]; g = rgb[1]; b = rgb[2];
+        // Lab -> XYZ -> linear sRGB
+        const fy2 = (L + 16) / 116;
+        const fx2 = fy2 + A / 500;
+        const fz2 = fy2 - Bb / 200;
+        const X = XN * (fx2 * fx2 * fx2 > LAB_EPS ? fx2 * fx2 * fx2 : (116 * fx2 - 16) / LAB_KAPPA);
+        const Y = L > 8 ? fy2 * fy2 * fy2 : L / LAB_KAPPA;
+        const Z = ZN * (fz2 * fz2 * fz2 > LAB_EPS ? fz2 * fz2 * fz2 : (116 * fz2 - 16) / LAB_KAPPA);
+        r = 3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z;
+        g = -0.969266 * X + 1.8760108 * Y + 0.041556 * Z;
+        b = 0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z;
       }
       if (r < 0) clipLow++; else if (r > 1) clipHigh++;
       if (g < 0) clipLow++; else if (g > 1) clipHigh++;

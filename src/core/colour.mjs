@@ -31,6 +31,12 @@ const KAPPA = 24389 / 27;
 const f = (t) => (t > EPS ? Math.cbrt(t) : (KAPPA * t + 16) / 116);
 const finv = (t) => { const t3 = t * t * t; return t3 > EPS ? t3 : (116 * t - 16) / KAPPA; };
 
+// Table for the Lab companding function f(t) on [0, 1] (4096 steps, linear interpolation, max error about 5e-6 in f, 5e-4 in L*).
+// The render loop uses it instead of Math.cbrt (design 6.3: the fused per-pixel pass has to stay inside the NFR-01 budget).
+export const LAB_F_STEPS = 4096;
+export const LAB_F_LUT = new Float64Array(LAB_F_STEPS + 2);
+for (let i = 0; i <= LAB_F_STEPS + 1; i++) LAB_F_LUT[i] = f(Math.min(1, i / LAB_F_STEPS));
+export const LAB_WHITE = [XN, YN, ZN];
 // Writes L*, a*, b* to out[o], out[o+1], out[o+2]. Inputs are linear sRGB, clamped at zero.
 export function linearToLab(r, g, b, out, o = 0) {
   if (r < 0) r = 0; if (g < 0) g = 0; if (b < 0) b = 0;
