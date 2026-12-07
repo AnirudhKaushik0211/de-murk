@@ -7,3 +7,6 @@ spike/tmp/
 *.wasm
 *.bin
 .DS_Store
+dist/
+tmp/
+docs/screenshots/*.tmp
