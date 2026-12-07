@@ -1,0 +1,472 @@
+[
+ {
+  "file": "lama_fp32.onnx",
+  "bytes": 208044816,
+  "irVersion": 8,
+  "opsets": [
+   {
+    "domain": "ai.onnx",
+    "version": 17
+   }
+  ],
+  "producer": "pytorch",
+  "inputs": [
+   {
+    "name": "image",
+    "elemType": "float32",
+    "shape": [
+     "batch",
+     3,
+     512,
+     512
+    ]
+   },
+   {
+    "name": "mask",
+    "elemType": "float32",
+    "shape": [
+     "batch",
+     1,
+     512,
+     512
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "output",
+    "elemType": "float32",
+    "shape": [
+     "batch",
+     3,
+     "Clipoutput_dim_2",
+     "Clipoutput_dim_3"
+    ]
+   }
+  ],
+  "ops": {
+   "Constant": 7054,
+   "Concat": 1360,
+   "Reshape": 1348,
+   "Slice": 1322,
+   "Shape": 1188,
+   "Cast": 782,
+   "Transpose": 638,
+   "Unsqueeze": 504,
+   "Div": 432,
+   "Gather": 396,
+   "Mul": 292,
+   "Add": 253,
+   "Conv": 222,
+   "MatMul": 216,
+   "Einsum": 216,
+   "Range": 180,
+   "Relu": 152,
+   "Cos": 144,
+   "Sin": 144,
+   "Sqrt": 144,
+   "Sub": 109,
+   "ConstantOfShape": 98,
+   "Pad": 98,
+   "BatchNormalization": 75,
+   "Squeeze": 72,
+   "Neg": 36,
+   "ConvTranspose": 3,
+   "Sigmoid": 1,
+   "Clip": 1
+  },
+  "nodeCount": 17480
+ },
+ {
+  "file": "model_quantized.onnx",
+  "bytes": 22972370,
+  "irVersion": 6,
+  "opsets": [
+   {
+    "domain": "ai.onnx",
+    "version": 11
+   }
+  ],
+  "producer": "onnx.quantize",
+  "inputs": [
+   {
+    "name": "input_ids",
+    "elemType": "int64",
+    "shape": [
+     "batch_size",
+     "sequence_length"
+    ]
+   },
+   {
+    "name": "attention_mask",
+    "elemType": "int64",
+    "shape": [
+     "batch_size",
+     "sequence_length"
+    ]
+   },
+   {
+    "name": "token_type_ids",
+    "elemType": "int64",
+    "shape": [
+     "batch_size",
+     "sequence_length"
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "last_hidden_state",
+    "elemType": "float32",
+    "shape": [
+     "batch_size",
+     "sequence_length",
+     384
+    ]
+   }
+  ],
+  "ops": {
+   "Constant": 146,
+   "Mul": 98,
+   "Add": 88,
+   "Gather": 52,
+   "Unsqueeze": 51,
+   "Shape": 49,
+   "Cast": 37,
+   "MatMulInteger": 36,
+   "ReduceMean": 26,
+   "Div": 25,
+   "DynamicQuantizeLinear": 24,
+   "Concat": 24,
+   "Reshape": 24,
+   "Transpose": 24,
+   "Sub": 14,
+   "Pow": 13,
+   "Sqrt": 13,
+   "MatMul": 12,
+   "Softmax": 6,
+   "Erf": 6,
+   "DequantizeLinear": 3,
+   "Slice": 1
+  },
+  "nodeCount": 772
+ },
+ {
+  "file": "model_q4f16.onnx",
+  "bytes": 115520184,
+  "irVersion": 7,
+  "opsets": [
+   {
+    "domain": "ai.onnx",
+    "version": 14
+   },
+   {
+    "domain": "com.microsoft",
+    "version": 1
+   }
+  ],
+  "producer": "pytorch",
+  "inputs": [
+   {
+    "name": "input_ids",
+    "elemType": "int64",
+    "shape": [
+     "image_batch_size",
+     "sequence_length"
+    ]
+   },
+   {
+    "name": "pixel_values",
+    "elemType": "float32",
+    "shape": [
+     "image_batch_size",
+     "num_channels",
+     "height",
+     "width"
+    ]
+   },
+   {
+    "name": "attention_mask",
+    "elemType": "int64",
+    "shape": [
+     "image_batch_size",
+     "sequence_length"
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "logits",
+    "elemType": "float32",
+    "shape": [
+     "ConvTranspose_1836_o0__d0",
+     "ConvTranspose_1836_o0__d1",
+     "ConvTranspose_1836_o0__d2",
+     "ConvTranspose_1836_o0__d3"
+    ]
+   }
+  ],
+  "ops": {
+   "Add": 339,
+   "Reshape": 229,
+   "Concat": 159,
+   "com.microsoft::MatMulNBits": 154,
+   "Mul": 148,
+   "Transpose": 130,
+   "ReduceMean": 104,
+   "Unsqueeze": 98,
+   "Gather": 76,
+   "Sub": 55,
+   "Pow": 54,
+   "Sqrt": 52,
+   "Div": 52,
+   "MatMul": 50,
+   "Shape": 47,
+   "Softmax": 25,
+   "Sigmoid": 22,
+   "Cast": 16,
+   "Where": 5,
+   "Relu": 5,
+   "Slice": 4,
+   "Equal": 4,
+   "Expand": 3,
+   "Conv": 2,
+   "Squeeze": 2,
+   "Range": 2,
+   "Gemm": 2,
+   "ConvTranspose": 2,
+   "ArgMax": 1,
+   "ConstantOfShape": 1,
+   "Less": 1,
+   "Resize": 1,
+   "If": 1,
+   "Flatten": 1
+  },
+  "nodeCount": 1847
+ },
+ {
+  "file": "model_uint8.onnx",
+  "bytes": 138145412,
+  "irVersion": 7,
+  "opsets": [
+   {
+    "domain": "ai.onnx",
+    "version": 14
+   }
+  ],
+  "producer": "onnx.quantize",
+  "inputs": [
+   {
+    "name": "input_ids",
+    "elemType": "int64",
+    "shape": [
+     "image_batch_size",
+     "sequence_length"
+    ]
+   },
+   {
+    "name": "pixel_values",
+    "elemType": "float32",
+    "shape": [
+     "image_batch_size",
+     "num_channels",
+     "height",
+     "width"
+    ]
+   },
+   {
+    "name": "attention_mask",
+    "elemType": "int64",
+    "shape": [
+     "image_batch_size",
+     "sequence_length"
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "logits",
+    "elemType": "float32",
+    "shape": [
+     "ConvTranspose_1836_o0__d0",
+     "ConvTranspose_1836_o0__d1",
+     "ConvTranspose_1836_o0__d2",
+     "ConvTranspose_1836_o0__d3"
+    ]
+   }
+  ],
+  "ops": {
+   "Mul": 464,
+   "Add": 342,
+   "Reshape": 230,
+   "Cast": 165,
+   "Concat": 159,
+   "MatMulInteger": 156,
+   "Transpose": 130,
+   "DynamicQuantizeLinear": 107,
+   "ReduceMean": 104,
+   "Unsqueeze": 98,
+   "Gather": 76,
+   "Sub": 55,
+   "Pow": 54,
+   "Sqrt": 52,
+   "Div": 52,
+   "MatMul": 50,
+   "Shape": 47,
+   "Softmax": 25,
+   "Sigmoid": 22,
+   "Where": 5,
+   "Relu": 5,
+   "Slice": 4,
+   "Equal": 4,
+   "Expand": 3,
+   "ConvInteger": 2,
+   "DequantizeLinear": 2,
+   "Squeeze": 2,
+   "Range": 2,
+   "ConvTranspose": 2,
+   "ArgMax": 1,
+   "ConstantOfShape": 1,
+   "Less": 1,
+   "Resize": 1,
+   "If": 1,
+   "Flatten": 1
+  },
+  "nodeCount": 2425
+ },
+ {
+  "file": "model_q4f16.onnx",
+  "bytes": 19126267,
+  "irVersion": 9,
+  "opsets": [
+   {
+    "domain": "ai.onnx",
+    "version": 14
+   },
+   {
+    "domain": "com.microsoft",
+    "version": 1
+   }
+  ],
+  "producer": "pytorch",
+  "inputs": [
+   {
+    "name": "pixel_values",
+    "elemType": "float32",
+    "shape": [
+     "batch_size",
+     3,
+     "height",
+     "width"
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "predicted_depth",
+    "elemType": "float32",
+    "shape": [
+     "floor(1.0*batch_size)",
+     "14*floor(height/14)",
+     "14*floor(width/14)"
+    ]
+   }
+  ],
+  "ops": {
+   "Add": 150,
+   "Mul": 90,
+   "Gather": 73,
+   "ReduceMean": 50,
+   "com.microsoft::MatMulNBits": 48,
+   "Concat": 42,
+   "Transpose": 42,
+   "Unsqueeze": 41,
+   "Div": 39,
+   "Conv": 31,
+   "Reshape": 30,
+   "Shape": 26,
+   "Sub": 25,
+   "Pow": 25,
+   "Sqrt": 25,
+   "MatMul": 24,
+   "Relu": 17,
+   "Cast": 15,
+   "Softmax": 12,
+   "Erf": 12,
+   "Slice": 9,
+   "Resize": 6,
+   "ConvTranspose": 2,
+   "Equal": 1,
+   "Where": 1,
+   "Expand": 1,
+   "Squeeze": 1
+  },
+  "nodeCount": 838
+ },
+ {
+  "file": "model_uint8.onnx",
+  "bytes": 27258801,
+  "irVersion": 9,
+  "opsets": [
+   {
+    "domain": "ai.onnx",
+    "version": 14
+   }
+  ],
+  "producer": "onnx.quantize",
+  "inputs": [
+   {
+    "name": "pixel_values",
+    "elemType": "float32",
+    "shape": [
+     "batch_size",
+     3,
+     "height",
+     "width"
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "predicted_depth",
+    "elemType": "float32",
+    "shape": [
+     "floor(1.0*batch_size)",
+     "14*floor(height/14)",
+     "14*floor(width/14)"
+    ]
+   }
+  ],
+  "ops": {
+   "Mul": 248,
+   "Add": 177,
+   "DynamicQuantizeLinear": 79,
+   "Cast": 79,
+   "Gather": 73,
+   "Reshape": 57,
+   "ReduceMean": 50,
+   "MatMulInteger": 48,
+   "Concat": 42,
+   "Transpose": 42,
+   "Unsqueeze": 41,
+   "Div": 39,
+   "ConvInteger": 31,
+   "Shape": 26,
+   "Sub": 25,
+   "Pow": 25,
+   "Sqrt": 25,
+   "MatMul": 24,
+   "Relu": 17,
+   "Softmax": 12,
+   "Erf": 12,
+   "Slice": 9,
+   "Resize": 6,
+   "ConvTranspose": 2,
+   "Equal": 1,
+   "Where": 1,
+   "Expand": 1,
+   "Squeeze": 1
+  },
+  "nodeCount": 1193
+ }
+]

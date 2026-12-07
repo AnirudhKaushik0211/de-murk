@@ -1,0 +1,4 @@
+depth-q4f16-webgpu ok load 3905 ms; run {"firstTotalMs":11954,"medianTotalMsExclFirst":2181,"minTotalMs":704,"maxTotalMs":6151,"medianModelMsExclFirst":2137} ; peak 1726 MB
+depth-uint8-wasm ok load 4970 ms; run {"firstTotalMs":8140,"medianTotalMsExclFirst":4805,"minTotalMs":2495,"maxTotalMs":12577,"medianModelMsExclFirst":4768} ; peak 1390.3 MB
+depth-uint8-webgpu ok load 2067 ms; run {"firstTotalMs":7756,"medianTotalMsExclFirst":3991,"minTotalMs":3329,"maxTotalMs":9531,"medianModelMsExclFirst":3964} ; peak 2737.2 MB
+depth-q4f16-wasm ok load 1703 ms; run {"firstTotalMs":6594,"medianTotalMsExclFirst":5958,"minTotalMs":3578,"maxTotalMs":12747,"medianModelMsExclFirst":5931} ; peak 1542.2 MB

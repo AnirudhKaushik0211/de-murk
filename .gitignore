@@ -1,0 +1,9 @@
+﻿node_modules/
+spike/models/
+spike/vendor/
+spike/data/
+spike/tmp/
+*.onnx
+*.wasm
+*.bin
+.DS_Store

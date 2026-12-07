@@ -1,0 +1,17 @@
+{
+ "dtype": "q4f16",
+ "device": "webgpu",
+ "load": {
+  "ok": false,
+  "error": {
+   "message": "242055704",
+   "stack": ""
+  }
+ },
+ "lines": [
+  "error: 2026-12-07 18:57:56.470600 [V:onnxruntime:Default, js_execution_provider.cc:779 JsExecutionProvider] Graph capture enable: 0"
+ ],
+ "browserErrors": [
+  "console.error: 2026-12-07 18:57:56.470600 [V:onnxruntime:Default, js_execution_provider.cc:779 JsExecutionProvider] Graph capture enable: 0"
+ ]
+}

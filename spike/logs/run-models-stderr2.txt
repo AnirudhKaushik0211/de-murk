@@ -1,0 +1,3 @@
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at C:\Users\anikaus\Desktop\Vendor Specialist\Kiro Projects\underwater-enhancer\spike\run-models.cjs:95:164
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

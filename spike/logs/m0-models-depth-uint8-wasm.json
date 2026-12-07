@@ -1,0 +1,395 @@
+{
+ "config": "depth-uint8-wasm",
+ "cfg": {
+  "model": "depth",
+  "dtype": "uint8",
+  "device": "wasm"
+ },
+ "images": 10,
+ "maxSide": 640,
+ "error": null,
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:54805/app/"
+ },
+ "workerInfo": {
+  "gpu": {
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-formats-tier1",
+    "texture-compression-bc",
+    "dual-source-blending",
+    "core-features-and-limits",
+    "float32-filterable",
+    "indirect-first-instance",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "texture-formats-tier2",
+    "shader-f16",
+    "timestamp-query",
+    "clip-distances",
+    "primitive-index",
+    "texture-component-swizzle",
+    "subgroups"
+   ],
+   "f16": true,
+   "maxBufferSize": 2147483648
+  },
+  "sab": false,
+  "coi": false,
+  "version": "3.8.1",
+  "hasPerformanceMemory": false
+ },
+ "memBaseline": {
+  "total_priv_MB": 896,
+  "total_ws_MB": 1343.6,
+  "by_type_priv_MB": {
+   "gpu-process": 575.3,
+   "renderer": 223.3,
+   "utility": 23.2,
+   "crashpad-handler": 2.9,
+   "browser": 71.3
+  },
+  "by_type_ws_MB": {
+   "gpu-process": 590.7,
+   "renderer": 467.2,
+   "utility": 73.3,
+   "crashpad-handler": 10.9,
+   "browser": 201.6
+  },
+  "max_single_process_priv_MB": {
+   "gpu-process": 575.3,
+   "renderer": 43.9,
+   "utility": 15.2,
+   "crashpad-handler": 2.9,
+   "browser": 71.3
+  },
+  "samples": 3
+ },
+ "load": {
+  "loadMs": 4970,
+  "processorMs": 28.5,
+  "modelMs": 4941.5
+ },
+ "loadWallMs": 4978,
+ "memAfterLoad": {
+  "total_priv_MB": 1103.2,
+  "total_ws_MB": 1537.3,
+  "by_type_priv_MB": {
+   "gpu-process": 575.3,
+   "renderer": 433.3,
+   "utility": 24,
+   "crashpad-handler": 2.9,
+   "browser": 68.3
+  },
+  "by_type_ws_MB": {
+   "gpu-process": 590.7,
+   "renderer": 660,
+   "utility": 76.7,
+   "crashpad-handler": 10.9,
+   "browser": 201.6
+  },
+  "max_single_process_priv_MB": {
+   "gpu-process": 575.3,
+   "renderer": 253.9,
+   "utility": 15.9,
+   "crashpad-handler": 2.9,
+   "browser": 68.3
+  },
+  "samples": 6
+ },
+ "perImage": [
+  {
+   "image": "ext01.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 198,
+   "modelMs": 7942,
+   "totalMs": 8140
+  },
+  {
+   "image": "ext02.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 50,
+   "modelMs": 5089,
+   "totalMs": 5138
+  },
+  {
+   "image": "ext03.jpg",
+   "w": 640,
+   "h": 425,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 44,
+   "modelMs": 5379,
+   "totalMs": 5422
+  },
+  {
+   "image": "ext04.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 37,
+   "modelMs": 4768,
+   "totalMs": 4805
+  },
+  {
+   "image": "ext05.jpg",
+   "w": 640,
+   "h": 480,
+   "dims": [
+    1,
+    518,
+    686
+   ],
+   "inputDims": [
+    1,
+    3,
+    518,
+    686
+   ],
+   "preMs": 53,
+   "modelMs": 12525,
+   "totalMs": 12577
+  },
+  {
+   "image": "ext06.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 26,
+   "modelMs": 2469,
+   "totalMs": 2495
+  },
+  {
+   "image": "ext07.jpg",
+   "w": 640,
+   "h": 426,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 25,
+   "modelMs": 3402,
+   "totalMs": 3427
+  },
+  {
+   "image": "ext08.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 72,
+   "modelMs": 3692,
+   "totalMs": 3763
+  },
+  {
+   "image": "ext09.jpg",
+   "w": 640,
+   "h": 427,
+   "dims": [
+    1,
+    350,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    350,
+    518
+   ],
+   "preMs": 50,
+   "modelMs": 2667,
+   "totalMs": 2718
+  },
+  {
+   "image": "ext10.jpg",
+   "w": 608,
+   "h": 640,
+   "dims": [
+    1,
+    546,
+    518
+   ],
+   "inputDims": [
+    1,
+    3,
+    546,
+    518
+   ],
+   "preMs": 39,
+   "modelMs": 4910,
+   "totalMs": 4950
+  }
+ ],
+ "run": {
+  "firstTotalMs": 8140,
+  "medianTotalMsExclFirst": 4805,
+  "minTotalMs": 2495,
+  "maxTotalMs": 12577,
+  "medianModelMsExclFirst": 4768
+ },
+ "memPeakRun": {
+  "total_priv_MB": 1390.3,
+  "total_ws_MB": 1779.7,
+  "by_type_priv_MB": {
+   "gpu-process": 612.4,
+   "renderer": 704.3,
+   "utility": 34.1,
+   "crashpad-handler": 3.8,
+   "browser": 75.2
+  },
+  "by_type_ws_MB": {
+   "gpu-process": 632.2,
+   "renderer": 883.6,
+   "utility": 100.5,
+   "crashpad-handler": 20.2,
+   "browser": 221.3
+  },
+  "max_single_process_priv_MB": {
+   "gpu-process": 612.4,
+   "renderer": 551.4,
+   "utility": 16,
+   "crashpad-handler": 3.8,
+   "browser": 75.2
+  },
+  "samples": 151
+ },
+ "wallRunMs": 56132,
+ "server": {
+  "requests": 16,
+  "modelBytes": 27259300,
+  "vendorBytes": 21640503,
+  "ranged": 0,
+  "notFound": [],
+  "modelPaths": [
+   "/models/onnx-community/depth-anything-v2-small/preprocessor_config.json",
+   "/models/onnx-community/depth-anything-v2-small/config.json",
+   "/models/onnx-community/depth-anything-v2-small/onnx/model_uint8.onnx"
+  ]
+ },
+ "csp": {
+  "pageViolations": [],
+  "workerViolations": []
+ },
+ "workerBehaviour": {
+  "workersCreated": 1,
+  "blobUrlsInPage": 0,
+  "inst": []
+ },
+ "lockdown": {
+  "calls": 14,
+  "blocked": [],
+  "apis": [
+   "fetch"
+  ]
+ },
+ "swSaw": {
+  "total": 19,
+  "blocked": 0
+ },
+ "cacheInfo": {
+  "names": [
+   "uwe-models-v1"
+  ],
+  "entries": {
+   "uwe-models-v1": [
+    "http://127.0.0.1:54805/models/onnx-community/depth-anything-v2-small/preprocessor_config.json",
+    "http://127.0.0.1:54805/models/onnx-community/depth-anything-v2-small/config.json",
+    "http://127.0.0.1:54805/models/onnx-community/depth-anything-v2-small/onnx/model_uint8.onnx"
+   ]
+  },
+  "usage": 27263252,
+  "quota": 10764681492
+ },
+ "warmLoad": {
+  "ok": true,
+  "loadMs": 1568.199999988079,
+  "error": null,
+  "serverRequests": [
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
+   "/vendor/transformers/ort-wasm-simd-threaded.jsep.wasm",
+   "/app/sw.js"
+  ],
+  "onnxFetchedFromServer": false,
+  "wallMs": 1594
+ },
+ "consoleTail": [],
+ "browserErrors": [],
+ "finishedAt": "2026-12-07T13:23:22.219Z",
+ "totalWallMs": 78461
+}

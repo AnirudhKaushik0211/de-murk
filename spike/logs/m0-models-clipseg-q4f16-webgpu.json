@@ -1,0 +1,81 @@
+{
+ "config": "clipseg-q4f16-webgpu",
+ "cfg": {
+  "model": "clipseg",
+  "dtype": "q4f16",
+  "device": "webgpu"
+ },
+ "images": 10,
+ "maxSide": 640,
+ "error": {
+  "stage": "load",
+  "message": "242055704",
+  "stack": ""
+ },
+ "browser": "Edg/158.0.4370.61",
+ "sw": {
+  "ok": true,
+  "scope": "http://127.0.0.1:50748/app/"
+ },
+ "workerInfo": {
+  "gpu": {
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-formats-tier1",
+    "texture-compression-bc",
+    "dual-source-blending",
+    "core-features-and-limits",
+    "float32-filterable",
+    "indirect-first-instance",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "texture-formats-tier2",
+    "timestamp-query",
+    "clip-distances",
+    "shader-f16",
+    "primitive-index",
+    "texture-component-swizzle",
+    "subgroups"
+   ],
+   "f16": true,
+   "maxBufferSize": 2147483648
+  },
+  "sab": false,
+  "coi": false,
+  "version": "3.8.1",
+  "hasPerformanceMemory": false
+ },
+ "memBaseline": {
+  "total_priv_MB": 901.5,
+  "total_ws_MB": 1347.7,
+  "by_type_priv_MB": {
+   "renderer": 227.1,
+   "utility": 23.5,
+   "crashpad-handler": 2.9,
+   "gpu-process": 580.5,
+   "browser": 68.1
+  },
+  "by_type_ws_MB": {
+   "renderer": 468,
+   "utility": 72.3,
+   "crashpad-handler": 10.8,
+   "gpu-process": 595.7,
+   "browser": 200.8
+  },
+  "max_single_process_priv_MB": {
+   "renderer": 43.8,
+   "utility": 15.5,
+   "crashpad-handler": 2.9,
+   "gpu-process": 580.5,
+   "browser": 68.1
+  },
+  "samples": 4
+ },
+ "finishedAt": "2026-12-07T13:26:05.940Z",
+ "totalWallMs": 14743
+}
