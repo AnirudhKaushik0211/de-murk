@@ -1,0 +1,258 @@
+{
+ "record": "0014-heldout-HO-3a-images.jsonl",
+ "decision": "HO-3a",
+ "split": "heldout",
+ "G3": {
+  "gate": "G3",
+  "groups": [
+   {
+    "request": "R02",
+    "tag": "flat",
+    "tier": "A",
+    "n": 191,
+    "medianImprovement": -0.2574,
+    "ci": {
+     "lo": -0.3424,
+     "hi": -0.1772
+    },
+    "meanImprovement": -0.2468,
+    "winRate": 0.3246,
+    "pass": false
+   },
+   {
+    "request": "R04",
+    "tag": "washed",
+    "tier": "A",
+    "n": 209,
+    "medianImprovement": 0.0225,
+    "ci": {
+     "lo": -0.0359,
+     "hi": 0.0728
+    },
+    "meanImprovement": 0.0131,
+    "winRate": 0.5215,
+    "pass": false
+   },
+   {
+    "request": "R08",
+    "tag": "hazy",
+    "tier": "A",
+    "n": 208,
+    "medianImprovement": 1.3781,
+    "ci": {
+     "lo": 1.0185,
+     "hi": 1.697
+    },
+    "meanImprovement": 1.5512,
+    "winRate": 0.7788,
+    "pass": true
+   },
+   {
+    "request": "R10",
+    "tag": "washed",
+    "tier": "B",
+    "n": 209,
+    "medianImprovement": -0.2659,
+    "ci": {
+     "lo": -0.3577,
+     "hi": -0.1476
+    },
+    "meanImprovement": -0.3004,
+    "winRate": 0.3445,
+    "pass": false
+   },
+   {
+    "request": "R12",
+    "tag": "dark",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -1.3221,
+    "ci": {
+     "lo": -1.8812,
+     "hi": -0.7938
+    },
+    "meanImprovement": -1.3783,
+    "winRate": 0.3241,
+    "pass": false
+   },
+   {
+    "request": "R13",
+    "tag": "redweak",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -0.391,
+    "ci": {
+     "lo": -0.5424,
+     "hi": -0.2865
+    },
+    "meanImprovement": -0.5361,
+    "winRate": 0.2759,
+    "pass": false
+   },
+   {
+    "request": "R16",
+    "tag": "dark",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -0.2109,
+    "ci": {
+     "lo": -0.3036,
+     "hi": -0.1275
+    },
+    "meanImprovement": -0.2493,
+    "winRate": 0.3586,
+    "pass": false,
+    "waterMaskFound": 144
+   },
+   {
+    "request": "R18",
+    "tag": "dark",
+    "tier": "C",
+    "n": 145,
+    "medianImprovement": -0.5576,
+    "ci": {
+     "lo": -0.7954,
+     "hi": -0.2316
+    },
+    "meanImprovement": -0.9289,
+    "winRate": 0.331,
+    "pass": false,
+    "waterMaskFound": 144
+   },
+   {
+    "request": "R19",
+    "tag": "blue",
+    "tier": "C",
+    "n": 154,
+    "medianImprovement": -0.9931,
+    "ci": {
+     "lo": -1.2867,
+     "hi": -0.5847
+    },
+    "meanImprovement": -0.9009,
+    "winRate": 0.2727,
+    "pass": false
+   },
+   {
+    "request": "R20",
+    "tag": "blue",
+    "tier": "C",
+    "n": 154,
+    "medianImprovement": -0.14,
+    "ci": {
+     "lo": -0.4453,
+     "hi": 0.3434
+    },
+    "meanImprovement": 0.285,
+    "winRate": 0.474,
+    "pass": false
+   },
+   {
+    "request": "R34",
+    "tag": "dark",
+    "tier": "A",
+    "n": 145,
+    "medianImprovement": -7.3702,
+    "ci": {
+     "lo": -7.9115,
+     "hi": -6.4309
+    },
+    "meanImprovement": -6.332,
+    "winRate": 0.1724,
+    "pass": false
+   },
+   {
+    "request": "R36",
+    "tag": "redweak",
+    "tier": "A",
+    "n": 145,
+    "medianImprovement": -0.1975,
+    "ci": {
+     "lo": -0.2615,
+     "hi": -0.1339
+    },
+    "meanImprovement": -0.2598,
+    "winRate": 0.2759,
+    "pass": false
+   },
+   {
+    "request": "R41",
+    "tag": "flat",
+    "tier": "B",
+    "n": 191,
+    "medianImprovement": -0.2574,
+    "ci": {
+     "lo": -0.3424,
+     "hi": -0.1772
+    },
+    "meanImprovement": -0.2468,
+    "winRate": 0.3246,
+    "pass": false
+   },
+   {
+    "request": "R42",
+    "tag": "blue",
+    "tier": "B",
+    "n": 154,
+    "medianImprovement": -0.1819,
+    "ci": {
+     "lo": -0.2463,
+     "hi": -0.1077
+    },
+    "meanImprovement": -0.1378,
+    "winRate": 0.2857,
+    "pass": false
+   },
+   {
+    "request": "R44",
+    "tag": "redweak",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -0.391,
+    "ci": {
+     "lo": -0.5424,
+     "hi": -0.2865
+    },
+    "meanImprovement": -0.5361,
+    "winRate": 0.2759,
+    "pass": false
+   },
+   {
+    "request": "R50",
+    "tag": "redweak",
+    "tier": "C",
+    "n": 145,
+    "medianImprovement": -0.0388,
+    "ci": {
+     "lo": -0.3945,
+     "hi": 0.2726
+    },
+    "meanImprovement": 0.2061,
+    "winRate": 0.4828,
+    "pass": false
+   },
+   {
+    "request": "R52",
+    "tag": "dark",
+    "tier": "C",
+    "n": 145,
+    "medianImprovement": -0.2109,
+    "ci": {
+     "lo": -0.3036,
+     "hi": -0.1275
+    },
+    "meanImprovement": -0.2493,
+    "winRate": 0.3586,
+    "pass": false,
+    "waterMaskFound": 144
+   }
+  ],
+  "passingGroups": 1,
+  "groupsTotal": 17,
+  "needed": 9,
+  "pass": false,
+  "wording": "Applying the user's intended edit after auto-correct did not move colour toward the references."
+ },
+ "pairs": 2775,
+ "images": 642
+}
