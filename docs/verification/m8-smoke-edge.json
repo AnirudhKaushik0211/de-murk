@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T09:48:13.397Z",
+ "when": "2026-12-08T10:00:50.831Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,7 +9,7 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:50579"
+   "detail": "http://127.0.0.1:62875"
   },
   {
    "name": "service worker controls the page",
@@ -85,9 +85,9 @@
    "name": "AC-18: after a reload the download resumes: verified chunks and finished files are not fetched again (at most the chunk in flight at Cancel)",
    "ok": true,
    "detail": {
-    "resumedChunks": 2,
-    "firstRanges": 12,
-    "secondRanges": 7,
+    "resumedChunks": 1,
+    "firstRanges": 11,
+    "secondRanges": 8,
     "refetchedSame": 1
    }
   },
@@ -96,7 +96,7 @@
    "ok": true,
    "info": true,
    "detail": [
-    "/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx bytes=16000000-22972369"
+    "/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx bytes=8000000-15999999"
    ]
   },
   {
@@ -239,10 +239,10 @@
    "ok": true,
    "detail": {
     "label": "colour chart",
-    "ms": 3986,
-    "totalMs": 5303.699999988079,
+    "ms": 8395.199999988079,
+    "totalMs": 11893.099999964237,
     "coverage": 0.5570520833333333,
-    "loadMs": 1085.6000000238419
+    "loadMs": 2925
    }
   },
   {
@@ -345,36 +345,36 @@
    "ok": true
   },
   {
-   "name": "AC-35: matcher alone, renderer process peak 576.3 MB, NFR-02 ceiling 340 MB (M8 amendment from M0)",
+   "name": "AC-35: matcher alone, renderer process peak 563.7 MB, NFR-02 ceiling 340 MB (M8 amendment from M0)",
    "ok": false,
    "detail": {
-    "rendererPeakMB": 576.3,
-    "rendererIdleMB": 50.3,
+    "rendererPeakMB": 563.7,
+    "rendererIdleMB": 0,
     "ceilingMB": 340,
-    "workMs": 5946,
-    "gpuProcessPeakMB": 159.9
+    "workMs": 8925,
+    "gpuProcessPeakMB": 162.9
    }
   },
   {
-   "name": "AC-35: depth alone, renderer process peak 694.6 MB, NFR-02 ceiling 620 MB (M8 amendment from M0)",
+   "name": "AC-35: depth alone, renderer process peak 659.6 MB, NFR-02 ceiling 620 MB (M8 amendment from M0)",
    "ok": false,
    "detail": {
-    "rendererPeakMB": 694.6,
-    "rendererIdleMB": 204.1,
+    "rendererPeakMB": 659.6,
+    "rendererIdleMB": 58.4,
     "ceilingMB": 620,
-    "workMs": 18952,
-    "gpuProcessPeakMB": 160.6
+    "workMs": 37224,
+    "gpuProcessPeakMB": 157.3
    }
   },
   {
-   "name": "AC-35: regions alone, renderer process peak 1156 MB, NFR-02 ceiling 1080 MB (M8 amendment from M0)",
+   "name": "AC-35: regions alone, renderer process peak 1152.9 MB, NFR-02 ceiling 1080 MB (M8 amendment from M0)",
    "ok": false,
    "detail": {
-    "rendererPeakMB": 1156,
-    "rendererIdleMB": 568.3,
+    "rendererPeakMB": 1152.9,
+    "rendererIdleMB": 574.8,
     "ceilingMB": 1080,
-    "workMs": 22959,
-    "gpuProcessPeakMB": 155
+    "workMs": 54034,
+    "gpuProcessPeakMB": 158.3
    }
   }
  ],
@@ -384,14 +384,14 @@
     "matcher",
     "depth"
    ],
-   "ms": 1248.3999999761581,
-   "resumedChunks": 2,
+   "ms": 1659.6000000238419,
+   "resumedChunks": 1,
    "rangeSupported": true,
-   "wallMs": 1534
+   "wallMs": 1993
   },
-  "matcherFirstRequestMs": 4549,
-  "matcherReadyMs": 4070.099999964237,
-  "matcherRequestMs": 554,
+  "matcherFirstRequestMs": 6364,
+  "matcherReadyMs": 5865.800000011921,
+  "matcherRequestMs": 579,
   "depth": {
    "used": false,
    "reason": "the fit found no attenuation with distance in one colour channel",
@@ -401,10 +401,10 @@
    "r2": null,
    "patches": 0,
    "text": "Depth was not used for this photo: the fit found no attenuation with distance in one colour channel. The estimate is the one without depth.",
-   "ms": 62.60000002384186,
-   "modelMs": 4477.5,
-   "totalMs": 5805.099999964237,
-   "inferMs": 5740.599999964237,
+   "ms": 85.19999998807907,
+   "modelMs": 5578.199999988079,
+   "totalMs": 7032.899999976158,
+   "inferMs": 6946.299999952316,
    "width": 518,
    "height": 350
   },
@@ -412,50 +412,50 @@
    "ids": [
     "regions"
    ],
-   "ms": 3947.399999976158,
+   "ms": 6014.599999964237,
    "resumedChunks": 0,
    "rangeSupported": true,
-   "wallMs": 3980
+   "wallMs": 6207
   },
   "segmentFirst": {
    "label": "colour chart",
-   "ms": 3986,
-   "totalMs": 5303.699999988079,
+   "ms": 8395.199999988079,
+   "totalMs": 11893.099999964237,
    "coverage": 0.5570520833333333,
-   "loadMs": 1085.6000000238419
+   "loadMs": 2925
   },
   "segmentSecond": {
    "label": "diver",
-   "ms": 3865.600000023842,
-   "totalMs": 3955.600000023842,
+   "ms": 8274.5,
+   "totalMs": 8616,
    "coverage": 0,
    "loadMs": 0
   }
  },
  "memory": {
   "matcher": {
-   "rendererPeakMB": 714.6,
-   "rendererBeforeMB": 230.6,
-   "addedMB": 484,
-   "totalPrivatePeakMB": 1178,
-   "gpuProcessPeakMB": 206.5,
-   "samples": 15
+   "rendererPeakMB": 714.7,
+   "rendererBeforeMB": 219.6,
+   "addedMB": 495.1,
+   "totalPrivatePeakMB": 1195.3,
+   "gpuProcessPeakMB": 204.5,
+   "samples": 17
   },
   "depth": {
-   "rendererPeakMB": 621.7,
-   "rendererBeforeMB": 603.4,
-   "addedMB": 18.3,
-   "totalPrivatePeakMB": 1013.1,
-   "gpuProcessPeakMB": 199.2,
-   "samples": 20
+   "rendererPeakMB": 701.7,
+   "rendererBeforeMB": 566.3,
+   "addedMB": 135.4,
+   "totalPrivatePeakMB": 1111.9,
+   "gpuProcessPeakMB": 203.8,
+   "samples": 24
   },
   "regions": {
-   "rendererPeakMB": 2759.6,
-   "rendererBeforeMB": 1040.4,
-   "addedMB": 1719.2,
-   "totalPrivatePeakMB": 3207.3,
-   "gpuProcessPeakMB": 219.2,
-   "samples": 31
+   "rendererPeakMB": 2414,
+   "rendererBeforeMB": 1038,
+   "addedMB": 1376,
+   "totalPrivatePeakMB": 2706.1,
+   "gpuProcessPeakMB": 225.6,
+   "samples": 54
   }
  },
  "device": {
@@ -472,27 +472,27 @@
  },
  "isolated": {
   "matcher": {
-   "rendererPeakMB": 576.3,
-   "rendererIdleMB": 50.3,
+   "rendererPeakMB": 563.7,
+   "rendererIdleMB": 0,
    "ceilingMB": 340,
-   "workMs": 5946,
-   "gpuProcessPeakMB": 159.9
+   "workMs": 8925,
+   "gpuProcessPeakMB": 162.9
   },
   "depth": {
-   "rendererPeakMB": 694.6,
-   "rendererIdleMB": 204.1,
+   "rendererPeakMB": 659.6,
+   "rendererIdleMB": 58.4,
    "ceilingMB": 620,
-   "workMs": 18952,
-   "gpuProcessPeakMB": 160.6
+   "workMs": 37224,
+   "gpuProcessPeakMB": 157.3
   },
   "regions": {
-   "rendererPeakMB": 1156,
-   "rendererIdleMB": 568.3,
+   "rendererPeakMB": 1152.9,
+   "rendererIdleMB": 574.8,
    "ceilingMB": 1080,
-   "workMs": 22959,
-   "gpuProcessPeakMB": 155
+   "workMs": 54034,
+   "gpuProcessPeakMB": 158.3
   }
  },
- "totalSeconds": 169,
- "serverRequests": 503
+ "totalSeconds": 280,
+ "serverRequests": 507
 }
