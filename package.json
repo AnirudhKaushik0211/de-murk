@@ -1,17 +1,27 @@
 {
-  "name": "underwater-enhancer",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "license": "MIT",
-  "description": "Client-only underwater photo colour correction (image processing). Working name: Resurface.",
-  "engines": { "node": ">=22" },
-  "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "check": "node scripts/check-imports.mjs",
-    "build": "node scripts/build.mjs",
-    "serve": "node scripts/serve.mjs",
-    "smoke": "node scripts/smoke.mjs",
-    "assets": "node scripts/fetch-assets.mjs && node scripts/verify-assets.mjs"
-  }
+    "name":  "underwater-enhancer",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "license":  "MIT",
+    "description":  "Client-only underwater photo colour correction (image processing). Working name: Resurface.",
+    "engines":  {
+                    "node":  "\u003e=22"
+                },
+    "scripts":  {
+                    "test":  "node --test test/*.test.mjs",
+                    "check":  "node scripts/check-imports.mjs",
+                    "build":  "node scripts/build.mjs",
+                    "serve":  "node scripts/serve.mjs",
+                    "smoke":  "node scripts/smoke.mjs",
+                    "assets":  "node scripts/fetch-assets.mjs \u0026\u0026 node scripts/verify-assets.mjs",
+                    "eval:dev":  "node eval/run-images.mjs --split dev",
+                    "eval:parse-dev":  "node eval/run-parse.mjs --split dev",
+                    "verify-records":  "node scripts/verify-records.mjs",
+                    "hooks":  "node scripts/install-hooks.mjs"
+                },
+    "devDependencies":  {
+                            "jpeg-js":  "^0.4.4",
+                            "pngjs":  "^7.0.0"
+                        }
 }

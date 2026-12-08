@@ -1,0 +1,110 @@
+{
+ "counts": {
+  "raw": 890,
+  "reference": 890,
+  "challenging": 60
+ },
+ "formats": {
+  "raw": {
+   "png": 890
+  },
+  "reference": {
+   "png": 889,
+   "jpeg": 1
+  },
+  "challenging": {
+   "jpeg": 3,
+   "png": 57
+  }
+ },
+ "extensions": {
+  "raw": [
+   ".png"
+  ],
+  "reference": [
+   ".png"
+  ],
+  "challenging": [
+   ".png"
+  ]
+ },
+ "width": {
+  "raw": {
+   "min": 225,
+   "median": 664,
+   "max": 2180
+  },
+  "reference": {
+   "min": 225,
+   "median": 664,
+   "max": 2180
+  },
+  "challenging": {
+   "min": 259,
+   "median": 1280,
+   "max": 2000
+  }
+ },
+ "height": {
+  "raw": {
+   "min": 159,
+   "median": 480,
+   "max": 1450
+  },
+  "reference": {
+   "min": 159,
+   "median": 480,
+   "max": 1450
+  },
+  "challenging": {
+   "min": 194,
+   "median": 720,
+   "max": 1124
+  }
+ },
+ "pixels": {
+  "raw": {
+   "min": 50232,
+   "median": 316386.5,
+   "max": 3154460
+  },
+  "reference": {
+   "min": 50232,
+   "median": 316386.5,
+   "max": 3154460
+  },
+  "challenging": {
+   "min": 50246,
+   "median": 921600,
+   "max": 2248000
+  }
+ },
+ "colourTypes": {
+  "raw": {
+   "2": 890
+  },
+  "reference": {
+   "2": 889,
+   "jpeg-3-components": 1
+  },
+  "challenging": {
+   "2": 57,
+   "jpeg-3-components": 3
+  }
+ },
+ "bitDepths": {
+  "raw": {
+   "8": 890
+  },
+  "reference": {
+   "8": 890
+  },
+  "challenging": {
+   "8": 60
+  }
+ },
+ "rawVsReferenceNameDifferences": 0,
+ "challengingOverlapWithRaw": 0,
+ "rawReferenceDimensionMismatches": 0,
+ "countsMatchExpected": true
+}
