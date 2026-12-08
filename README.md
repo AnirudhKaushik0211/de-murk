@@ -38,6 +38,33 @@ Data sources, licence terms, archive hashes and the metric papers: `eval/DATA-SO
 
 The page CSP allows only same-origin loads (`connect-src 'self'`). Because a meta CSP does not cover workers, a service worker answers any request outside the app's own origin and path with a network error, and the worker lockdown refuses foreign `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `importScripts` and `Cache.add` or `addAll` calls. Exports are re-encoded from a canvas, so EXIF and other metadata are removed.
 
+<!-- eval-results:start -->
+## Evaluation results (UIEB benchmark)
+
+How it was tested, in four sentences: the 890 UIEB raw images with references were split by a hash of their identifier into a development part (about 28 %) used for tuning and a held-out part (about 72 %) used once; the gates and the split were committed before any image was processed; each held-out decision was run exactly once and its record is never edited; and the result is reported whichever way it falls.
+
+The UIEB reference images are the best existing output among 12 enhancement methods (chosen by 50 volunteers), not ground truth. Every number below measures closeness to those references. This evaluation says nothing about real users.
+
+Held-out images: 642. Lower dE00 (CIEDE2000) is closer to the reference.
+
+| Arm | Median dE00 | Mean dE00 | Mean PSNR (dB) | Mean SSIM |
+|---|---|---|---|---|
+| No change | 14.33 | 14.98 | 19.17 | 0.844 |
+| Generic auto-enhance | 7.72 | 9.22 | 22.69 | 0.930 |
+| Gray-world white balance | 13.68 | 14.01 | 18.81 | 0.835 |
+| Lite auto-correct | 9.24 | 10.03 | 21.75 | 0.907 |
+| Oracle (sees the reference, 5 parameters; not achievable) | 7.87 | 8.41 | 22.57 | 0.877 |
+
+**Gate G1: fail.** Lite versus generic auto-enhance: median dE00 improvement -0.87 (95 % interval -1.16 to -0.62), win rate 39.7 %, median PSNR difference -0.85 dB. Pre-registered pass: improvement at least 1.0, interval above 0, win rate at least 55 %, PSNR not worse by more than 0.5 dB.
+
+On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references.
+
+Headroom (G6, descriptive): Lite closes 75.4 % of the gap between no change and the oracle, by means.
+
+No-reference scores (G7, descriptive): UCIQE and UIQM put the no-change image above Lite on 7.3 % of images (either metric); Kendall tau-b with the dE00 ordering over four arms: UCIQE 0.67, UIQM 1.00.
+
+What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part, and nothing about the on-device model levels (not built yet). Full tables, tuning history and records: `docs/EVAL-REPORT.md` and `eval/records/`.
+<!-- eval-results:end -->
 ## Licence
 
 MIT, see `LICENSE`.

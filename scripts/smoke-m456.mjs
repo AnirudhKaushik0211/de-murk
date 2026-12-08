@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { makeScene, underwater } from './lib/synth.mjs';
 import { encodePng } from './lib/png.mjs';
+import { AUTO } from '../src/pipeline/analyse.mjs';
 
 const scene = makeScene(480, 320);
 export function makeM456Images(tmp) {
@@ -160,7 +161,9 @@ export async function runM456(env) {
     rows: [...document.querySelectorAll('#report-table tbody th')].map((t) => t.textContent),
     structure: document.getElementById('report-structure').textContent,
     clip: document.getElementById('report-clip').textContent })`);
-  const hasAllParams = ['Red recovery', 'White balance', 'Channel stretch', 'Contrast', 'Saturation', 'Region 1'].every((k) => rep.params.some((p) => p.startsWith(k)));
+  // the report lists only non-default settings, so Saturation is expected only while the Auto-correct constant is not 0 (it was re-tuned to 0 in M7)
+  const expectedParams = ['Red recovery', 'White balance', 'Channel stretch', 'Contrast', ...(AUTO.saturation !== 0 ? ['Saturation'] : []), 'Region 1'];
+  const hasAllParams = expectedParams.every((k) => rep.params.some((p) => p.startsWith(k)));
   c('(M4) change report: plain-language list names every non-default setting, including the region edit', hasAllParams, rep.params);
   c('(M4) change report: "Generated pixels: 0 %" and the statement that no pixels were generated', /^Generated pixels: 0 %\./.test(rep.generated) && /No pixels were generated\./.test(rep.generated), rep.generated);
   c('(M4) change report: four histograms (R, G, B, lightness) with text alternatives', rep.canvases === 4 && rep.labels.every((l) => /histogram/.test(l)), rep.labels);

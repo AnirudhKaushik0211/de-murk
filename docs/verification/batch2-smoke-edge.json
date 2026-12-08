@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T05:09:16.582Z",
+ "when": "2026-12-08T07:47:17.663Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,7 +9,7 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:51136"
+   "detail": "http://127.0.0.1:57981"
   },
   {
    "name": "service worker controls the page after one reload",
@@ -32,12 +32,12 @@
   {
    "name": "screenshots at 1400 px (loaded, auto-corrected, slider changed)",
    "ok": true,
-   "detail": "saturation 0.22"
+   "detail": "saturation 0.12"
   },
   {
    "name": "screenshots at 375 px",
    "ok": true,
-   "detail": "saturation 0.22"
+   "detail": "saturation 0.12"
   },
   {
    "name": "375 px layout has no horizontal scroll",
@@ -184,7 +184,7 @@
   {
    "name": "JPEG with EXIF opens",
    "ok": true,
-   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 27 ms, analysis 126 ms."
+   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 42 ms, analysis 189 ms."
   },
   {
    "name": "(b) keyboard: Tab then Space on Auto-correct runs it",
@@ -195,31 +195,31 @@
    "name": "(b) keyboard: Tab to the contrast slider and ArrowRight x5 raises it by 5 steps",
    "ok": true,
    "detail": {
-    "before": 0.15,
-    "after": 0.2,
+    "before": 0.3,
+    "after": 0.35,
     "tabs": 36
    }
   },
   {
    "name": "(b) slider exposes aria-valuetext",
    "ok": true,
-   "detail": "Contrast, plus 20 percent"
+   "detail": "Contrast, plus 35 percent"
   },
   {
    "name": "(b) keyboard: Ctrl+Z undoes and Ctrl+Y redoes",
    "ok": true,
    "detail": {
-    "after": 0.2,
-    "undone": 0.19,
-    "redone": 0.2
+    "after": 0.35,
+    "undone": 0.34,
+    "redone": 0.35
    }
   },
   {
    "name": "(b) keyboard: Tab to Undo and Enter undoes",
    "ok": true,
    "detail": {
-    "viaButton": 0.19,
-    "undone": 0.19
+    "viaButton": 0.34,
+    "undone": 0.34
    }
   },
   {
@@ -259,7 +259,7 @@
    "name": "(c) exported JPEG has no EXIF segment, no GPS canary, no XMP",
    "ok": true,
    "detail": {
-    "bytes": 14242,
+    "bytes": 15351,
     "exif": false,
     "canary": false,
     "xmp": false
@@ -275,7 +275,7 @@
   {
    "name": "(c) exported PNG has only image chunks (no eXIf, tEXt, iTXt, zTXt)",
    "ok": true,
-   "detail": "IHDR,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IEND"
+   "detail": "IHDR,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IDAT,IEND"
   },
   {
    "name": "(a) still zero off-origin requests after the keyboard and export session",
@@ -370,23 +370,23 @@
    "detail": {
     "centreBefore": [
      222,
-     195,
-     4
+     200,
+     50
     ],
     "centreAfter": [
      255,
      255,
-     8
+     71
     ],
     "cornerBefore": [
-     164,
-     157,
-     162
+     160,
+     160,
+     166
     ],
     "cornerAfter": [
-     164,
-     157,
-     162
+     160,
+     160,
+     166
     ]
    }
   },
@@ -395,14 +395,14 @@
    "ok": true,
    "detail": {
     "hardEdge": [
-     168,
-     45,
-     62
+     161,
+     50,
+     64
     ],
     "softEdge": [
-     183,
-     50,
-     68
+     176,
+     56,
+     71
     ]
    }
   },
@@ -410,14 +410,13 @@
    "name": "(M4) change report: plain-language list names every non-default setting, including the region edit",
    "ok": true,
    "detail": [
-    "Red recovery +0.80: red was boosted where green was strong, because red looked about 64 % weaker than green.",
-    "White balance 100 %: each colour channel was scaled so the average colour moves 100 % of the way to neutral grey (the photo had a clear blue cast).",
+    "Red recovery +0.40: red was boosted where green was strong, because red looked about 64 % weaker than green.",
+    "White balance 75 %: each colour channel was scaled so the average colour moves 75 % of the way to neutral grey (the photo had a clear blue cast).",
     "Channel stretch 50 %: each colour channel was stretched towards the full range.",
-    "Stretch clip, dark end 1.0 %: that share of the darkest pixels was ignored when stretching.",
-    "Stretch clip, bright end 1.0 %: that share of the brightest pixels was ignored when stretching.",
+    "Stretch clip, dark end 0.5 %: that share of the darkest pixels was ignored when stretching.",
+    "Stretch clip, bright end 0.5 %: that share of the brightest pixels was ignored when stretching.",
     "Dehaze 2 %: the milky veil was reduced; the photo looked about 24 % hazy.",
-    "Contrast +0.15: lightness contrast was raised with colour kept.",
-    "Saturation +0.10: colour strength was raised; near-greys and highlights were protected.",
+    "Contrast +0.30: lightness contrast was raised with colour kept.",
     "Region 1 (mask \"m1\", feather 48 px): exposure +1.00. It is applied on top of the whole-photo result, in list order."
    ]
   },
@@ -430,10 +429,10 @@
    "name": "(M4) change report: four histograms (R, G, B, lightness) with text alternatives",
    "ok": true,
    "detail": [
-    "Red histogram. The most common red value moved from 83 to 77 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line.",
-    "Green histogram. The most common green value moved from 153 to 154 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line.",
-    "Blue histogram. The most common blue value moved from 151 to 159 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line.",
-    "Lightness histogram. The most common lightness value moved from 151 to 162 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line."
+    "Red histogram. The most common red value moved from 83 to 84 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line.",
+    "Green histogram. The most common green value moved from 153 to 157 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line.",
+    "Blue histogram. The most common blue value moved from 151 to 157 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line.",
+    "Lightness histogram. The most common lightness value moved from 151 to 139 on a scale of 0 to 255. The original is the dashed line and the edited photo is the solid line."
    ]
   },
   {
@@ -449,7 +448,7 @@
    "name": "(M4) change report: clipping before and after and the structure indicator are shown",
    "ok": true,
    "detail": {
-    "clip": "Clipped colour values (at 0 or 255): before 0.00 % dark and 0.00 % bright; after 0.00 % dark and 1.28 % bright.",
+    "clip": "Clipped colour values (at 0 or 255): before 0.00 % dark and 0.00 % bright; after 0.00 % dark and 1.47 % bright.",
     "structure": "Structure preserved (indicator, not a guarantee): 0.95."
    }
   },
@@ -459,15 +458,15 @@
    "detail": {
     "htmlName": "synthetic-reef-change-report.html",
     "jsonName": "synthetic-reef-change-report.json",
-    "bytes": 10454
+    "bytes": 10356
    }
   },
   {
    "name": "(M5) reference match moves the picture towards the reference colours and says so",
    "ok": true,
    "detail": {
-    "distanceBefore": "23.7",
-    "distanceAfter": "10.8"
+    "distanceBefore": "17.5",
+    "distanceAfter": "9.8"
    }
   },
   {
@@ -475,14 +474,14 @@
    "ok": true,
    "detail": {
     "meanBefore": [
-     147.9975375,
-     141.20097083333334,
-     140.37501666666665
+     141.69430416666665,
+     143.28623333333334,
+     144.322575
     ],
     "meanUndo": [
-     147.9975375,
-     141.20097083333334,
-     140.37501666666665
+     141.69430416666665,
+     143.28623333333334,
+     144.322575
     ]
    }
   },
@@ -495,9 +494,9 @@
    "name": "(M5) Remove match returns to the colours without a match",
    "ok": true,
    "detail": [
-    147.9975375,
-    141.20097083333334,
-    140.37501666666665
+    141.69430416666665,
+    143.28623333333334,
+    144.322575
    ]
   },
   {
@@ -522,7 +521,7 @@
   {
    "name": "(M6) \"a bit more contrast\" adds 0.15 to Contrast",
    "ok": true,
-   "detail": "0.3"
+   "detail": "0.45"
   },
   {
    "name": "(M6) \"brighter water\" proposes the rough water mask as a pending chip and applies nothing yet",
@@ -561,7 +560,7 @@
   {
    "name": "(M6) choosing a button applies that one intent",
    "ok": true,
-   "detail": "0.6"
+   "detail": "0.75"
   },
   {
    "name": "(M6) a target other than water works only when a mask of that name exists (the \"diver\" mask)",
@@ -578,7 +577,7 @@
    "ok": true,
    "detail": {
     "name": "Reef-look.uwlook.json",
-    "bytes": 681
+    "bytes": 687
    }
   },
   {
@@ -613,7 +612,7 @@
    "name": "(M5) consistency report (same target): spread before and after, per-photo rows, outliers explained",
    "ok": true,
    "detail": {
-    "summary": "Colour spread across 5 photos (mean pairwise CIEDE2000 of the median colour): 5.27 before, 1.39 after (26 % of the original spread). 0 outliers flagged after the look (same target).",
+    "summary": "Colour spread across 5 photos (mean pairwise CIEDE2000 of the median colour): 5.27 before, 1.37 after (26 % of the original spread). 0 outliers flagged after the look (same target).",
     "rows": 5,
     "strip": 5,
     "visible": true,
@@ -623,12 +622,12 @@
   {
    "name": "(M5) the same set can be applied as \"same parameters\"",
    "ok": true,
-   "detail": "Colour spread across 5 photos (mean pairwise CIEDE2000 of the median colour): 5.27 before, 1.42 after (27 % of the original spread). 1 outlier flagged after the look (same parameters)."
+   "detail": "Colour spread across 5 photos (mean pairwise CIEDE2000 of the median colour): 5.27 before, 1.62 after (31 % of the original spread). 0 outliers flagged after the look (same parameters)."
   },
   {
    "name": "(M5) a set photo opens in the editor with the look applied (undoable)",
    "ok": true,
-   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 7 ms, analysis 107 ms."
+   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 7 ms, analysis 131 ms."
   },
   {
    "name": "(M6) the phrase box and new panels never say \"AI\", \"chat\", \"model\" or \"language layer\"",
@@ -674,11 +673,11 @@
    "name": "(d) AC-34 / NFR-01: Auto-correct on a 12 MP image (open + analyse + correct + paint) under 5 s",
    "ok": true,
    "detail": {
-    "openMs": 911,
-    "decodeMs": 309,
-    "analyseMs": 447,
-    "clickToPaintMs": 354,
-    "endToEndMs": 1265,
+    "openMs": 909,
+    "decodeMs": 337,
+    "analyseMs": 415,
+    "clickToPaintMs": 364,
+    "endToEndMs": 1273,
     "limitMs": 5000
    }
   },
@@ -687,25 +686,25 @@
    "ok": true,
    "detail": {
     "n": 100,
-    "p50": 85.6,
-    "p95": 105.8,
-    "max": 124,
-    "workerMsP50": 91.8,
-    "workerMsP95": 112.1,
+    "p50": 93.1,
+    "p95": 101.1,
+    "max": 115.4,
+    "workerMsP50": 90.5,
+    "workerMsP95": 109.9,
     "size": "666 x 500"
    }
   },
   {
-   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 432.2 ms, limit 150 ms, over",
+   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 410.1 ms, limit 150 ms, over",
    "ok": true,
    "info": true,
    "detail": {
     "n": 100,
-    "p50": 369.4,
-    "p95": 432.2,
-    "max": 458.6,
-    "workerMsP50": 367.7,
-    "workerMsP95": 440.6,
+    "p50": 355.3,
+    "p95": 410.1,
+    "max": 449.6,
+    "workerMsP50": 353.9,
+    "workerMsP95": 409.3,
     "size": "1333 x 1000"
    }
   },
@@ -715,10 +714,10 @@
    "detail": {
     "width": 4000,
     "height": 3000,
-    "bytes": 1833404,
-    "renderMs": 3088,
-    "encodeMs": 501.10000002384186,
-    "totalMs": 3593
+    "bytes": 1857855,
+    "renderMs": 3304.800000011921,
+    "encodeMs": 445.10000002384186,
+    "totalMs": 3754.800000011921
    }
   },
   {
@@ -736,58 +735,58 @@
    "detail": {
     "width": 6000,
     "height": 4000,
-    "bytes": 3211159,
-    "renderMs": 6526.199999988079,
-    "encodeMs": 852.2000000476837,
-    "totalMs": 7384.800000011921,
+    "bytes": 3437178,
+    "renderMs": 6771.300000011921,
+    "encodeMs": 1043.5999999642372,
+    "totalMs": 7822,
     "limitMs": 20000,
     "open": {
      "width": 6000,
      "height": 4000,
-     "decodeMs": 674.7000000476837,
-     "analyseMs": 646.8999999761581,
-     "totalMs": 1501.199999988079
+     "decodeMs": 652.1999999880791,
+     "analyseMs": 730.8999999761581,
+     "totalMs": 1550.300000011921
     }
    }
   }
  ],
  "timings": {
   "autoCorrect12MP": {
-   "openMs": 911,
-   "decodeMs": 309,
-   "analyseMs": 447,
-   "clickToPaintMs": 354,
-   "endToEndMs": 1265,
+   "openMs": 909,
+   "decodeMs": 337,
+   "analyseMs": 415,
+   "clickToPaintMs": 364,
+   "endToEndMs": 1273,
    "limitMs": 5000
   },
   "sliderDrag100": {
    "limitMs": 150,
    "dragPreview": {
     "n": 100,
-    "p50": 85.6,
-    "p95": 105.8,
-    "max": 124,
-    "workerMsP50": 91.8,
-    "workerMsP95": 112.1,
+    "p50": 93.1,
+    "p95": 101.1,
+    "max": 115.4,
+    "workerMsP50": 90.5,
+    "workerMsP95": 109.9,
     "size": "666 x 500"
    },
    "fullPreview": {
     "n": 100,
-    "p50": 369.4,
-    "p95": 432.2,
-    "max": 458.6,
-    "workerMsP50": 367.7,
-    "workerMsP95": 440.6,
+    "p50": 355.3,
+    "p95": 410.1,
+    "max": 449.6,
+    "workerMsP50": 353.9,
+    "workerMsP95": 409.3,
     "size": "1333 x 1000"
    }
   },
   "export12MP": {
    "width": 4000,
    "height": 3000,
-   "bytes": 1833404,
-   "renderMs": 3088,
-   "encodeMs": 501.10000002384186,
-   "totalMs": 3593
+   "bytes": 1857855,
+   "renderMs": 3304.800000011921,
+   "encodeMs": 445.10000002384186,
+   "totalMs": 3754.800000011921
   },
   "longTasksMainThread": {
    "count": 0,
@@ -797,17 +796,17 @@
   "export24MP": {
    "width": 6000,
    "height": 4000,
-   "bytes": 3211159,
-   "renderMs": 6526.199999988079,
-   "encodeMs": 852.2000000476837,
-   "totalMs": 7384.800000011921,
+   "bytes": 3437178,
+   "renderMs": 6771.300000011921,
+   "encodeMs": 1043.5999999642372,
+   "totalMs": 7822,
    "limitMs": 20000,
    "open": {
     "width": 6000,
     "height": 4000,
-    "decodeMs": 674.7000000476837,
-    "analyseMs": 646.8999999761581,
-    "totalMs": 1501.199999988079
+    "decodeMs": 652.1999999880791,
+    "analyseMs": 730.8999999761581,
+    "totalMs": 1550.300000011921
    }
   }
  },
@@ -824,10 +823,10 @@
  },
  "m456": {
   "waterCoverage": 67,
-  "lookBytes": 681,
+  "lookBytes": 687,
   "setSpread": {
    "before": 5.27,
-   "after": 1.39,
+   "after": 1.37,
    "percentOfOriginal": 26
   }
  }

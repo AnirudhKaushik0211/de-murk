@@ -1,0 +1,984 @@
+{
+ "v": 1,
+ "note": "Numbers only. UIEB references are best existing output, not ground truth.",
+ "heldout": {
+  "record": "0005-heldout-HO-1-images.jsonl",
+  "decision": "HO-1",
+  "n": 642,
+  "arms": {
+   "A0": {
+    "de00": {
+     "mean": 14.979683618380077,
+     "median": 14.3310605,
+     "medianCi": {
+      "lo": 13.759174,
+      "hi": 14.887820000000001
+     }
+    },
+    "psnr": {
+     "mean": 19.166602947040506,
+     "median": 18.159394499999998
+    },
+    "ssim": {
+     "mean": 0.8435928987538932,
+     "median": 0.8718255
+    },
+    "uciqe": {
+     "mean": 22.784945179127742,
+     "median": 22.643117
+    },
+    "uiqm": {
+     "mean": 0.3908433785046728,
+     "median": 0.39450949999999996
+    },
+    "clip": {
+     "mean": 0.014906518691588783,
+     "median": 0.000892
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A1": {
+    "de00": {
+     "mean": 9.217591197819313,
+     "median": 7.715746,
+     "medianCi": {
+      "lo": 7.26712,
+      "hi": 8.363382999999999
+     }
+    },
+    "psnr": {
+     "mean": 22.68923581931462,
+     "median": 22.273282000000002
+    },
+    "ssim": {
+     "mean": 0.9295203177570084,
+     "median": 0.951569
+    },
+    "uciqe": {
+     "mean": 32.58229251246106,
+     "median": 32.1767825
+    },
+    "uiqm": {
+     "mean": 0.7298791838006232,
+     "median": 0.7680665
+    },
+    "clip": {
+     "mean": 0.0657374174454829,
+     "median": 0.033437999999999996
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A2": {
+    "de00": {
+     "mean": 14.013677451713402,
+     "median": 13.682857,
+     "medianCi": {
+      "lo": 13.233898,
+      "hi": 14.164220499999999
+     }
+    },
+    "psnr": {
+     "mean": 18.812043766355135,
+     "median": 18.4131305
+    },
+    "ssim": {
+     "mean": 0.8350831651090337,
+     "median": 0.8646
+    },
+    "uciqe": {
+     "mean": 22.45087536448598,
+     "median": 22.712614000000002
+    },
+    "uiqm": {
+     "mean": 0.5204807616822433,
+     "median": 0.527973
+    },
+    "clip": {
+     "mean": 0.01965601246105918,
+     "median": 0.0038665
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A3": {
+    "de00": {
+     "mean": 10.026712034267922,
+     "median": 9.239576,
+     "medianCi": {
+      "lo": 8.881356,
+      "hi": 9.769503
+     }
+    },
+    "psnr": {
+     "mean": 21.746598129283495,
+     "median": 21.3075275
+    },
+    "ssim": {
+     "mean": 0.9070643691588777,
+     "median": 0.9334555
+    },
+    "uciqe": {
+     "mean": 26.876746848909676,
+     "median": 27.0976285
+    },
+    "uiqm": {
+     "mean": 0.6101105093457951,
+     "median": 0.6277725000000001
+    },
+    "clip": {
+     "mean": 0.0075864517133956404,
+     "median": 0.0016155000000000002
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A9": {
+    "de00": {
+     "mean": 8.41418257320872,
+     "median": 7.868700499999999,
+     "medianCi": {
+      "lo": 7.4578869999999995,
+      "hi": 8.3117545
+     }
+    },
+    "psnr": {
+     "mean": 22.56855766666665,
+     "median": 22.0590315
+    },
+    "ssim": {
+     "mean": 0.876700031152648,
+     "median": 0.908879
+    },
+    "uciqe": {
+     "mean": 23.227222249221168,
+     "median": 23.1695225
+    },
+    "uiqm": {
+     "mean": 0.48177877258566976,
+     "median": 0.475183
+    },
+    "clip": {
+     "mean": 0.010928928348909657,
+     "median": 0.00046350000000000004
+    },
+    "psnrIdenticalImages": 0
+   }
+  },
+  "challenge": {
+   "n": 60,
+   "arms": {
+    "A0": {
+     "uciqe": {
+      "mean": 19.838557133333335,
+      "median": 19.9477565
+     },
+     "uiqm": {
+      "mean": 0.012201050000000014,
+      "median": 0.0051035
+     },
+     "clip": {
+      "mean": 0.01669515,
+      "median": 0.0004915
+     }
+    },
+    "A1": {
+     "uciqe": {
+      "mean": 32.22831961666666,
+      "median": 31.6394275
+     },
+     "uiqm": {
+      "mean": 0.4414485499999999,
+      "median": 0.4565525
+     },
+     "clip": {
+      "mean": 0.0781866,
+      "median": 0.0422665
+     }
+    },
+    "A2": {
+     "uciqe": {
+      "mean": 18.91017701666667,
+      "median": 18.452378
+     },
+     "uiqm": {
+      "mean": 0.11899120000000002,
+      "median": 0.113432
+     },
+     "clip": {
+      "mean": 0.01609873333333333,
+      "median": 0.0013795
+     }
+    },
+    "A3": {
+     "uciqe": {
+      "mean": 25.537346499999995,
+      "median": 25.684305000000002
+     },
+     "uiqm": {
+      "mean": 0.2812605666666667,
+      "median": 0.2514085
+     },
+     "clip": {
+      "mean": 0.0057407833333333325,
+      "median": 0.0006715
+     }
+    }
+   }
+  },
+  "G1": {
+   "n": 642,
+   "medianImprovement": -0.8728295000000004,
+   "meanImprovement": -0.8091208364485971,
+   "ci": {
+    "lo": -1.161368,
+    "hi": -0.6151054999999999
+   },
+   "winRate": 0.397196261682243,
+   "ties": 0,
+   "wilcoxon": {
+    "n": 642,
+    "wPlus": 80192,
+    "wMinus": 126211,
+    "p": 9.872288335710522e-7,
+    "method": "normal"
+   },
+   "medianPsnrDifference": -0.8455914999999994,
+   "conditions": {
+    "medianImprovement": false,
+    "intervalExcludesZero": false,
+    "winRate": false,
+    "psnr": false
+   },
+   "pass": false,
+   "wording": "On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references."
+  },
+  "paired": {
+   "A3_vs_A0": {
+    "medianImprovement": 4.607600999999999,
+    "ci": {
+     "lo": 4.1878595,
+     "hi": 4.9893075
+    },
+    "winRate": 0.8629283489096573,
+    "n": 642
+   },
+   "A1_vs_A0": {
+    "medianImprovement": 5.284535,
+    "ci": {
+     "lo": 4.738899,
+     "hi": 5.928184
+    },
+    "winRate": 0.8364485981308412,
+    "n": 642
+   },
+   "A3_vs_A2": {
+    "medianImprovement": 3.7178754999999994,
+    "ci": {
+     "lo": 3.2064214999999994,
+     "hi": 4.257061500000001
+    },
+    "winRate": 0.8193146417445483,
+    "n": 642
+   },
+   "A9_vs_A3": {
+    "medianImprovement": 1.0045785,
+    "ci": {
+     "lo": 0.6893829999999994,
+     "hi": 1.3466970000000003
+    },
+    "winRate": 0.6573208722741433,
+    "n": 642
+   }
+  },
+  "G6": {
+   "fractionClosedByMeans": 0.7543935413360192,
+   "fractionClosedByMedians": 0.7878676675394128,
+   "deMeanA0": 14.979683618380077,
+   "deMeanA3": 10.026712034267922,
+   "deMeanA9": 8.41418257320872,
+   "note": "A9 sees the reference and is an upper bound only inside its five-parameter subset; it can be worse than another arm on an image."
+  },
+  "G7": {
+   "arms": [
+    "A0",
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "meanDe00": [
+    14.979683618380077,
+    9.217591197819313,
+    14.013677451713402,
+    10.026712034267922
+   ],
+   "meanUciqe": [
+    22.784945179127742,
+    32.58229251246106,
+    22.45087536448598,
+    26.876746848909676
+   ],
+   "meanUiqm": [
+    0.3908433785046728,
+    0.7298791838006232,
+    0.5204807616822433,
+    0.6101105093457951
+   ],
+   "kendallTauUciqe": 0.6666666666666666,
+   "kendallTauUiqm": 1,
+   "shareA0AboveA3": {
+    "uciqe": 0.06697819314641744,
+    "uiqm": 0.009345794392523364,
+    "either": 0.07320872274143302
+   }
+  }
+ },
+ "devFinal": {
+  "record": "0004-dev-DEV-images.jsonl",
+  "n": 248,
+  "arms": {
+   "A0": {
+    "de00": {
+     "mean": 14.569227842741931,
+     "median": 14.155888000000001,
+     "medianCi": {
+      "lo": 12.825948499999999,
+      "hi": 14.9196895
+     }
+    },
+    "psnr": {
+     "mean": 19.409464955645166,
+     "median": 18.331504000000002
+    },
+    "ssim": {
+     "mean": 0.8439197298387101,
+     "median": 0.8716655
+    },
+    "uciqe": {
+     "mean": 22.556399302419358,
+     "median": 23.123185499999998
+    },
+    "uiqm": {
+     "mean": 0.3358356209677418,
+     "median": 0.36934049999999996
+    },
+    "clip": {
+     "mean": 0.019465354838709672,
+     "median": 0.00136
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A1": {
+    "de00": {
+     "mean": 9.66455129838709,
+     "median": 8.820869,
+     "medianCi": {
+      "lo": 7.626006,
+      "hi": 9.397787
+     }
+    },
+    "psnr": {
+     "mean": 21.753975354838722,
+     "median": 21.091863
+    },
+    "ssim": {
+     "mean": 0.9270910645161291,
+     "median": 0.9417905
+    },
+    "uciqe": {
+     "mean": 32.691805387096785,
+     "median": 32.3212685
+    },
+    "uiqm": {
+     "mean": 0.7006938387096776,
+     "median": 0.7474624999999999
+    },
+    "clip": {
+     "mean": 0.08016500000000001,
+     "median": 0.0413135
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A2": {
+    "de00": {
+     "mean": 14.460940826612902,
+     "median": 14.0759755,
+     "medianCi": {
+      "lo": 13.624584,
+      "hi": 14.656163
+     }
+    },
+    "psnr": {
+     "mean": 18.60221258870967,
+     "median": 18.229546499999998
+    },
+    "ssim": {
+     "mean": 0.8301275846774196,
+     "median": 0.8594875
+    },
+    "uciqe": {
+     "mean": 22.515351895161295,
+     "median": 23.285266
+    },
+    "uiqm": {
+     "mean": 0.4839337661290325,
+     "median": 0.5108550000000001
+    },
+    "clip": {
+     "mean": 0.02482831854838709,
+     "median": 0.007163
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A3": {
+    "de00": {
+     "mean": 9.710074451612902,
+     "median": 9.0494485,
+     "medianCi": {
+      "lo": 8.21323,
+      "hi": 9.861525
+     }
+    },
+    "psnr": {
+     "mean": 22.01989399596773,
+     "median": 21.128611
+    },
+    "ssim": {
+     "mean": 0.9107708508064516,
+     "median": 0.935161
+    },
+    "uciqe": {
+     "mean": 26.844300721774207,
+     "median": 27.2921645
+    },
+    "uiqm": {
+     "mean": 0.5746337500000004,
+     "median": 0.605344
+    },
+    "clip": {
+     "mean": 0.00803427822580646,
+     "median": 0.0013965000000000002
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A9": {
+    "de00": {
+     "mean": 8.367056395161288,
+     "median": 7.928787,
+     "medianCi": {
+      "lo": 7.195685,
+      "hi": 8.484145999999999
+     }
+    },
+    "psnr": {
+     "mean": 22.91038626209676,
+     "median": 22.5439115
+    },
+    "ssim": {
+     "mean": 0.8807622419354841,
+     "median": 0.9108324999999999
+    },
+    "uciqe": {
+     "mean": 23.19563209677418,
+     "median": 24.454227500000002
+    },
+    "uiqm": {
+     "mean": 0.4444964959677416,
+     "median": 0.465779
+    },
+    "clip": {
+     "mean": 0.017402483870967735,
+     "median": 0.0010184999999999999
+    },
+    "psnrIdenticalImages": 0
+   }
+  },
+  "challenge": {
+   "n": 60,
+   "arms": {
+    "A0": {
+     "uciqe": {
+      "mean": 19.838557133333335,
+      "median": 19.9477565
+     },
+     "uiqm": {
+      "mean": 0.012201050000000014,
+      "median": 0.0051035
+     },
+     "clip": {
+      "mean": 0.01669515,
+      "median": 0.0004915
+     }
+    },
+    "A1": {
+     "uciqe": {
+      "mean": 32.22831961666666,
+      "median": 31.6394275
+     },
+     "uiqm": {
+      "mean": 0.4414485499999999,
+      "median": 0.4565525
+     },
+     "clip": {
+      "mean": 0.0781866,
+      "median": 0.0422665
+     }
+    },
+    "A2": {
+     "uciqe": {
+      "mean": 18.91017701666667,
+      "median": 18.452378
+     },
+     "uiqm": {
+      "mean": 0.11899120000000002,
+      "median": 0.113432
+     },
+     "clip": {
+      "mean": 0.01609873333333333,
+      "median": 0.0013795
+     }
+    },
+    "A3": {
+     "uciqe": {
+      "mean": 25.537346499999995,
+      "median": 25.684305000000002
+     },
+     "uiqm": {
+      "mean": 0.2812605666666667,
+      "median": 0.2514085
+     },
+     "clip": {
+      "mean": 0.0057407833333333325,
+      "median": 0.0006715
+     }
+    }
+   }
+  },
+  "G1": {
+   "n": 248,
+   "medianImprovement": 0.16860899999999912,
+   "meanImprovement": -0.04552315322580647,
+   "ci": {
+    "lo": -0.5198280000000004,
+    "hi": 0.5832060000000006
+   },
+   "winRate": 0.5120967741935484,
+   "ties": 0,
+   "wilcoxon": {
+    "n": 248,
+    "wPlus": 15144,
+    "wMinus": 15732,
+    "p": 0.7952160218208357,
+    "method": "normal"
+   },
+   "medianPsnrDifference": -0.13182700000000125,
+   "conditions": {
+    "medianImprovement": false,
+    "intervalExcludesZero": false,
+    "winRate": false,
+    "psnr": true
+   },
+   "pass": false,
+   "wording": "On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references."
+  },
+  "paired": {
+   "A3_vs_A0": {
+    "medianImprovement": 4.4914165,
+    "ci": {
+     "lo": 4.1446700000000005,
+     "hi": 4.926247
+    },
+    "winRate": 0.8467741935483871,
+    "n": 248
+   },
+   "A1_vs_A0": {
+    "medianImprovement": 4.0256765,
+    "ci": {
+     "lo": 3.325218,
+     "hi": 4.622993000000001
+    },
+    "winRate": 0.7983870967741935,
+    "n": 248
+   },
+   "A3_vs_A2": {
+    "medianImprovement": 4.740019500000001,
+    "ci": {
+     "lo": 4.048427,
+     "hi": 5.277656
+    },
+    "winRate": 0.8548387096774194,
+    "n": 248
+   },
+   "A9_vs_A3": {
+    "medianImprovement": 0.7087805000000005,
+    "ci": {
+     "lo": 0.297231,
+     "hi": 1.225079
+    },
+    "winRate": 0.6129032258064516,
+    "n": 248
+   }
+  },
+  "G6": {
+   "fractionClosedByMeans": 0.7834600239928063,
+   "fractionClosedByMedians": 0.8200347962880319,
+   "deMeanA0": 14.569227842741931,
+   "deMeanA3": 9.710074451612902,
+   "deMeanA9": 8.367056395161288,
+   "note": "A9 sees the reference and is an upper bound only inside its five-parameter subset; it can be worse than another arm on an image."
+  },
+  "G7": {
+   "arms": [
+    "A0",
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "meanDe00": [
+    14.569227842741931,
+    9.66455129838709,
+    14.460940826612902,
+    9.710074451612902
+   ],
+   "meanUciqe": [
+    22.556399302419358,
+    32.691805387096785,
+    22.515351895161295,
+    26.844300721774207
+   ],
+   "meanUiqm": [
+    0.3358356209677418,
+    0.7006938387096776,
+    0.4839337661290325,
+    0.5746337500000004
+   ],
+   "kendallTauUciqe": 0.6666666666666666,
+   "kendallTauUiqm": 1,
+   "shareA0AboveA3": {
+    "uciqe": 0.07258064516129033,
+    "uiqm": 0.008064516129032258,
+    "either": 0.08064516129032258
+   }
+  }
+ },
+ "parseDev": {
+  "record": "0003-dev-DEV-parse.jsonl",
+  "n": 30,
+  "tiers": {
+   "A": {
+    "exact": {
+     "k": 7,
+     "n": 7,
+     "p": 1,
+     "lo": 0.6456695649333126,
+     "hi": 1
+    },
+    "wrongAction": {
+     "k": 0,
+     "n": 7,
+     "p": 0,
+     "lo": 5.551115123125783e-17,
+     "hi": 0.35433043506668743
+    }
+   },
+   "B": {
+    "exact": {
+     "k": 2,
+     "n": 8,
+     "p": 0.25,
+     "lo": 0.071479212752109,
+     "hi": 0.5907245696898311
+    },
+    "wrongAction": {
+     "k": 6,
+     "n": 8,
+     "p": 0.75,
+     "lo": 0.40927543031016883,
+     "hi": 0.9285207872478909
+    }
+   },
+   "C": {
+    "exact": {
+     "k": 6,
+     "n": 6,
+     "p": 1,
+     "lo": 0.6096657120978346,
+     "hi": 1
+    },
+    "wrongAction": {
+     "k": 0,
+     "n": 6,
+     "p": 0,
+     "lo": 2.7755575615628914e-17,
+     "hi": 0.3903342879021653
+    }
+   },
+   "D": {
+    "exact": {
+     "k": 3,
+     "n": 5,
+     "p": 0.6,
+     "lo": 0.2307242812760128,
+     "hi": 0.882379225767352
+    },
+    "noEdit": {
+     "k": 4,
+     "n": 5,
+     "p": 0.8,
+     "lo": 0.37553462976252533,
+     "hi": 0.9637758913675698
+    }
+   },
+   "E": {
+    "exact": {
+     "k": 4,
+     "n": 4,
+     "p": 1,
+     "lo": 0.5101091635454027,
+     "hi": 1
+    },
+    "noEdit": {
+     "k": 4,
+     "n": 4,
+     "p": 1,
+     "lo": 0.5101091635454027,
+     "hi": 1
+    }
+   }
+  },
+  "pooled": {
+   "A+B exact": {
+    "k": 9,
+    "n": 15,
+    "p": 0.6,
+    "lo": 0.357468301206246,
+    "hi": 0.8017550385865841
+   },
+   "B+C exact": {
+    "k": 8,
+    "n": 14,
+    "p": 0.5714285714285714,
+    "lo": 0.3259064457965074,
+    "hi": 0.7861920109552588
+   },
+   "A+B+C wrong action": {
+    "k": 6,
+    "n": 21,
+    "p": 0.2857142857142857,
+    "lo": 0.1381386295212213,
+    "hi": 0.49956380716085597
+   },
+   "D+E no edit executed": {
+    "k": 8,
+    "n": 9,
+    "p": 0.8888888888888888,
+    "lo": 0.5650002944233439,
+    "hi": 0.9801091123614551
+   }
+  },
+  "outcomes": {
+   "action": 17,
+   "refusal": 10,
+   "clarify": 3
+  }
+ },
+ "tuning": {
+  "protocol": "eval/TUNING-PROTOCOL.md",
+  "split": "dev",
+  "images": 248,
+  "objective": "median over dev images of mean CIEDE2000 (A3 vs reference) at <= 512 px",
+  "start": {
+   "redGain": 1.2,
+   "wbStrength": 1,
+   "levelsStrength": 0.5,
+   "clip": 0.01,
+   "hazeGain": 0.1,
+   "hazeCap": 0.7,
+   "contrast": 0.15,
+   "saturation": 0.1
+  },
+  "startScore": 10.307209258983372,
+  "steps": [
+   {
+    "key": "hazeGain",
+    "before": 0.1,
+    "beforeScore": 10.307209258983372,
+    "candidates": [
+     {
+      "value": 0,
+      "score": 10.436801909076532
+     },
+     {
+      "value": 0.1,
+      "score": 10.307209258983372
+     },
+     {
+      "value": 0.3,
+      "score": 10.042978690190022
+     },
+     {
+      "value": 0.6,
+      "score": 9.582241733722583
+     },
+     {
+      "value": 1,
+      "score": 9.109449295055953
+     }
+    ],
+    "chosen": 1,
+    "chosenScore": 9.109449295055953
+   },
+   {
+    "key": "wbStrength",
+    "before": 1,
+    "beforeScore": 9.109449295055953,
+    "candidates": [
+     {
+      "value": 0.5,
+      "score": 8.732870234491838
+     },
+     {
+      "value": 0.75,
+      "score": 8.797136036582737
+     },
+     {
+      "value": 1,
+      "score": 9.109449295055953
+     }
+    ],
+    "chosen": 0.5,
+    "chosenScore": 8.732870234491838
+   },
+   {
+    "key": "levelsStrength",
+    "before": 0.5,
+    "beforeScore": 8.732870234491838,
+    "candidates": [
+     {
+      "value": 0,
+      "score": 10.837314079316178
+     },
+     {
+      "value": 0.25,
+      "score": 9.194206086280499
+     },
+     {
+      "value": 0.5,
+      "score": 8.732870234491838
+     },
+     {
+      "value": 0.75,
+      "score": 9.213268169103948
+     },
+     {
+      "value": 1,
+      "score": 9.996412801007668
+     }
+    ],
+    "chosen": 0.5,
+    "chosenScore": 8.732870234491838
+   },
+   {
+    "key": "clip",
+    "before": 0.01,
+    "beforeScore": 8.732870234491838,
+    "candidates": [
+     {
+      "value": 0.002,
+      "score": 8.49098226645419
+     },
+     {
+      "value": 0.005,
+      "score": 8.476668313148506
+     },
+     {
+      "value": 0.01,
+      "score": 8.732870234491838
+     },
+     {
+      "value": 0.02,
+      "score": 9.167796043767739
+     }
+    ],
+    "chosen": 0.005,
+    "chosenScore": 8.476668313148506
+   },
+   {
+    "key": "redGain",
+    "before": 1.2,
+    "beforeScore": 8.476668313148506,
+    "candidates": [
+     {
+      "value": 0.6,
+      "score": 8.433414925152743
+     },
+     {
+      "value": 1.2,
+      "score": 8.476668313148506
+     },
+     {
+      "value": 1.8,
+      "score": 8.477971082138712
+     }
+    ],
+    "chosen": 0.6,
+    "chosenScore": 8.433414925152743
+   },
+   {
+    "key": "contrast",
+    "before": 0.15,
+    "beforeScore": 8.433414925152743,
+    "candidates": [
+     {
+      "value": 0,
+      "score": 8.559078963603255
+     },
+     {
+      "value": 0.15,
+      "score": 8.433414925152743
+     },
+     {
+      "value": 0.3,
+      "score": 8.28714228507513
+     }
+    ],
+    "chosen": 0.3,
+    "chosenScore": 8.28714228507513
+   },
+   {
+    "key": "saturation",
+    "before": 0.1,
+    "beforeScore": 8.28714228507513,
+    "candidates": [
+     {
+      "value": 0,
+      "score": 8.220283999985089
+     },
+     {
+      "value": 0.1,
+      "score": 8.28714228507513
+     },
+     {
+      "value": 0.2,
+      "score": 8.48546016201341
+     },
+     {
+      "value": 0.3,
+      "score": 8.790996739293218
+     }
+    ],
+    "chosen": 0,
+    "chosenScore": 8.220283999985089
+   }
+  ],
+  "final": {
+   "redGain": 0.6,
+   "wbStrength": 0.5,
+   "levelsStrength": 0.5,
+   "clip": 0.005,
+   "hazeGain": 1,
+   "hazeCap": 0.7,
+   "contrast": 0.3,
+   "saturation": 0
+  },
+  "finalScore": 8.220283999985089,
+  "seconds": 130
+ }
+}

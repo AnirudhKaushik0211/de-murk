@@ -17,12 +17,14 @@ export function collect() {
   const frozen = JSON.parse(fs.readFileSync(E('params-frozen.json'), 'utf8'));
   const tuningPath = E('results/tuning-dev.json');
   const tuning = fs.existsSync(tuningPath) ? JSON.parse(fs.readFileSync(tuningPath, 'utf8')) : null;
+  const guardPath = E('results/tuning-guard.json');
+  const guard = fs.existsSync(guardPath) ? JSON.parse(fs.readFileSync(guardPath, 'utf8')) : null;
   const ho1 = recs.find((r) => r.split === 'heldout' && r.decision === 'HO-1' && r.kind === 'images') || null;
   const full = (r) => r.kind === 'images' && r.split === 'dev' && r.footer && !r.header.limit;
   const devFull = recs.filter(full);
   const devFinal = ho1 ? devFull.filter((r) => r.header.paramsFrozenSha256 === ho1.header.paramsFrozenSha256).pop() || null : devFull[devFull.length - 1] || null;
   const parseDev = recs.filter((r) => r.kind === 'parse' && r.split === 'dev' && r.footer).pop() || null;
-  return { recs, gates, frozen, tuning, ho1, devFull, devFinal, parseDev };
+  return { recs, gates, frozen, tuning, guard, ho1, devFull, devFinal, parseDev };
 }
 function armTable(summary, arms) {
   const names = { A0: 'A0 no-op', A1: 'A1 generic auto-enhance', A2: 'A2 gray-world (product white-balance step)', A3: 'A3 Lite auto-correct', A9: 'A9 oracle (sees the reference; five-parameter subset)' };
@@ -47,7 +49,7 @@ function g1Block(s, gates, label) {
   ].join('\n');
 }
 export function render(d) {
-  const { gates, frozen, tuning, ho1, devFinal, parseDev, recs } = d;
+  const { gates, frozen, tuning, guard, ho1, devFinal, parseDev, recs } = d;
   const out = [];
   const P = (...x) => out.push(...x);
   P('# Evaluation report (M7: Lite versus baselines)', '',
@@ -79,8 +81,11 @@ export function render(d) {
     P('## Tuning on the development split only', '', `Procedure: \`eval/TUNING-PROTOCOL.md\` (declared before the first dev run). Objective: median over ${tuning.images} dev images of dE00(A3, reference) at up to 512 px. Start ${tuning.startScore.toFixed(4)}, final ${tuning.finalScore.toFixed(4)}.`, '',
       '| Constant | Start | Final | Candidates (objective) |', '|---|---|---|---|',
       ...tuning.steps.map((st) => `| ${st.key} | ${st.before} | ${st.chosen} | ${st.candidates.map((c) => `${c.value}: ${c.score.toFixed(3)}`).join('; ')} |`), '');
-    const g = tuning.final;
-    P(`Final Auto-correct constants: ${Object.entries(g).map(([k, v]) => `${k} = ${v}`).join(', ')}.`, '');
+    P(`Unconstrained winners of the grid search: ${Object.entries(tuning.final).map(([k, v]) => `${k} = ${v}`).join(', ')} (dev objective ${tuning.finalScore.toFixed(4)}). Several winners sit at the edge of their grid, so the dev optimum may lie beyond the declared grids; the grids were not extended.`, '');
+    if (guard) {
+      P('Those values broke the repository\'s synthetic acceptance tests (AC-07), so the walk-back rule of Amendment A1 of the protocol was applied (nothing was edited in the tests):', '', '| Step | wbStrength | hazeGain | Synthetic tests | Dev objective |', '|---|---|---|---|---|', ...guard.steps.map((st, i) => `| ${i} | ${st.config.wbStrength} | ${st.config.hazeGain} | ${st.syntheticTestsPass ? 'pass' : 'fail'} | ${st.devObjective.toFixed(4)} |`), '',
+        `Shipped and frozen Auto-correct constants: ${Object.entries(guard.final).map(([k, v]) => `${k} = ${v}`).join(', ')}. The dehaze gain therefore stays at its M3 value although the dev objective preferred more dehazing on real photos; the synthetic charts have no open-water background and reject it. This is a limit of the synthetic tests, not a finding about dehazing.`, '');
+    }
   }
   if (parseDev) {
     const ps = parseDev.footer.summary;
@@ -94,7 +99,10 @@ export function render(d) {
     '- One dataset, one machine, one implementation. UIEB images are small (median 664 x 480; the largest is 3.2 MP), so nothing here tests 12 MP or 24 MP photos.',
     '- UCIQE and UIQM are own ports of the pinned code, not cross-validated because Python was not available; they follow the plan text where it differs from the code (`eval/metrics/UCIQE-UIQM-NOTES.md`).',
     '- A9 (oracle) sees the reference and covers five parameters only; it is context for Q6, not a target. It can be worse than another arm on a single image.',
-    '- The Auto-correct constants were fitted on the dev split. Held-out numbers are the honest ones.',
+    '- The Auto-correct constants were fitted on the dev split and then constrained by the synthetic tests (see the tuning section). Held-out numbers are the honest ones.',
+    '- The five-parameter oracle (A9) cannot reproduce the generic stretch (A1), which stretches each colour channel separately (no parameter of the oracle does that) and clips more values than Lite does (see the clipped-share column). A1 can therefore be as close to the references as the oracle or closer, and the A9 numbers are not a ceiling for any method.',
+    '- The rule phrase box was written in M6, before the request set was measured, and the plan\'s example phrases were part of its design material; its dev numbers may be optimistic for phrasing it was built around. No held-out parse run exists.',
+    '- Dev record 0004 was started with an untracked parse record in the working tree, so its header says codeDirty; the code was the committed tree. The held-out record 0005 was run on a clean tree.',
     '- Decoding is by `pngjs` and `jpeg-js`; four files named `.png` are JPEG data (decoded by magic bytes). The browser-versus-Node parity test (AC-30) is not part of M7.',
     '- The request set has 60 requests, no real-user data, and the Lite parse result is a dev result only.', '');
   P('## Records', '', 'Chain of record files (each header stores the SHA-256 of the previous file; `node scripts/verify-records.mjs` re-checks it).', '', '| Record | Split | Decision | Rows | SHA-256 |', '|---|---|---|---|---|', ...recs.map((r) => `| ${r.name} | ${r.split} | ${r.decision} | ${r.footer ? r.footer.rows : 'incomplete'} | \`${r.sha256.slice(0, 16)}...\` |`), '');
@@ -105,7 +113,7 @@ export function render(d) {
 export function readmeSection(d) {
   const { ho1, gates } = d;
   const s = ho1 && ho1.footer ? ho1.footer.summary : null;
-  const o = ['<!-- eval-results:start -->', '## Evaluation results (UIEB benchmark, development in progress)', ''];
+  const o = ['<!-- eval-results:start -->', '## Evaluation results (UIEB benchmark)', ''];
   o.push('How it was tested, in four sentences: the 890 UIEB raw images with references were split by a hash of their identifier into a development part (about 28 %) used for tuning and a held-out part (about 72 %) used once; the gates and the split were committed before any image was processed; each held-out decision was run exactly once and its record is never edited; and the result is reported whichever way it falls.', '');
   o.push('The UIEB reference images are the best existing output among 12 enhancement methods (chosen by 50 volunteers), not ground truth. Every number below measures closeness to those references. This evaluation says nothing about real users.', '');
   if (!s) { o.push('Held-out result HO-1: not run yet.', '<!-- eval-results:end -->'); return o.join('\n'); }
