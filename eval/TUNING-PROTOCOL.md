@@ -1,0 +1,36 @@
+# Auto-correct tuning protocol (declared before the first dev run)
+
+Owner decision for this batch: the Auto-correct constants and the dehaze gain may be re-tuned only on the **development split**, following the frozen-key ownership rules (eval-plan 3 and 7). The held-out split is never used for tuning, and HO-1 runs once. This file is committed before any dev run so that the procedure cannot be changed after seeing dev numbers.
+
+## What may change
+The eight constants of `AUTO` in `src/pipeline/analyse.mjs` (keys `core.auto.*` in `params-frozen.json`): `redGain`, `wbStrength`, `levelsStrength`, `clip`, `hazeGain`, `hazeCap`, `contrast`, `saturation`. `hazeCap` is not tuned (stays 0.7). Nothing else is tuned: the baselines A1 and A2, the metrics, the downscale function and the pipeline constants stay as they are. Tag thresholds are computed from the dev statistics (not tuned) and frozen in `eval/tags.json`.
+
+## Objective
+Median over the dev images of the per-image mean CIEDE2000 between the Auto-correct output (arm A3) and the reference. Lower is better. The objective does not mention arm A1, so the tuning does not aim at G1. For speed each image is reduced to at most 512 px (the same `downscale` function) before the A3 render; the final dev and held-out runs render at full size and then reduce, so tuned values are applied at slightly different scale than they were fitted at.
+
+## Procedure
+One pass of coordinate descent over the keys in this fixed order, starting from the committed values (the design's starting values after the M1 to M3 synthetic tuning, B1-07):
+
+| Order | Key | Candidate values |
+|---|---|---|
+| 1 | `hazeGain` | 0, 0.1, 0.3, 0.6, 1.0 |
+| 2 | `wbStrength` | 0.5, 0.75, 1.0 |
+| 3 | `levelsStrength` | 0, 0.25, 0.5, 0.75, 1.0 |
+| 4 | `clip` (both ends) | 0.002, 0.005, 0.01, 0.02 |
+| 5 | `redGain` | 0.6, 1.2, 1.8 |
+| 6 | `contrast` | 0, 0.15, 0.3 |
+| 7 | `saturation` | 0, 0.1, 0.2, 0.3 |
+
+For each key, every candidate is scored with all other keys at their current best. A candidate replaces the current value only if its objective is lower by more than 0.01 CIEDE2000 (so noise is not chased); among candidates that qualify the lowest objective wins and ties keep the earlier (lower index) value. The scores of every candidate are saved in `eval/results/tuning-dev.json` (numbers only).
+
+## Guard
+The repository tests must stay green with the tuned values. If a tuned key breaks a test (for example the synthetic AC-07 and AC-10 tests of M2), that key falls back to the candidate nearest to the winner that keeps them green, and the fall-back is written to `docs/DECISIONS.md` with the objective cost. No test is edited or skipped to make a tuned value pass.
+
+## After tuning
+1. `eval/lib/frozen-sources.mjs` regenerates `params-frozen.json` with the tuned values; `src/pipeline/analyse.mjs` `AUTO` carries the same numbers (a test compares them).
+2. `eval/tags.json` is computed from the dev statistics of the final dev run.
+3. A full dev run with the final frozen parameters is made and its results table shown. It also satisfies the guard rule "a completed dev record exists for the current frozen parameters".
+4. Commit, then HO-1 once.
+
+## What this does not protect against
+The dev split has about 248 images and seven tuned constants; a small amount of fitting to dev is expected, and the held-out result (HO-1) is the honest test. The references are "best existing output" of other methods, so tuning toward them is tuning toward the look of those methods.

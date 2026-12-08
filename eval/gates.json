@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "note": "Pre-registered gates of eval-plan.md section 7 (revision 2). Committed before any measurement. Numbers are targets, not results. If a gate fails, the product description is changed to match, not the gate.",
+  "statistics": { "bootstrapResamples": 10000, "bootstrapSeed": 20260101, "interval": "95 % percentile bootstrap of the median of the per-image paired difference", "alsoReported": ["win rate", "Wilcoxon signed-rank (transparency only)"], "noGateIsDecidedByAPValue": true },
+  "runDiscipline": "Exactly one held-out run per decision id. A record of any outcome, including a run that crashed after writing its header, counts. A failed result is final. A changed gate or key needs a newly registered decision id (for example HO-1b), committed before its run, and never replaces an earlier result.",
+  "decisions": [
+    { "id": "HO-1", "kind": "images", "runnable": true, "gates": ["G1", "G6", "G7"], "arms": ["A0", "A1", "A2", "A3", "A9"], "split": "heldout", "owner": "core", "note": "M7. Lite versus baselines." },
+    { "id": "HO-2", "kind": "images", "runnable": false, "gates": ["G2"], "arms": ["A3", "A4"], "split": "heldout", "owner": "A4", "note": "M8. Reads the A3 rows from the HO-1 record." },
+    { "id": "HO-3a", "kind": "images", "runnable": false, "gates": ["G3"], "arms": ["A3", "A5"], "split": "heldout", "owner": "request", "note": "M9. Reads the A3 rows from the HO-1 record." },
+    { "id": "HO-3b", "kind": "parse", "runnable": false, "gates": ["G4"], "split": "heldout", "owner": "request", "note": "M9. Parse run with every level installed." },
+    { "id": "HO-3c", "kind": "parse", "runnable": false, "gates": ["G5"], "split": "heldout", "owner": "request", "note": "M9. Parse run with every level installed." }
+  ],
+  "gates": [
+    {
+      "id": "G1", "decision": "HO-1", "question": "Q1: does Lite (A3) beat a generic auto-enhance (A1) against the references?", "metric": "de00 (CIEDE2000, lower is better)",
+      "pass": { "firstArm": "A3", "secondArm": "A1", "medianDe00ImprovementAtLeast": 1.0, "bootstrapIntervalExcludesZero": true, "winRateAtLeast": 0.55, "medianPsnrNotWorseByMoreThanDb": 0.5 },
+      "nullWording": "On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references."
+    },
+    {
+      "id": "G2", "decision": "HO-2", "question": "Q2: does depth help?", "pass": { "firstArm": "A4", "secondArm": "A3", "medianDe00ImprovementAtLeast": 0.3, "bootstrapIntervalExcludesZero": true, "shareWorseByMoreThan3De00AtMost": 0.05 },
+      "nullWording": "Monocular depth did not improve colour correction on underwater images."
+    },
+    {
+      "id": "G3", "decision": "HO-3a", "question": "Q3: value of the edit", "pass": { "firstArm": "A5", "secondArm": "A3", "perRequestGroupMedianDe00ImprovementAtLeast": 0.5, "bootstrapIntervalExcludesZero": true, "shareOfImageTaggedActionableHeldoutRequestsAtLeast": 0.5 },
+      "nullWording": "Applying the user's intended edit after auto-correct did not move colour toward the references."
+    },
+    {
+      "id": "G4", "decision": "HO-3b", "question": "Q4: parse quality per level (pooled held-out groups)", "pass": {
+        "i": "exact-intent accuracy on A+B (n = 15): Standard at least 3 requests more than the rule phrase box",
+        "ii": "non-actionable D+E (n = 9): for each of rules, Standard and Wide, no edit executed on at least 8 of 9",
+        "iii": "wrong-action count on actionable A+B+C (n = 21): at most 2 of 21 for Standard and for Wide",
+        "tiers": "each tier reported as k of n with a Wilson 95 % interval and has no pass mark",
+        "distinguishable": "a difference below 3 requests on a pooled group is described as not distinguishable"
+      },
+      "nullWording": "Each sub-condition is reported separately and failure of any is stated."
+    },
+    {
+      "id": "G5", "decision": "HO-3c", "question": "Q5: matcher versus language model on B+C (n = 14)", "descriptive": true,
+      "wordingRule": { "d": "Wide exact-intent correct count minus Standard correct count on B+C", "dAtMost1": "no difference detected between the 23 MB matcher and the 290 MB language model on these 14 requests", "dAtLeast4": "the language model was ahead on these 14 requests (exploratory)", "d2or3": "inconclusive" }
+    },
+    {
+      "id": "G6", "decision": "HO-1", "question": "Q6: headroom", "descriptive": true, "definition": "(de00(A0) - de00(A3)) / (de00(A0) - de00(A9)), computed on the mean over images (the median-based value is also reported); no pass mark",
+      "nullWording": "Reported as is. A low value says the fixed edit set or the auto choice has room to improve. A9 sees the reference and is an upper bound only inside its five-parameter subset."
+    },
+    {
+      "id": "G7", "decision": "HO-1", "question": "Q7: do the no-reference metrics agree with the reference-based ordering?", "descriptive": true,
+      "definition": "Kendall tau-b over arms A0, A1, A2, A3 between the ranking by mean UCIQE (and by mean UIQM) and the ranking by mean de00; share of images where A0 scores above A3 on UCIQE, on UIQM, and on either; no pass mark",
+      "nullWording": "Reported as is. If the no-reference metrics prefer the no-op or an over-saturated arm, that is itself the finding."
+    }
+  ]
+}

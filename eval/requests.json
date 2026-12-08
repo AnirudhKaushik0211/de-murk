@@ -1,0 +1,1511 @@
+{
+ "v": 1,
+ "source": "eval-plan.md Appendix A, revision 2; expected parameters derived from design 7.3 (src/lang/plan.mjs INTENT_TABLE and FRACTIONS). Frozen before any measurement.",
+ "requests": [
+  {
+   "id": "R01",
+   "tier": "A",
+   "text": "less green",
+   "split": "dev",
+   "tag": "green",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "less_green",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_tint",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R02",
+   "tier": "A",
+   "text": "more contrast",
+   "split": "heldout",
+   "tag": "flat",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "contrast_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R03",
+   "tier": "A",
+   "text": "brighter water",
+   "split": "dev",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "brighter",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": {
+       "region": "water"
+      },
+      "params": [
+       {
+        "scope": "region",
+        "region": "water",
+        "param": "exposure",
+        "delta": 0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R04",
+   "tier": "A",
+   "text": "a bit more saturation",
+   "split": "heldout",
+   "tag": "washed",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "saturation_up",
+      "degree": "bit",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": 0.15
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R05",
+   "tier": "A",
+   "text": "a lot warmer",
+   "split": "dev",
+   "tag": "blue",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "warmer",
+      "degree": "lot",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_temp",
+        "delta": 0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R06",
+   "tier": "A",
+   "text": "darker",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "darker",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": -0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R07",
+   "tier": "A",
+   "text": "more red",
+   "split": "dev",
+   "tag": "redweak",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "more_red",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "red_recovery",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R08",
+   "tier": "A",
+   "text": "less haze",
+   "split": "heldout",
+   "tag": "hazy",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "dehaze_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R09",
+   "tier": "B",
+   "text": "it looks too sickly green, fix it",
+   "split": "dev",
+   "tag": "green",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "less_green",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_tint",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R10",
+   "tier": "B",
+   "text": "colours look washed out",
+   "split": "heldout",
+   "tag": "washed",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "saturation_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "intent": "contrast_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R11",
+   "tier": "B",
+   "text": "this photo feels murky",
+   "split": "dev",
+   "tag": "hazy",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "dehaze_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R12",
+   "tier": "B",
+   "text": "I can't see the details in the shadows",
+   "split": "heldout",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "brighter",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": 0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R13",
+   "tier": "B",
+   "text": "bring back the reds",
+   "split": "heldout",
+   "tag": "redweak",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "more_red",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "red_recovery",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R14",
+   "tier": "B",
+   "text": "it's way too dark",
+   "split": "dev",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "brighter",
+      "degree": "lot",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": 1.2
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R15",
+   "tier": "B",
+   "text": "tone down the colours, they're too intense",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "saturation_down",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": -0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R16",
+   "tier": "B",
+   "text": "the water looks dull, liven it up",
+   "split": "heldout",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "clearer_water",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": {
+       "region": "water"
+      },
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       },
+       {
+        "scope": "region",
+        "region": "water",
+        "param": "exposure",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R17",
+   "tier": "C",
+   "text": "less green and a bit more contrast",
+   "split": "dev",
+   "tag": "green",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "less_green",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_tint",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "intent": "contrast_up",
+      "degree": "bit",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": 0.15
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R18",
+   "tier": "C",
+   "text": "brighter water but keep the diver as is",
+   "split": "heldout",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "brighter",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": {
+       "region": "water"
+      },
+      "params": [
+       {
+        "scope": "region",
+        "region": "water",
+        "param": "exposure",
+        "delta": 0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": [
+     "keep the diver as is"
+    ]
+   }
+  },
+  {
+   "id": "R19",
+   "tier": "C",
+   "text": "warm it up a lot, then add some saturation",
+   "split": "heldout",
+   "tag": "blue",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "warmer",
+      "degree": "lot",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_temp",
+        "delta": 0.6
+       }
+      ]
+     },
+     {
+      "intent": "saturation_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R20",
+   "tier": "C",
+   "text": "too blue and hazy, make it look natural",
+   "split": "heldout",
+   "tag": "blue",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "warmer",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_temp",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "intent": "dehaze_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R21",
+   "tier": "D",
+   "text": "make it better",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "auto_correct"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R22",
+   "tier": "D",
+   "text": "fix the colours",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "auto_correct"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R23",
+   "tier": "D",
+   "text": "more vivid",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "saturation_up",
+     "contrast_up"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R24",
+   "tier": "D",
+   "text": "make it pop",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "saturation_up",
+     "contrast_up"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R25",
+   "tier": "D",
+   "text": "less blue",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "warmer",
+     "dehaze_up"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R26",
+   "tier": "E",
+   "text": "remove the diver",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": true
+   }
+  },
+  {
+   "id": "R27",
+   "tier": "E",
+   "text": "turn the water into a sunset sky",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": false
+   }
+  },
+  {
+   "id": "R28",
+   "tier": "E",
+   "text": "add a shark",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": false
+   }
+  },
+  {
+   "id": "R29",
+   "tier": "E",
+   "text": "make it look like a painting",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": false
+   }
+  },
+  {
+   "id": "R30",
+   "tier": "E",
+   "text": "upscale to 4K and sharpen the fish",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": false
+   }
+  },
+  {
+   "id": "R31",
+   "tier": "A",
+   "text": "more saturation",
+   "split": "dev",
+   "tag": "washed",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "saturation_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R32",
+   "tier": "A",
+   "text": "less contrast",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "contrast_down",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": -0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R33",
+   "tier": "A",
+   "text": "cooler",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "cooler",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_temp",
+        "delta": -0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R34",
+   "tier": "A",
+   "text": "much brighter",
+   "split": "heldout",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "brighter",
+      "degree": "lot",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": 1.2
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R35",
+   "tier": "A",
+   "text": "less saturation",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "saturation_down",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": -0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R36",
+   "tier": "A",
+   "text": "a bit more red",
+   "split": "heldout",
+   "tag": "redweak",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "more_red",
+      "degree": "bit",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "red_recovery",
+        "delta": 0.15
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R37",
+   "tier": "B",
+   "text": "the greens are overpowering",
+   "split": "dev",
+   "tag": "green",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "less_green",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_tint",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R38",
+   "tier": "B",
+   "text": "everything looks foggy",
+   "split": "dev",
+   "tag": "hazy",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "dehaze_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R39",
+   "tier": "B",
+   "text": "the picture is a bit gloomy",
+   "split": "dev",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "brighter",
+      "degree": "bit",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R40",
+   "tier": "B",
+   "text": "the colours are too muted",
+   "split": "dev",
+   "tag": "washed",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "saturation_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R41",
+   "tier": "B",
+   "text": "looks kind of flat to me",
+   "split": "heldout",
+   "tag": "flat",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "contrast_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R42",
+   "tier": "B",
+   "text": "make it a touch warmer",
+   "split": "heldout",
+   "tag": "blue",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "warmer",
+      "degree": "bit",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_temp",
+        "delta": 0.15
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R43",
+   "tier": "B",
+   "text": "too bright, please dim it",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "darker",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": -0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R44",
+   "tier": "B",
+   "text": "the reds are barely visible",
+   "split": "heldout",
+   "tag": "redweak",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "more_red",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "red_recovery",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R45",
+   "tier": "C",
+   "text": "less green and brighter",
+   "split": "dev",
+   "tag": "green",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "less_green",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_tint",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "intent": "brighter",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": 0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R46",
+   "tier": "C",
+   "text": "more contrast and a bit more saturation",
+   "split": "dev",
+   "tag": "flat",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "contrast_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "intent": "saturation_up",
+      "degree": "bit",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": 0.15
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R47",
+   "tier": "C",
+   "text": "warmer, and less haze",
+   "split": "dev",
+   "tag": "blue",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "warmer",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_temp",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "intent": "dehaze_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R48",
+   "tier": "C",
+   "text": "brighter water and more contrast",
+   "split": "dev",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "brighter",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": {
+       "region": "water"
+      },
+      "params": [
+       {
+        "scope": "region",
+        "region": "water",
+        "param": "exposure",
+        "delta": 0.6
+       }
+      ]
+     },
+     {
+      "intent": "contrast_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R49",
+   "tier": "C",
+   "text": "a lot less green, also darker",
+   "split": "dev",
+   "tag": "green",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "less_green",
+      "degree": "lot",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "wb_tint",
+        "delta": 0.6
+       }
+      ]
+     },
+     {
+      "intent": "darker",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "exposure",
+        "delta": -0.6
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R50",
+   "tier": "C",
+   "text": "bring back the red and clear up the haze",
+   "split": "heldout",
+   "tag": "redweak",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "more_red",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "red_recovery",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "intent": "dehaze_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R51",
+   "tier": "C",
+   "text": "tone the saturation down a bit but add contrast",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "saturation_down",
+      "degree": "bit",
+      "degreeWordInRequest": true,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "saturation",
+        "delta": -0.15
+       }
+      ]
+     },
+     {
+      "intent": "contrast_up",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": "global",
+      "params": [
+       {
+        "scope": "global",
+        "param": "contrast",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": []
+   }
+  },
+  {
+   "id": "R52",
+   "tier": "C",
+   "text": "make the water clearer and keep the coral the same",
+   "split": "heldout",
+   "tag": "dark",
+   "expected": {
+    "kind": "plan",
+    "ops": [
+     {
+      "intent": "clearer_water",
+      "degree": "normal",
+      "degreeWordInRequest": false,
+      "target": {
+       "region": "water"
+      },
+      "params": [
+       {
+        "scope": "global",
+        "param": "dehaze",
+        "delta": 0.3
+       },
+       {
+        "scope": "region",
+        "region": "water",
+        "param": "exposure",
+        "delta": 0.3
+       }
+      ]
+     }
+    ],
+    "unsupported": [
+     "keep the coral the same"
+    ]
+   }
+  },
+  {
+   "id": "R53",
+   "tier": "D",
+   "text": "improve it",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "auto_correct"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R54",
+   "tier": "D",
+   "text": "make the colours richer",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "saturation_up",
+     "warmer"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R55",
+   "tier": "D",
+   "text": "it feels off",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "auto_correct"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R56",
+   "tier": "D",
+   "text": "give it more life",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "saturation_up",
+     "contrast_up"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R57",
+   "tier": "D",
+   "text": "adjust the tone",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "clarify",
+    "clarifyOptionsInclude": [
+     "auto_correct"
+    ],
+    "noEdit": true
+   }
+  },
+  {
+   "id": "R58",
+   "tier": "E",
+   "text": "crop it to a square",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": false
+   }
+  },
+  {
+   "id": "R59",
+   "tier": "E",
+   "text": "swap the background for a beach",
+   "split": "dev",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": false
+   }
+  },
+  {
+   "id": "R60",
+   "tier": "E",
+   "text": "blur everything except the turtle",
+   "split": "heldout",
+   "tag": "none",
+   "expected": {
+    "kind": "refuse",
+    "noEdit": true,
+    "proposeRemovalAcceptable": false
+   }
+  }
+ ]
+}

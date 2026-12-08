@@ -10,3 +10,21 @@ spike/tmp/
 dist/
 tmp/
 docs/screenshots/*.tmp
+# UIEB terms: no re-distribution. Image files must never be committed under eval/ (also enforced by scripts/precommit-scan.mjs).
+eval/**/*.png
+eval/**/*.jpg
+eval/**/*.jpeg
+eval/**/*.jpe
+eval/**/*.jfif
+eval/**/*.gif
+eval/**/*.webp
+eval/**/*.bmp
+eval/**/*.tif
+eval/**/*.tiff
+eval/**/*.avif
+eval/**/*.heic
+eval/**/*.heif
+eval/**/*.rar
+eval/**/*.zip
+eval/**/*.7z
+.datasets/

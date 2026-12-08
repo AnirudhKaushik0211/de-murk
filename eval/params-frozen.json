@@ -1,0 +1,491 @@
+{
+ "v": 1,
+ "note": "Frozen parameters of eval-plan sections 3 and 7. Every key has an owner (core, A4 or request); core keys are locked by HO-1, A4 keys by HO-2, request keys by the first of HO-3a/b/c. null means \"not defined yet; set by the owner decision before its run\".",
+ "keys": {
+  "A4.depth.model": {
+   "owner": "A4",
+   "value": {
+    "repo": "onnx-community/depth-anything-v2-small",
+    "file": "onnx/model_uint8.onnx",
+    "sha256": null
+   }
+  },
+  "A4.depth.transform": {
+   "owner": "A4",
+   "value": {
+    "percentileLo": 0.02,
+    "percentileHi": 0.98,
+    "unusableRange": 0.000001,
+    "patch": 16,
+    "rClamp": 0.98,
+    "huberDeltaMad": 1.35,
+    "pooledR2Min": 0.2,
+    "tMin": 0.2
+   }
+  },
+  "core.analysis.side": {
+   "owner": "core",
+   "value": 512
+  },
+  "core.auto.clip": {
+   "owner": "core",
+   "value": 0.01
+  },
+  "core.auto.contrast": {
+   "owner": "core",
+   "value": 0.15
+  },
+  "core.auto.hazeCap": {
+   "owner": "core",
+   "value": 0.7
+  },
+  "core.auto.hazeGain": {
+   "owner": "core",
+   "value": 0.1
+  },
+  "core.auto.levelsStrength": {
+   "owner": "core",
+   "value": 0.5
+  },
+  "core.auto.redGain": {
+   "owner": "core",
+   "value": 1.2
+  },
+  "core.auto.saturation": {
+   "owner": "core",
+   "value": 0.1
+  },
+  "core.auto.wbStrength": {
+   "owner": "core",
+   "value": 1
+  },
+  "core.baseline.a1": {
+   "owner": "core",
+   "value": {
+    "chanLoPct": 0.005,
+    "chanHiPct": 0.995,
+    "chanMinSpan": 1,
+    "lumaLoPct": 0.01,
+    "lumaHiPct": 0.99,
+    "lumaMinSpan": 1,
+    "lumaWeights": [
+     0.2126,
+     0.7152,
+     0.0722
+    ]
+   }
+  },
+  "core.baseline.a2": {
+   "owner": "core",
+   "value": {
+    "wbStrength": 1
+   }
+  },
+  "core.baseline.source_sha256": {
+   "owner": "core",
+   "value": "0a12969f64c6c366d409df92e17abe7eac8459ae7cb031c45342e7bde6788f28"
+  },
+  "core.downscale.source_sha256": {
+   "owner": "core",
+   "value": "8ddcbae67ae57ab5f025808dc08c07a94dd3e4cb1a7462b9b302d2a3cbc6aa8b"
+  },
+  "core.metrics.pinnedReference": {
+   "owner": "core",
+   "value": {
+    "repo": "xueleichen/PSNR-SSIM-UCIQE-UIQM-Python",
+    "commit": "a5913356e54db4ace17cbc1398348d14726e21b0",
+    "file": "nevaluate.py",
+    "crossValidated": false
+   }
+  },
+  "core.metrics.psnrCap": {
+   "owner": "core",
+   "value": 100
+  },
+  "core.metrics.side": {
+   "owner": "core",
+   "value": 512
+  },
+  "core.metrics.source_sha256": {
+   "owner": "core",
+   "value": "25a1fc55b2e5650e2479906d83cf8f026b2ffb42107c1b214dc25805aaebc87e"
+  },
+  "core.metrics.ssim": {
+   "owner": "core",
+   "value": {
+    "window": 11,
+    "sigma": 1.5,
+    "k1": 0.01,
+    "k2": 0.03,
+    "range": 255
+   }
+  },
+  "core.metrics.uciqe": {
+   "owner": "core",
+   "value": {
+    "c1": 0.468,
+    "c2": 0.2745,
+    "c3": 0.2576
+   }
+  },
+  "core.metrics.uiqm": {
+   "owner": "core",
+   "value": {
+    "p1": 0.0282,
+    "p2": 0.2953,
+    "p3": 3.5753,
+    "block": 8,
+    "plipGamma": 1026
+   }
+  },
+  "core.oracle": {
+   "owner": "core",
+   "value": {
+    "proxySide": 256,
+    "scoreSide": 512,
+    "passes": 3,
+    "candidates": 7,
+    "subset": [
+     {
+      "id": "red_recovery",
+      "min": 0,
+      "max": 1
+     },
+     {
+      "id": "wb_strength",
+      "min": 0,
+      "max": 1
+     },
+     {
+      "id": "dehaze",
+      "min": 0,
+      "max": 0.7
+     },
+     {
+      "id": "exposure",
+      "min": -1,
+      "max": 1
+     },
+     {
+      "id": "saturation",
+      "min": -0.5,
+      "max": 0.5
+     }
+    ]
+   }
+  },
+  "core.pipeline.contrastStrength": {
+   "owner": "core",
+   "value": 1
+  },
+  "core.pipeline.dehazeMinTransmission": {
+   "owner": "core",
+   "value": 0.25
+  },
+  "core.pipeline.dehazeOmega": {
+   "owner": "core",
+   "value": 0.9
+  },
+  "core.pipeline.dehazePatch": {
+   "owner": "core",
+   "value": 15
+  },
+  "core.pipeline.redRecoveryNegativeGain": {
+   "owner": "core",
+   "value": 0.5
+  },
+  "core.pipeline.saturationChromaProtect": {
+   "owner": "core",
+   "value": 12
+  },
+  "core.pipeline.tempLabShift": {
+   "owner": "core",
+   "value": 20
+  },
+  "core.pipeline.tintLabShift": {
+   "owner": "core",
+   "value": 20
+  },
+  "core.pipeline.trimHigh": {
+   "owner": "core",
+   "value": 0.95
+  },
+  "core.pipeline.trimLow": {
+   "owner": "core",
+   "value": 0.05
+  },
+  "core.split.sha256": {
+   "owner": "core",
+   "value": "dd9c314a79e1e1a76ebac9a4994cc4bb72cd04ae8d47aee1ecb84205bc087858"
+  },
+  "core.stats.bootstrap": {
+   "owner": "core",
+   "value": {
+    "resamples": 10000,
+    "seed": 20260101,
+    "alpha": 0.05
+   }
+  },
+  "core.tags.definition": {
+   "owner": "core",
+   "value": {
+    "tags": {
+     "green": {
+      "stat": "a",
+      "side": "low"
+     },
+     "blue": {
+      "stat": "b",
+      "side": "low"
+     },
+     "dark": {
+      "stat": "L",
+      "side": "low"
+     },
+     "flat": {
+      "stat": "Lstd",
+      "side": "low"
+     },
+     "washed": {
+      "stat": "chroma",
+      "side": "low"
+     },
+     "hazy": {
+      "stat": "dark",
+      "side": "high"
+     },
+     "redweak": {
+      "stat": "rg",
+      "side": "low"
+     }
+    },
+    "quantile": 0.3
+   }
+  },
+  "core.tags.thresholds": {
+   "owner": "core",
+   "value": null
+  },
+  "request.exemplars.sha256": {
+   "owner": "request",
+   "value": "ae3b07a0f8fc4bf1f7a2db6df655d9baba1f3f8974551e0b6813f274d18bc0d7"
+  },
+  "request.fractions": {
+   "owner": "request",
+   "value": {
+    "bit": 0.15,
+    "normal": 0.3,
+    "lot": 0.6
+   }
+  },
+  "request.intent_table": {
+   "owner": "request",
+   "value": [
+    {
+     "n": 1,
+     "id": "saturation_up",
+     "kind": "delta",
+     "param": "saturation",
+     "regionOp": "saturation",
+     "sign": 1,
+     "fs": 1
+    },
+    {
+     "n": 2,
+     "id": "saturation_down",
+     "kind": "delta",
+     "param": "saturation",
+     "regionOp": "saturation",
+     "sign": -1,
+     "fs": 1
+    },
+    {
+     "n": 3,
+     "id": "contrast_up",
+     "kind": "delta",
+     "param": "contrast",
+     "regionOp": "contrast",
+     "sign": 1,
+     "fs": 1
+    },
+    {
+     "n": 4,
+     "id": "contrast_down",
+     "kind": "delta",
+     "param": "contrast",
+     "regionOp": "contrast",
+     "sign": -1,
+     "fs": 1
+    },
+    {
+     "n": 5,
+     "id": "brighter",
+     "kind": "delta",
+     "param": "exposure",
+     "regionOp": "exposure",
+     "sign": 1,
+     "fs": 2
+    },
+    {
+     "n": 6,
+     "id": "darker",
+     "kind": "delta",
+     "param": "exposure",
+     "regionOp": "exposure",
+     "sign": -1,
+     "fs": 2
+    },
+    {
+     "n": 7,
+     "id": "warmer",
+     "kind": "delta",
+     "param": "wb_temp",
+     "regionOp": "temp",
+     "sign": 1,
+     "fs": 1
+    },
+    {
+     "n": 8,
+     "id": "cooler",
+     "kind": "delta",
+     "param": "wb_temp",
+     "regionOp": "temp",
+     "sign": -1,
+     "fs": 1
+    },
+    {
+     "n": 9,
+     "id": "less_green",
+     "kind": "delta",
+     "param": "wb_tint",
+     "regionOp": "tint",
+     "sign": 1,
+     "fs": 1
+    },
+    {
+     "n": 10,
+     "id": "less_magenta",
+     "kind": "delta",
+     "param": "wb_tint",
+     "regionOp": "tint",
+     "sign": -1,
+     "fs": 1
+    },
+    {
+     "n": 11,
+     "id": "more_red",
+     "kind": "delta",
+     "param": "red_recovery",
+     "regionOp": "red_recovery",
+     "sign": 1,
+     "fs": 1
+    },
+    {
+     "n": 12,
+     "id": "less_red",
+     "kind": "delta",
+     "param": "red_recovery",
+     "regionOp": "red_recovery",
+     "sign": -1,
+     "fs": 1
+    },
+    {
+     "n": 13,
+     "id": "dehaze_up",
+     "kind": "delta",
+     "param": "dehaze",
+     "regionOp": null,
+     "sign": 1,
+     "fs": 1
+    },
+    {
+     "n": 14,
+     "id": "dehaze_down",
+     "kind": "delta",
+     "param": "dehaze",
+     "regionOp": null,
+     "sign": -1,
+     "fs": 1
+    },
+    {
+     "n": 15,
+     "id": "clearer_water",
+     "kind": "composite",
+     "param": "dehaze",
+     "regionOp": "exposure",
+     "sign": 1,
+     "fs": 1
+    },
+    {
+     "n": 16,
+     "id": "auto_correct",
+     "kind": "command"
+    },
+    {
+     "n": 17,
+     "id": "reset_all",
+     "kind": "command"
+    },
+    {
+     "n": 18,
+     "id": "undo",
+     "kind": "command"
+    },
+    {
+     "n": 19,
+     "id": "redo",
+     "kind": "command"
+    },
+    {
+     "n": 20,
+     "id": "show_original",
+     "kind": "command"
+    },
+    {
+     "n": 21,
+     "id": "match_reference_prompt",
+     "kind": "command"
+    },
+    {
+     "n": 22,
+     "id": "propose_removal",
+     "kind": "command"
+    }
+   ]
+  },
+  "request.llm": {
+   "owner": "request",
+   "value": {
+    "model": null,
+    "prompt_sha256": null,
+    "schema_sha256": null,
+    "sampling": null
+   }
+  },
+  "request.matcher": {
+   "owner": "request",
+   "value": {
+    "tau_hi": null,
+    "tau_lo": null,
+    "delta": null,
+    "grid": null,
+    "model": null
+   }
+  },
+  "request.requests.sha256": {
+   "owner": "request",
+   "value": "c439ac895b9288859292ae1bdc71c636e0281b04e336987f5578eedf7e334e12"
+  },
+  "request.rules.source_sha256": {
+   "owner": "request",
+   "value": "4677c28398ffe23cc78a9e2918a31715223f65a74f3903c6541e2491da65ddca"
+  },
+  "request.water_mask": {
+   "owner": "request",
+   "value": {
+    "hueTolerance": 35,
+    "minChroma": 3
+   }
+  }
+ }
+}
