@@ -49,8 +49,8 @@ test('Lite rule parser on the dev requests: summary has the tier and pooled stru
   assert.equal(s.tiers.A.exact.n, 7); assert.equal(s.tiers.D.noEdit.n, 5); assert.equal(s.pooled['A+B exact'].n, 15);
   assert.ok(s.pooled['A+B exact'].lo <= s.pooled['A+B exact'].p);
 });
-test('run-parse.mjs refuses every held-out parse decision (HO-3a/b/c belong to M9) and takes no override', async () => {
+test('run-parse.mjs takes no override flag for any held-out parse decision', async () => {
   for (const id of ['HO-3b', 'HO-3c', 'HO-3s', 'HO-3a']) {
-    await assert.rejects(() => runParse(['--split', 'heldout', '--decision', id, '--force']), (e) => e instanceof Refusal && /DECISION_NOT_RUNNABLE|DECISION_KIND|DECISION_NOT_REGISTERED/.test(e.code));
+    await assert.rejects(() => runParse(['--split', 'heldout', '--decision', id, '--force']), (e) => e instanceof Refusal && /UNKNOWN_ARGUMENT|DECISION_NOT_RUNNABLE|DECISION_KIND|DECISION_NOT_REGISTERED/.test(e.code));
   }
 });

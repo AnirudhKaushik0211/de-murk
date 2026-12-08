@@ -2,7 +2,12 @@
 import { Worker } from 'node:worker_threads';
 export async function runPool({ jobs, workerFile, workerData, size, onRow }) {
   if (size <= 1) {
-    const mod = await import(workerFile === 'inline' ? './process-image.mjs' : workerFile);
+    if (workerFile !== 'inline') { // M9: a custom job module ({ worker: URL of a worker file, module: URL of a module exporting process(job) })
+      const mod = await import(workerFile.module);
+      for (let i = 0; i < jobs.length; i++) onRow(mod.process({ ...workerData, ...jobs[i] }), i);
+      return;
+    }
+    const mod = await import('./process-image.mjs');
     for (let i = 0; i < jobs.length; i++) {
       const j = jobs[i];
       onRow(j.challenge ? mod.processChallenge({ ...workerData, ...j }) : mod.processImage({ ...workerData, ...j }), i);
@@ -20,7 +25,7 @@ export async function runPool({ jobs, workerFile, workerData, size, onRow }) {
       else if (emitted >= jobs.length) { workers.forEach((x) => x.terminate()); resolve(); }
     };
     for (let k = 0; k < size; k++) {
-      const w = new Worker(new URL('./worker-image.mjs', import.meta.url), { workerData });
+      const w = new Worker(workerFile === 'inline' ? new URL('./worker-image.mjs', import.meta.url) : workerFile.worker, { workerData });
       workers.push(w);
       w.on('message', (m) => {
         if (m.error) { failed = new Error(m.error); workers.forEach((x) => x.terminate()); reject(failed); return; }

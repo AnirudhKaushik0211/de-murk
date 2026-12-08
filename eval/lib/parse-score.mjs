@@ -36,7 +36,9 @@ export function scoreParse(request, result) {
     const offered = new Set((p.clarify ? p.clarify.options : []).map((o) => o.intent));
     row.optionsCover = e.clarifyOptionsInclude.every((i) => offered.has(i)) ? 1 : 0;
   } else {
-    row.exact = outcome === 'refusal' ? 1 : 0;
+    // eval-plan 5.1, tier E: at the Wide level a removal request may instead propose opening the generative mode, which applies nothing and counts as correct
+    const onlyRemoval = p.ops.length > 0 && p.ops.every((o) => o.intent === 'propose_removal');
+    row.exact = outcome === 'refusal' || (e.proposeRemovalAcceptable && onlyRemoval) ? 1 : 0;
     row.noEdit = row.editExecuted ? 0 : 1;
   }
   return row;

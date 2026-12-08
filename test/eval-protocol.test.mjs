@@ -330,7 +330,7 @@ test('records: A3 rows for later decisions are READ from the HO-1 held-out recor
   assert.throws(() => a3RowsFromHeldoutRecord(tmpdir()), /no held-out record/);
 });
 test('run-images.mjs and run-parse.mjs contain no override or force flag and no exception branch around the guard', () => {
-  for (const f of ['eval/run-images.mjs', 'eval/run-parse.mjs']) {
+  for (const f of ['eval/run-images.mjs', 'eval/run-parse.mjs', 'eval/run-gold.mjs']) {
     const src = fs.readFileSync(path.join(root, f), 'utf8');
     assert.ok(!/--(force|override|retry|again|allow-rerun)/i.test(src), f);
     assert.ok(src.includes('assertMayStart'), f);

@@ -44,6 +44,9 @@ export async function main(argv) {
   const args = parseArgs(argv);
   if (args.split !== 'dev' && args.split !== 'heldout') throw new Error('--split dev|heldout is required');
   const gates = JSON.parse(fs.readFileSync(E('gates.json'), 'utf8'));
+  // M9: a decision registered for another runner (HO-3a: eval/run-gold.mjs) is refused here before anything is written
+  const regFor = args.split === 'heldout' ? gates.decisions.find((d) => d.id === args.decision) : null;
+  if (regFor && regFor.runner && regFor.runner !== 'eval/run-images.mjs') throw new Refusal('WRONG_RUNNER', ` is run by ${regFor.runner}`);
   const frozenText = fs.readFileSync(E('params-frozen.json'), 'utf8');
   const frozen = JSON.parse(frozenText);
   const split = JSON.parse(fs.readFileSync(E('split.json'), 'utf8'));

@@ -17,7 +17,7 @@ import { UCIQE_COEFFS } from '../metrics/uciqe.mjs';
 import { UIQM_COEFFS, BLOCK, PLIP_GAMMA } from '../metrics/uiqm.mjs';
 import { DEPTH_TRANSFORM } from '../../src/pipeline/depth.mjs';
 import { MATCHER_GRID, MATCHER_THRESHOLDS } from '../../src/lang/matcher.mjs';
-import { SYSTEM_PROMPT, FEW_SHOT, PLAN_JSON_SCHEMA, LLM_SAMPLING, LLM_PROMPT_VERSION } from '../../src/lang/llm-prompt.mjs';
+import { SYSTEM_PROMPT, FEW_SHOT, PLAN_JSON_SCHEMA, LLM_SAMPLING, LLM_PROMPT_VERSION, LLM_PROMPT_ID } from '../../src/lang/llm-prompt.mjs';
 import crypto from 'node:crypto';
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => fs.readFileSync(path.join(REPO_ROOT, rel));
@@ -75,7 +75,7 @@ export function buildFrozen() {
   // M9: the Wide language model (arm A8 and the Wide level of HO-3b and HO-3c). Results apply to the f16 build only (eval-plan 4, A8).
   put('request', 'llm', {
     model: { repo: 'mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC', build: 'q4f16_1', runtime: '@mlc-ai/web-llm 0.2.89 (WebGPU, headless Edge)', files_sha256: llmFilesSha() },
-    prompt_sha256: sha256(JSON.stringify({ system: SYSTEM_PROMPT, fewShot: FEW_SHOT, version: LLM_PROMPT_VERSION })),
+    prompt: LLM_PROMPT_ID, prompt_sha256: sha256(JSON.stringify({ system: SYSTEM_PROMPT, fewShot: FEW_SHOT, version: LLM_PROMPT_VERSION })),
     schema_sha256: sha256(JSON.stringify(PLAN_JSON_SCHEMA)),
     sampling: { ...LLM_SAMPLING, constrained: 'json_object with PLAN_JSON_SCHEMA', retries: 1, fallback: 'Standard matcher if installed, else the rules (design 11.3)' },
   });

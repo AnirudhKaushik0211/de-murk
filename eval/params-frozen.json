@@ -518,6 +518,7 @@
      "runtime": "@mlc-ai/web-llm 0.2.89 (WebGPU, headless Edge)",
      "files_sha256": "d29241266fc8532265b4944ef5f04227c7fb8485cd93a82e7f400f7ab73dfaa6"
     },
+    "prompt": "P1",
     "prompt_sha256": "a64167e3164fc3237cb5e4f117db8557d43feab427c34cc16f02a254a2aa2a53",
     "schema_sha256": "dd6d467c4957b694195a2c203b5a80da69e5b1bb8f52aaf594e455f3fbf4166c",
     "sampling": {
@@ -532,7 +533,7 @@
   },
   "request.llm.source_sha256": {
    "owner": "request",
-   "value": "f4cf0b79b3bb0b3d8464cdf50aa63a0d3ce6368ecf4bb263e2067ca3f8028f46"
+   "value": "0a4e896e9ac3dd26b8baaa2029139c4bcda9e79bba7ca29f74a76f07ca5fc763"
   },
   "request.matcher": {
    "owner": "request",
