@@ -69,8 +69,8 @@ export const RUNTIME_FILES = ['vendor/transformers/transformers.min.js', 'vendor
 // Wide runtimes (M9): WebLLM (the page imports it when the language model is first used) and the ONNX Runtime Web loader with the WebGPU and WebAssembly backends (object removal).
 export const RUNTIME_LLM_FILES = ['vendor/web-llm/index.js'];
 export const RUNTIME_ORT_FILES = ['vendor/ort/ort.webgpu.min.mjs'];
-// Memory lines of the Wide rows, from the M9 measurements (docs/DECISIONS.md M9-xx); filled in when measured.
-export const MEMORY_TEXT = { MEMORY_LLM: 'about 1.7 GB of memory in total while it runs (see the measurements in the Models panel notes)', MEMORY_LAMA: 'large: about 1.1 GB of memory while it runs' };
+// Memory lines of the Wide rows, from the M9 measurements (docs/DECISIONS.md M9-01).
+export const MEMORY_TEXT = { MEMORY_LLM: 'about 0.7 GB for the browser tab plus graphics memory of typically about 940 to 1,000 MB (worst seen about 1,410 MB) while it runs (M9 measurements)', MEMORY_LAMA: 'large: about 1.1 GB of memory while it runs (M9 measurements: 1,077 to 1,093 MB for the browser tab process)' };
 // WebLLM 0.2.89 keeps the chat config, the model library and the weights in three Cache Storage names (spike report M0 item 2). The manager writes each file there.
 const webllmCache = (rel) => (/mlc-chat-config\.json$/.test(rel) ? 'webllm/config' : /\.wasm$/.test(rel) ? 'webllm/wasm' : 'webllm/model');
 const hashFile = (buf) => {

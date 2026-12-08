@@ -326,7 +326,7 @@
    "source": "huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
    "enables": "Reads longer or looser requests and turns them into the same fixed list of edits. It asks when it is unsure and refuses what the filters cannot do. It never edits pixels.",
    "time": "a few seconds per request after about 4 to 9 s of loading",
-   "memory": "about 1.7 GB of memory in total while it runs (see the measurements in the Models panel notes)",
+   "memory": "about 0.7 GB for the browser tab plus graphics memory of typically about 940 to 1,000 MB (worst seen about 1,410 MB) while it runs (M9 measurements)",
    "sourceRepo": "mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
    "webllm": {
     "modelId": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
@@ -494,7 +494,7 @@
    "source": "huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
    "enables": "Reads longer or looser requests and turns them into the same fixed list of edits. It asks when it is unsure and refuses what the filters cannot do. It never edits pixels.",
    "time": "a few seconds per request after about 4 to 9 s of loading",
-   "memory": "about 1.7 GB of memory in total while it runs (see the measurements in the Models panel notes)",
+   "memory": "about 0.7 GB for the browser tab plus graphics memory of typically about 940 to 1,000 MB (worst seen about 1,410 MB) while it runs (M9 measurements)",
    "sourceRepo": "mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
    "webllm": {
     "modelId": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
@@ -663,7 +663,7 @@
    "source": "huggingface.co/Carve/LaMa-ONNX",
    "enables": "Removes an object you have masked and fills the gap with new pixels. This is generative: the new pixels are made up, marked on the preview and in the report, and the export name says so. Your original stays one click away.",
    "time": "slow: about 30 s per fill on a mid-range laptop processor",
-   "memory": "large: about 1.1 GB of memory while it runs",
+   "memory": "large: about 1.1 GB of memory while it runs (M9 measurements: 1,077 to 1,093 MB for the browser tab process)",
    "files": [
     {
      "path": "Carve/LaMa-ONNX/lama_fp32.onnx",

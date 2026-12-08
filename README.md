@@ -2,7 +2,9 @@
 
 A static, client-only web page that corrects the colour cast of underwater photos. The LITE level is image processing with fixed filters. It is not an AI feature, needs no download and makes no network request beyond same-origin static files. Photos never leave the browser tab.
 
-Status: milestones M1 to M7 of the approved design in `.agents/tasks/underwater-enhancer/` (Lite level and its evaluation harness). Later levels (on-device models) are not built yet.
+Status: milestones M1 to M9 of the approved design in `.agents/tasks/underwater-enhancer/`: Lite, the optional Standard downloads (matcher, depth, text-prompted masks) and the optional Wide downloads (an on-device language model for the phrase box and a separate generative object-removal mode).
+
+Memory of the Wide downloads on the reference machine (Core Ultra 5 235U, headless Edge, each model alone): the language model takes about 0.7 GB in the browser tab plus graphics memory of typically about 940 to 1,000 MB (worst seen about 1,410 MB); object removal takes about 1.1 GB. See `docs/DECISIONS.md` M9-01 and `docs/DATA-USAGE.md`.
 
 ## Run it
 

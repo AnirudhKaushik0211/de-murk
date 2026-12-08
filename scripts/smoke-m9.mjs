@@ -34,8 +34,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'models', 'manifest.json'), 'utf8'));
 const bytesOf = (id) => MANIFEST.models.find((m) => m.id === id).files.reduce((s, f) => s + f.size, 0);
 const mb = (b) => `${(b / 1e6).toFixed(1)} MB`;
-// NFR-02 ceilings for the Wide models (requirements.md; unchanged since the M0 amendment): language model 810 MB renderer plus 1,030 MB GPU-process increase, LaMa 1,220 MB.
-const CEILING = { llm: { renderer: 810, gpuIncrease: 1030 }, lama: { renderer: 1220 } };
+// NFR-02 ceilings for the Wide models: language model 810 MB renderer plus 1,510 MB GPU-process increase (owner amendment M9-01, docs/DECISIONS.md), LaMa 1,220 MB.
+const CEILING = { llm: { renderer: 810, gpuIncrease: 1510 }, lama: { renderer: 1220 } };
 async function main() {
   const b = await build();
   check('build scan clean', b.problems.length === 0, b.problems.join('; '));
@@ -166,12 +166,13 @@ async function main() {
   // pixels far from the mask are unchanged: compare the edited preview to itself before the fill, outside the fill square
   const farSame = await ev(`(async () => { const c = document.getElementById('preview'); const g = c.getContext('2d'); const p = g.getImageData(Math.floor(c.width * 0.85), Math.floor(c.height * 0.85), 20, 20).data; return Array.from(p.slice(0, 12)); })()`);
   info('pixels far from the fill (bottom right), for the record', farSame);
-  check('AC-23: the generated area is hatched on the preview (the edited view differs from before the fill)', (await canvasHash()) !== hBefore);
+  const hatched = await d.waitFor(async () => ((await canvasHash()) !== hBefore ? true : null), 15000, 250).catch(() => false);
+  check('AC-23: the generated area is hatched on the preview (the edited view differs from before the fill, waited for the repaint)', hatched === true);
   await ev("document.getElementById('report-refresh').click()");
   await until("/Generated pixels: [1-9]/.test(document.getElementById('report-generated').textContent) || /Generated pixels: 0\\.[1-9]/.test(document.getElementById('report-generated').textContent)", 30000);
   const rep = await ev("document.getElementById('report-generated').textContent");
   check('AC-23: the change report lists the generated region with its area percent and says the pixels are plausible, not true', /created by the object-removal model/.test(rep) && /% of the photo/.test(rep) && /plausible, not true/.test(rep), rep.slice(0, 200));
-  if (!NO_SHOTS) { await d.setViewport(1400, 1000); await shotEls('m9-1400-2-generative.png', ['generative-panel', 'stage']); await d.setViewport(375, 812); await ev("document.getElementById('generative-panel').scrollIntoView()"); await shotEls('m9-375-2-generative.png', ['generative-panel']); await d.setViewport(1400, 1000); }
+  if (!NO_SHOTS) { await d.setViewport(1400, 1000); await shotEls('m9-1400-2-generative.png', ['generative-panel']); await ev("(() => { const o = document.getElementById('mask-overlay'); o.checked = false; o.dispatchEvent(new Event('change')); window.scrollTo(0, 0); })()"); await sleep(500); { const res = await d.send('Page.captureScreenshot', { format: 'png' }, 60000); fs.writeFileSync(path.join(SHOTS, 'm9-1400-2b-generative-preview-hatched.png'), Buffer.from(res.data, 'base64')); } await d.setViewport(375, 812); await ev("document.getElementById('generative-panel').scrollIntoView()"); await shotEls('m9-375-2-generative.png', ['generative-panel']); await d.setViewport(1400, 1000); }
   // export name
   await ev("document.getElementById('export').click()");
   const file = await d.waitFor(async () => fs.readdirSync(DL).find((f) => /-generative\.(jpg|png)$/.test(f) && !f.endsWith('.crdownload')) || null, 120000, 250);
@@ -258,7 +259,7 @@ async function main() {
       const g = (s) => s.by_type_priv_MB['gpu-process'] || 0;
       const o = { rendererPeakMB: r(peak), rendererIdleMB: r(base), gpuProcessPeakMB: g(peak), gpuProcessIdleMB: g(base), gpuIncreaseMB: Math.round((g(peak) - g(base)) * 10) / 10, workMs: Math.round(res.ms), loadMs: res.loadMs ? Math.round(res.loadMs) : null, ...(res.firstMs ? { firstFillMs: Math.round(res.firstMs), secondFillMs: Math.round(res.secondMs) } : {}), ceiling: CEILING[kind] };
       out.isolated[kind] = o;
-      if (kind === 'llm') check(`AC-35: language model alone, renderer peak ${o.rendererPeakMB} MB (NFR-02 810) and GPU-process increase ${o.gpuIncreaseMB} MB (NFR-02 1,030)`, o.rendererPeakMB <= CEILING.llm.renderer && o.gpuIncreaseMB <= CEILING.llm.gpuIncrease, o);
+      if (kind === 'llm') check(`AC-35: language model alone, renderer peak ${o.rendererPeakMB} MB (NFR-02 810) and GPU-process increase ${o.gpuIncreaseMB} MB (NFR-02 1,510, owner amendment M9-01)`, o.rendererPeakMB <= CEILING.llm.renderer && o.gpuIncreaseMB <= CEILING.llm.gpuIncrease, o);
       else check(`AC-35: object removal (LaMa, WASM) alone, renderer peak ${o.rendererPeakMB} MB (NFR-02 1,220)`, o.rendererPeakMB <= CEILING.lama.renderer, o);
     } finally { si.stop(); await di.close(); fs.rmSync(prof, { recursive: true, force: true }); }
   }

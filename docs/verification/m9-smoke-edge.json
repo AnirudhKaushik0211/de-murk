@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T12:59:04.150Z",
+ "when": "2026-12-08T13:23:43.635Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,7 +9,7 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:62844"
+   "detail": "http://127.0.0.1:56459"
   },
   {
    "name": "service worker controls the page",
@@ -201,8 +201,8 @@
    "name": "the fill runs on this device and marks generated pixels (provenance above 0 and below the mask limit)",
    "ok": true,
    "detail": {
-    "ms": 35539,
-    "loadMs": 13213,
+    "ms": 31960,
+    "loadMs": 13596,
     "generatedFraction": 0.031654166666666664,
     "error": ""
    }
@@ -227,7 +227,7 @@
    ]
   },
   {
-   "name": "AC-23: the generated area is hatched on the preview (the edited view differs from before the fill)",
+   "name": "AC-23: the generated area is hatched on the preview (the edited view differs from before the fill, waited for the repaint)",
    "ok": true
   },
   {
@@ -304,35 +304,35 @@
    }
   },
   {
-   "name": "AC-35: language model alone, renderer peak 693.6 MB (NFR-02 810) and GPU-process increase 940.4 MB (NFR-02 1,030)",
+   "name": "AC-35: language model alone, renderer peak 702.7 MB (NFR-02 810) and GPU-process increase 1410.2 MB (NFR-02 1,510, owner amendment M9-01)",
    "ok": true,
    "detail": {
-    "rendererPeakMB": 693.6,
-    "rendererIdleMB": 41.9,
-    "gpuProcessPeakMB": 1607.2,
-    "gpuProcessIdleMB": 666.8,
-    "gpuIncreaseMB": 940.4,
-    "workMs": 124072,
-    "loadMs": 4294,
+    "rendererPeakMB": 702.7,
+    "rendererIdleMB": 46.1,
+    "gpuProcessPeakMB": 2059.8,
+    "gpuProcessIdleMB": 649.6,
+    "gpuIncreaseMB": 1410.2,
+    "workMs": 114017,
+    "loadMs": 2676,
     "ceiling": {
      "renderer": 810,
-     "gpuIncrease": 1030
+     "gpuIncrease": 1510
     }
    }
   },
   {
-   "name": "AC-35: object removal (LaMa, WASM) alone, renderer peak 1083.2 MB (NFR-02 1,220)",
+   "name": "AC-35: object removal (LaMa, WASM) alone, renderer peak 1076.2 MB (NFR-02 1,220)",
    "ok": true,
    "detail": {
-    "rendererPeakMB": 1083.2,
-    "rendererIdleMB": 42,
-    "gpuProcessPeakMB": 614.2,
-    "gpuProcessIdleMB": 661.1,
-    "gpuIncreaseMB": -46.9,
-    "workMs": 87310,
-    "loadMs": 14868,
-    "firstFillMs": 38303,
-    "secondFillMs": 34098,
+    "rendererPeakMB": 1076.2,
+    "rendererIdleMB": 41.4,
+    "gpuProcessPeakMB": 626.5,
+    "gpuProcessIdleMB": 626.6,
+    "gpuIncreaseMB": -0.1,
+    "workMs": 117834,
+    "loadMs": 25236,
+    "firstFillMs": 44354,
+    "secondFillMs": 48187,
     "ceiling": {
      "renderer": 1220
     }
@@ -345,17 +345,17 @@
     "llm-f16",
     "lama"
    ],
-   "ms": 13349.399999976158,
+   "ms": 17134.19999998808,
    "resumedChunks": 0,
    "rangeSupported": true,
-   "wallMs": 13453
+   "wallMs": 17448
   },
-  "firstLlmRequestMs": 67674,
-  "secondLlmRequestMs": 19578,
+  "firstLlmRequestMs": 70888,
+  "secondLlmRequestMs": 18129,
   "fill": {
-   "ms": 35539.30000001192,
-   "loadMs": 13213.300000011921,
-   "totalMs": 48914.09999996424,
+   "ms": 31960.30000001192,
+   "loadMs": 13595.5,
+   "totalMs": 45760.30000001192,
    "coverage": 0.0288,
    "win": {
     "x": 168,
@@ -372,9 +372,9 @@
      "areaPercent": 3.1654166666666663
     }
    ],
-   "wallMs": 49337
+   "wallMs": 46280
   },
-  "coldLlmRequestMs": 44310
+  "coldLlmRequestMs": 48168
  },
  "memory": {},
  "device": {
@@ -386,33 +386,33 @@
  },
  "isolated": {
   "llm": {
-   "rendererPeakMB": 693.6,
-   "rendererIdleMB": 41.9,
-   "gpuProcessPeakMB": 1607.2,
-   "gpuProcessIdleMB": 666.8,
-   "gpuIncreaseMB": 940.4,
-   "workMs": 124072,
-   "loadMs": 4294,
+   "rendererPeakMB": 702.7,
+   "rendererIdleMB": 46.1,
+   "gpuProcessPeakMB": 2059.8,
+   "gpuProcessIdleMB": 649.6,
+   "gpuIncreaseMB": 1410.2,
+   "workMs": 114017,
+   "loadMs": 2676,
    "ceiling": {
     "renderer": 810,
-    "gpuIncrease": 1030
+    "gpuIncrease": 1510
    }
   },
   "lama": {
-   "rendererPeakMB": 1083.2,
-   "rendererIdleMB": 42,
-   "gpuProcessPeakMB": 614.2,
-   "gpuProcessIdleMB": 661.1,
-   "gpuIncreaseMB": -46.9,
-   "workMs": 87310,
-   "loadMs": 14868,
-   "firstFillMs": 38303,
-   "secondFillMs": 34098,
+   "rendererPeakMB": 1076.2,
+   "rendererIdleMB": 41.4,
+   "gpuProcessPeakMB": 626.5,
+   "gpuProcessIdleMB": 626.6,
+   "gpuIncreaseMB": -0.1,
+   "workMs": 117834,
+   "loadMs": 25236,
+   "firstFillMs": 44354,
+   "secondFillMs": 48187,
    "ceiling": {
     "renderer": 1220
    }
   }
  },
- "totalSeconds": 520,
- "serverRequests": 490
+ "totalSeconds": 556,
+ "serverRequests": 488
 }
