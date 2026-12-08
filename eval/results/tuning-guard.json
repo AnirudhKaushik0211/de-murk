@@ -1,0 +1,105 @@
+{
+ "protocol": "eval/TUNING-PROTOCOL.md Amendment A1",
+ "tuned": {
+  "redGain": 0.6,
+  "wbStrength": 0.5,
+  "levelsStrength": 0.5,
+  "clip": 0.005,
+  "hazeGain": 1,
+  "hazeCap": 0.7,
+  "contrast": 0.3,
+  "saturation": 0
+ },
+ "start": {
+  "redGain": 1.2,
+  "wbStrength": 1,
+  "levelsStrength": 0.5,
+  "clip": 0.01,
+  "hazeGain": 0.1,
+  "hazeCap": 0.7,
+  "contrast": 0.15,
+  "saturation": 0.1
+ },
+ "steps": [
+  {
+   "config": {
+    "redGain": 0.6,
+    "wbStrength": 0.5,
+    "levelsStrength": 0.5,
+    "clip": 0.005,
+    "hazeGain": 1,
+    "hazeCap": 0.7,
+    "contrast": 0.3,
+    "saturation": 0
+   },
+   "syntheticTestsPass": false,
+   "devObjective": 8.220283999985089
+  },
+  {
+   "config": {
+    "redGain": 0.6,
+    "wbStrength": 0.5,
+    "levelsStrength": 0.5,
+    "clip": 0.005,
+    "hazeGain": 0.6,
+    "hazeCap": 0.7,
+    "contrast": 0.3,
+    "saturation": 0
+   },
+   "syntheticTestsPass": false,
+   "devObjective": 8.73389966285636
+  },
+  {
+   "config": {
+    "redGain": 0.6,
+    "wbStrength": 0.5,
+    "levelsStrength": 0.5,
+    "clip": 0.005,
+    "hazeGain": 0.3,
+    "hazeCap": 0.7,
+    "contrast": 0.3,
+    "saturation": 0
+   },
+   "syntheticTestsPass": false,
+   "devObjective": 8.983237692121476
+  },
+  {
+   "config": {
+    "redGain": 0.6,
+    "wbStrength": 0.5,
+    "levelsStrength": 0.5,
+    "clip": 0.005,
+    "hazeGain": 0.1,
+    "hazeCap": 0.7,
+    "contrast": 0.3,
+    "saturation": 0
+   },
+   "syntheticTestsPass": false,
+   "devObjective": 9.209396560157977
+  },
+  {
+   "config": {
+    "redGain": 0.6,
+    "wbStrength": 0.75,
+    "levelsStrength": 0.5,
+    "clip": 0.005,
+    "hazeGain": 0.1,
+    "hazeCap": 0.7,
+    "contrast": 0.3,
+    "saturation": 0
+   },
+   "syntheticTestsPass": true,
+   "devObjective": 9.03690638124958
+  }
+ ],
+ "final": {
+  "redGain": 0.6,
+  "wbStrength": 0.75,
+  "levelsStrength": 0.5,
+  "clip": 0.005,
+  "hazeGain": 0.1,
+  "hazeCap": 0.7,
+  "contrast": 0.3,
+  "saturation": 0
+ }
+}

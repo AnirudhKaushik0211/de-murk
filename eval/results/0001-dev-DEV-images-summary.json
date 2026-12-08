@@ -1,0 +1,270 @@
+{
+ "record": "0001-dev-DEV-images.jsonl",
+ "decision": "DEV",
+ "split": "dev",
+ "n": 6,
+ "arms": {
+  "A0": {
+   "de00": {
+    "mean": 13.344239166666668,
+    "median": 13.6516135,
+    "medianCi": {
+     "lo": 8.0807275,
+     "hi": 18.3003765
+    }
+   },
+   "psnr": {
+    "mean": 19.29719533333333,
+    "median": 19.055366
+   },
+   "ssim": {
+    "mean": 0.857678,
+    "median": 0.8527095
+   },
+   "uciqe": {
+    "mean": 24.6267165,
+    "median": 24.832998
+   },
+   "uiqm": {
+    "mean": 0.3465863333333334,
+    "median": 0.3354855
+   },
+   "clip": {
+    "mean": 0.0004523333333333333,
+    "median": 0.000154
+   },
+   "psnrIdenticalImages": 0
+  },
+  "A1": {
+   "de00": {
+    "mean": 8.7170215,
+    "median": 5.7181305,
+    "medianCi": {
+     "lo": 3.7706334999999997,
+     "hi": 16.6623005
+    }
+   },
+   "psnr": {
+    "mean": 21.288064,
+    "median": 21.670582
+   },
+   "ssim": {
+    "mean": 0.9339745,
+    "median": 0.933593
+   },
+   "uciqe": {
+    "mean": 33.443393166666674,
+    "median": 32.614224
+   },
+   "uiqm": {
+    "mean": 0.6018623333333334,
+    "median": 0.644374
+   },
+   "clip": {
+    "mean": 0.05141433333333334,
+    "median": 0.019778
+   },
+   "psnrIdenticalImages": 0
+  },
+  "A2": {
+   "de00": {
+    "mean": 14.382148333333333,
+    "median": 13.861575,
+    "medianCi": {
+     "lo": 12.282294,
+     "hi": 17.002575999999998
+    }
+   },
+   "psnr": {
+    "mean": 18.271499,
+    "median": 18.153529
+   },
+   "ssim": {
+    "mean": 0.8384104999999998,
+    "median": 0.8614445
+   },
+   "uciqe": {
+    "mean": 24.054814499999996,
+    "median": 24.6152265
+   },
+   "uiqm": {
+    "mean": 0.501208,
+    "median": 0.422449
+   },
+   "clip": {
+    "mean": 0.010536333333333333,
+    "median": 0.010341
+   },
+   "psnrIdenticalImages": 0
+  },
+  "A3": {
+   "de00": {
+    "mean": 10.520321166666667,
+    "median": 9.7780755,
+    "medianCi": {
+     "lo": 7.8273135,
+     "hi": 13.9555745
+    }
+   },
+   "psnr": {
+    "mean": 20.240303333333333,
+    "median": 19.932981
+   },
+   "ssim": {
+    "mean": 0.9002295,
+    "median": 0.88036
+   },
+   "uciqe": {
+    "mean": 28.7146975,
+    "median": 29.3833335
+   },
+   "uiqm": {
+    "mean": 0.6143988333333333,
+    "median": 0.593933
+   },
+   "clip": {
+    "mean": 0.006422,
+    "median": 0.0058055
+   },
+   "psnrIdenticalImages": 0
+  },
+  "A9": {
+   "de00": {
+    "mean": 8.309021166666666,
+    "median": 8.5980825,
+    "medianCi": {
+     "lo": 4.878316,
+     "hi": 11.450665
+    }
+   },
+   "psnr": {
+    "mean": 21.98692733333333,
+    "median": 20.896147499999998
+   },
+   "ssim": {
+    "mean": 0.8945415,
+    "median": 0.8927525000000001
+   },
+   "uciqe": {
+    "mean": 25.532036333333334,
+    "median": 24.480823
+   },
+   "uiqm": {
+    "mean": 0.4887843333333333,
+    "median": 0.4521155
+   },
+   "clip": {
+    "mean": 0.048530833333333336,
+    "median": 0.000407
+   },
+   "psnrIdenticalImages": 0
+  }
+ },
+ "challenge": null,
+ "G1": {
+  "n": 6,
+  "medianImprovement": -2.109183,
+  "meanImprovement": -1.8032996666666667,
+  "ci": {
+   "lo": -6.007441999999999,
+   "hi": 2.7067259999999997
+  },
+  "winRate": 0.3333333333333333,
+  "ties": 0,
+  "wilcoxon": {
+   "n": 6,
+   "wPlus": 6,
+   "wMinus": 15,
+   "p": 0.4375,
+   "method": "exact"
+  },
+  "medianPsnrDifference": -1.5432914999999987,
+  "conditions": {
+   "medianImprovement": false,
+   "intervalExcludesZero": false,
+   "winRate": false,
+   "psnr": false
+  },
+  "pass": false,
+  "wording": "On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references."
+ },
+ "paired": {
+  "A3_vs_A0": {
+   "medianImprovement": 3.9134595,
+   "ci": {
+    "lo": -0.9031965,
+    "hi": 5.461491
+   },
+   "winRate": 0.8333333333333334,
+   "n": 6
+  },
+  "A1_vs_A0": {
+   "medianImprovement": 4.4379335,
+   "ci": {
+    "lo": 1.1528485000000004,
+    "hi": 8.290871000000001
+   },
+   "winRate": 1,
+   "n": 6
+  },
+  "A3_vs_A2": {
+   "medianImprovement": 4.1364385,
+   "ci": {
+    "lo": -0.09399949999999979,
+    "hi": 7.5430425
+   },
+   "winRate": 0.8333333333333334,
+   "n": 6
+  },
+  "A9_vs_A3": {
+   "medianImprovement": 2.3404519999999995,
+   "ci": {
+    "lo": -1.169584500000001,
+    "hi": 5.463032500000001
+   },
+   "winRate": 0.6666666666666666,
+   "n": 6
+  }
+ },
+ "G6": {
+  "fractionClosedByMeans": 0.5608333144662256,
+  "fractionClosedByMedians": 0.7665012839537346,
+  "deMeanA0": 13.344239166666668,
+  "deMeanA3": 10.520321166666667,
+  "deMeanA9": 8.309021166666666,
+  "note": "A9 sees the reference and is an upper bound only inside its five-parameter subset; it can be worse than another arm on an image."
+ },
+ "G7": {
+  "arms": [
+   "A0",
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "meanDe00": [
+   13.344239166666668,
+   8.7170215,
+   14.382148333333333,
+   10.520321166666667
+  ],
+  "meanUciqe": [
+   24.6267165,
+   33.443393166666674,
+   24.054814499999996,
+   28.7146975
+  ],
+  "meanUiqm": [
+   0.3465863333333334,
+   0.6018623333333334,
+   0.501208,
+   0.6143988333333333
+  ],
+  "kendallTauUciqe": 1,
+  "kendallTauUiqm": 0.3333333333333333,
+  "shareA0AboveA3": {
+   "uciqe": 0.16666666666666666,
+   "uiqm": 0,
+   "either": 0.16666666666666666
+  }
+ }
+}

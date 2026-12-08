@@ -1,0 +1,202 @@
+{
+ "protocol": "eval/TUNING-PROTOCOL.md",
+ "split": "dev",
+ "images": 248,
+ "objective": "median over dev images of mean CIEDE2000 (A3 vs reference) at <= 512 px",
+ "start": {
+  "redGain": 1.2,
+  "wbStrength": 1,
+  "levelsStrength": 0.5,
+  "clip": 0.01,
+  "hazeGain": 0.1,
+  "hazeCap": 0.7,
+  "contrast": 0.15,
+  "saturation": 0.1
+ },
+ "startScore": 10.307209258983372,
+ "steps": [
+  {
+   "key": "hazeGain",
+   "before": 0.1,
+   "beforeScore": 10.307209258983372,
+   "candidates": [
+    {
+     "value": 0,
+     "score": 10.436801909076532
+    },
+    {
+     "value": 0.1,
+     "score": 10.307209258983372
+    },
+    {
+     "value": 0.3,
+     "score": 10.042978690190022
+    },
+    {
+     "value": 0.6,
+     "score": 9.582241733722583
+    },
+    {
+     "value": 1,
+     "score": 9.109449295055953
+    }
+   ],
+   "chosen": 1,
+   "chosenScore": 9.109449295055953
+  },
+  {
+   "key": "wbStrength",
+   "before": 1,
+   "beforeScore": 9.109449295055953,
+   "candidates": [
+    {
+     "value": 0.5,
+     "score": 8.732870234491838
+    },
+    {
+     "value": 0.75,
+     "score": 8.797136036582737
+    },
+    {
+     "value": 1,
+     "score": 9.109449295055953
+    }
+   ],
+   "chosen": 0.5,
+   "chosenScore": 8.732870234491838
+  },
+  {
+   "key": "levelsStrength",
+   "before": 0.5,
+   "beforeScore": 8.732870234491838,
+   "candidates": [
+    {
+     "value": 0,
+     "score": 10.837314079316178
+    },
+    {
+     "value": 0.25,
+     "score": 9.194206086280499
+    },
+    {
+     "value": 0.5,
+     "score": 8.732870234491838
+    },
+    {
+     "value": 0.75,
+     "score": 9.213268169103948
+    },
+    {
+     "value": 1,
+     "score": 9.996412801007668
+    }
+   ],
+   "chosen": 0.5,
+   "chosenScore": 8.732870234491838
+  },
+  {
+   "key": "clip",
+   "before": 0.01,
+   "beforeScore": 8.732870234491838,
+   "candidates": [
+    {
+     "value": 0.002,
+     "score": 8.49098226645419
+    },
+    {
+     "value": 0.005,
+     "score": 8.476668313148506
+    },
+    {
+     "value": 0.01,
+     "score": 8.732870234491838
+    },
+    {
+     "value": 0.02,
+     "score": 9.167796043767739
+    }
+   ],
+   "chosen": 0.005,
+   "chosenScore": 8.476668313148506
+  },
+  {
+   "key": "redGain",
+   "before": 1.2,
+   "beforeScore": 8.476668313148506,
+   "candidates": [
+    {
+     "value": 0.6,
+     "score": 8.433414925152743
+    },
+    {
+     "value": 1.2,
+     "score": 8.476668313148506
+    },
+    {
+     "value": 1.8,
+     "score": 8.477971082138712
+    }
+   ],
+   "chosen": 0.6,
+   "chosenScore": 8.433414925152743
+  },
+  {
+   "key": "contrast",
+   "before": 0.15,
+   "beforeScore": 8.433414925152743,
+   "candidates": [
+    {
+     "value": 0,
+     "score": 8.559078963603255
+    },
+    {
+     "value": 0.15,
+     "score": 8.433414925152743
+    },
+    {
+     "value": 0.3,
+     "score": 8.28714228507513
+    }
+   ],
+   "chosen": 0.3,
+   "chosenScore": 8.28714228507513
+  },
+  {
+   "key": "saturation",
+   "before": 0.1,
+   "beforeScore": 8.28714228507513,
+   "candidates": [
+    {
+     "value": 0,
+     "score": 8.220283999985089
+    },
+    {
+     "value": 0.1,
+     "score": 8.28714228507513
+    },
+    {
+     "value": 0.2,
+     "score": 8.48546016201341
+    },
+    {
+     "value": 0.3,
+     "score": 8.790996739293218
+    }
+   ],
+   "chosen": 0,
+   "chosenScore": 8.220283999985089
+  }
+ ],
+ "final": {
+  "redGain": 0.6,
+  "wbStrength": 0.5,
+  "levelsStrength": 0.5,
+  "clip": 0.005,
+  "hazeGain": 1,
+  "hazeCap": 0.7,
+  "contrast": 0.3,
+  "saturation": 0
+ },
+ "finalScore": 8.220283999985089,
+ "seconds": 130
+}

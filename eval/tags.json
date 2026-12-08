@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "source": "eval/records/0002-dev-DEV-images.jsonl",
+ "quantile": 0.3,
+ "devImages": 248,
+ "thresholds": {
+  "green": {
+   "stat": "a",
+   "side": "low",
+   "quantile": 0.3,
+   "threshold": -20.1417179
+  },
+  "blue": {
+   "stat": "b",
+   "side": "low",
+   "quantile": 0.3,
+   "threshold": -15.478898200000003
+  },
+  "dark": {
+   "stat": "L",
+   "side": "low",
+   "quantile": 0.3,
+   "threshold": 43.11373209999999
+  },
+  "flat": {
+   "stat": "Lstd",
+   "side": "low",
+   "quantile": 0.3,
+   "threshold": 11.852704000000001
+  },
+  "washed": {
+   "stat": "chroma",
+   "side": "low",
+   "quantile": 0.3,
+   "threshold": 19.8073638
+  },
+  "hazy": {
+   "stat": "dark",
+   "side": "high",
+   "quantile": 0.7,
+   "threshold": 0.21994979999999992
+  },
+  "redweak": {
+   "stat": "rg",
+   "side": "low",
+   "quantile": 0.3,
+   "threshold": 0.29793179999999997
+  }
+ },
+ "devImagesPerTag": {
+  "green": 75,
+  "blue": 75,
+  "dark": 75,
+  "flat": 75,
+  "washed": 75,
+  "hazy": 75,
+  "redweak": 75
+ }
+}

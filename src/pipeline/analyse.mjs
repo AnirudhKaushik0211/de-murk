@@ -136,9 +136,9 @@ export function analyse(proxy, { side = ANALYSIS_SIDE } = {}) {
 }
 
 // Auto-correct (design 7.1). Constants are starting values; they are tuned on the development set only and then frozen.
-// Tuned on synthetic development seeds 1000 to 1039 only (docs/DECISIONS.md B1-07). The dehaze gain is low because those scenes have no open-water
-// background; the value for real photos has to be tuned on the benchmark development split (M7).
-export const AUTO = Object.freeze({ redGain: 1.2, wbStrength: 1, levelsStrength: 0.5, clip: 0.01, hazeGain: 0.1, hazeCap: 0.7, contrast: 0.15, saturation: 0.1 });
+// M3: tuned on synthetic development seeds 1000 to 1039 (docs/DECISIONS.md B1-07). M7: re-tuned on the UIEB development split only, with the synthetic
+// acceptance tests as a guard (eval/TUNING-PROTOCOL.md, eval/results/tuning-dev.json and tuning-guard.json; DECISIONS M7-10). Frozen in eval/params-frozen.json.
+export const AUTO = Object.freeze({ redGain: 0.6, wbStrength: 0.75, levelsStrength: 0.5, clip: 0.005, hazeGain: 0.1, hazeCap: 0.7, contrast: 0.3, saturation: 0 });
 
 export function autoCorrectState(analysis, auto = AUTO) {
   const { r, g } = analysis.means;

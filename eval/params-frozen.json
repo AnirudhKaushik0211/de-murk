@@ -29,11 +29,11 @@
   },
   "core.auto.clip": {
    "owner": "core",
-   "value": 0.01
+   "value": 0.005
   },
   "core.auto.contrast": {
    "owner": "core",
-   "value": 0.15
+   "value": 0.3
   },
   "core.auto.hazeCap": {
    "owner": "core",
@@ -49,15 +49,15 @@
   },
   "core.auto.redGain": {
    "owner": "core",
-   "value": 1.2
+   "value": 0.6
   },
   "core.auto.saturation": {
    "owner": "core",
-   "value": 0.1
+   "value": 0
   },
   "core.auto.wbStrength": {
    "owner": "core",
-   "value": 1
+   "value": 0.75
   },
   "core.baseline.a1": {
    "owner": "core",
@@ -264,7 +264,50 @@
   },
   "core.tags.thresholds": {
    "owner": "core",
-   "value": null
+   "value": {
+    "green": {
+     "stat": "a",
+     "side": "low",
+     "quantile": 0.3,
+     "threshold": -20.1417179
+    },
+    "blue": {
+     "stat": "b",
+     "side": "low",
+     "quantile": 0.3,
+     "threshold": -15.478898200000003
+    },
+    "dark": {
+     "stat": "L",
+     "side": "low",
+     "quantile": 0.3,
+     "threshold": 43.11373209999999
+    },
+    "flat": {
+     "stat": "Lstd",
+     "side": "low",
+     "quantile": 0.3,
+     "threshold": 11.852704000000001
+    },
+    "washed": {
+     "stat": "chroma",
+     "side": "low",
+     "quantile": 0.3,
+     "threshold": 19.8073638
+    },
+    "hazy": {
+     "stat": "dark",
+     "side": "high",
+     "quantile": 0.7,
+     "threshold": 0.21994979999999992
+    },
+    "redweak": {
+     "stat": "rg",
+     "side": "low",
+     "quantile": 0.3,
+     "threshold": 0.29793179999999997
+    }
+   }
   },
   "request.exemplars.sha256": {
    "owner": "request",

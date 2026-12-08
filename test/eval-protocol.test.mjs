@@ -21,6 +21,7 @@ import { genericAutoEnhance, histPercentile } from '../eval/lib/baselines.mjs';
 import { processImage } from '../eval/lib/process-image.mjs';
 import { tagStats, tagThresholds, tagsOf, TAGS } from '../eval/lib/tags.mjs';
 import { AUTO } from '../src/pipeline/analyse.mjs';
+import { pickCandidate, TUNING } from '../eval/tune.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -441,4 +442,19 @@ test('processImage on synthetic files: PNG, and a JPEG stored under a .png name 
     assert.equal(row.w, w);
   }
   assert.deepEqual(processImage({ dir, id: 's1', auto: AUTO, arms }), processImage({ dir, id: 's1', auto: AUTO, arms }), 'deterministic');
+});
+
+// ---------------- tuning rule (eval/TUNING-PROTOCOL.md) ----------------
+test('tuning: a candidate must beat the current score by more than 0.01 dE00; the lowest objective wins; ties keep the earlier candidate', () => {
+  const c = (value, score) => ({ value, score });
+  assert.equal(pickCandidate(0.1, 5, [c(0, 4.995), c(0.3, 4.991)]).value, 0.1, 'improvement of 0.009 is noise');
+  assert.equal(pickCandidate(0.1, 5, [c(0, 4.9), c(0.3, 4.5), c(0.6, 4.5)]).value, 0.3, 'lowest wins, tie keeps the earlier one');
+  assert.equal(pickCandidate(0.1, 5, [c(0, 5.2), c(0.3, 6)]).value, 0.1, 'worse candidates never win');
+});
+test('tuning: the declared order and grids match eval/TUNING-PROTOCOL.md and never include the held-out split', () => {
+  assert.deepEqual(TUNING.order.map(([k]) => k), ['hazeGain', 'wbStrength', 'levelsStrength', 'clip', 'redGain', 'contrast', 'saturation']);
+  const md = fs.readFileSync(path.join(root, 'eval/TUNING-PROTOCOL.md'), 'utf8');
+  assert.ok(md.includes('0, 0.1, 0.3, 0.6, 1.0') && md.includes('0.002, 0.005, 0.01, 0.02') && md.includes('0.6, 1.2, 1.8'));
+  const src = fs.readFileSync(path.join(root, 'eval/tune.mjs'), 'utf8');
+  assert.ok(src.includes('split.dev') && !/split\.heldout|heldout/.test(src.replace(/Uses only the dev split; it cannot be pointed at the held-out split\./, '')));
 });
