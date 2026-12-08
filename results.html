@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark results</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to the results</a>
+<header class="top">
+  <h1><span id="product-name"></span> <span class="tagline">Benchmark results</span></h1>
+  <p><a href="index.html">Back to the editor</a></p>
+  <p class="muted">A private, on-device, reversible underwater photo editor. This page reports what a pre-registered benchmark found. Most of the answers were no. Nothing here is a claim that the tool is accurate or that AI makes photos better.</p>
+</header>
+<noscript><p class="notice">This page needs JavaScript to show the numbers. Nothing is uploaded either way.</p></noscript>
+<div id="error" class="error" role="alert"></div>
+<main id="results" class="results">
+  <section class="panel" aria-labelledby="h-how">
+    <h2 id="h-how">How it was tested</h2>
+    <p id="how"></p>
+    <p class="small muted">What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, and a set of 60 written requests (30 held out), so the request intervals are wide. Masks are described as rough and were not scored. The benchmark images are not part of this site and are never redistributed.</p>
+  </section>
+  <section class="panel" aria-labelledby="h-g1">
+    <h2 id="h-g1">G1: Lite auto-correct against a generic auto-enhance</h2>
+    <p id="g1-outcome"></p>
+    <table id="g1-table" class="estimate"><caption>Median and mean CIEDE2000 colour difference to the reference images (lower is closer), held-out images</caption><thead></thead><tbody></tbody></table>
+    <p id="g1-detail" class="small"></p>
+  </section>
+  <section class="panel" aria-labelledby="h-g2">
+    <h2 id="h-g2">G2: depth</h2>
+    <p id="g2-outcome"></p>
+    <p id="g2-detail" class="small"></p>
+  </section>
+  <section class="panel" aria-labelledby="h-g3">
+    <h2 id="h-g3">G3: applying the intended edit</h2>
+    <p id="g3-outcome"></p>
+    <table id="g3-table" class="estimate"><caption>Median CIEDE2000 improvement of applying the request's intended edit after auto-correct, per request group (positive means closer to the references)</caption><thead></thead><tbody></tbody></table>
+    <p id="g3-detail" class="small"></p>
+  </section>
+  <section class="panel" aria-labelledby="h-g4">
+    <h2 id="h-g4">G4: understanding requests</h2>
+    <p id="g4-outcome"></p>
+    <table id="g4-table" class="estimate"><caption>Requests handled correctly out of the group size, 30 held-out requests</caption><thead></thead><tbody></tbody></table>
+    <ul id="g4-list" class="small"></ul>
+  </section>
+  <section class="panel" aria-labelledby="h-g5">
+    <h2 id="h-g5">G5: matcher against language model (descriptive)</h2>
+    <p id="g5-outcome"></p>
+    <p id="g5-detail" class="small"></p>
+  </section>
+  <section class="panel" aria-labelledby="h-value">
+    <h2 id="h-value">What the tool is for</h2>
+    <p>The value is transparency, control and privacy: every change is a fixed filter you can see, move and undo, a change report says what happened, and your photos stay in this browser tab. The numbers above are the reason this page makes no accuracy claim.</p>
+  </section>
+</main>
+<script type="module" src="src/ui/results.mjs"></script>
+</body>
+</html>

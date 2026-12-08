@@ -1,0 +1,182 @@
+{
+    "v":  1,
+    "note":  "Matcher exemplars and few-shot examples (eval-plan 5.1). Written after eval-plan.md and eval/requests.json were committed; a test fails if a normalised exemplar equals a request or lies within normalised Levenshtein distance 0.25 of one. Used from M8; no measurement yet.",
+    "exemplars":  {
+                      "saturation_up":  [
+                                            "boost the colour intensity",
+                                            "I would like richer, stronger colours",
+                                            "increase colour strength",
+                                            "the image needs more chroma",
+                                            "turn up the colour intensity",
+                                            "add some vibrance to the shot"
+                                        ],
+                      "saturation_down":  [
+                                              "reduce the colour strength",
+                                              "these colours are too strong, soften them",
+                                              "lower the chroma",
+                                              "dial back the colour intensity",
+                                              "the shot is oversaturated",
+                                              "mute the palette slightly"
+                                          ],
+                      "contrast_up":  [
+                                          "increase the tonal separation",
+                                          "add punch to the lights and darks",
+                                          "I want stronger light and dark separation",
+                                          "raise the tonal range",
+                                          "the image lacks depth between shadows and highlights",
+                                          "boost the difference between bright and dark areas"
+                                      ],
+                      "contrast_down":  [
+                                            "soften the tonal range",
+                                            "reduce the harshness between lights and darks",
+                                            "the shadows and highlights are too stark",
+                                            "flatten the tones a little",
+                                            "lower the tonal separation",
+                                            "ease off the punchy look"
+                                        ],
+                      "brighter":  [
+                                       "increase the exposure",
+                                       "lift the overall light level",
+                                       "the frame needs more light",
+                                       "raise the lightness",
+                                       "open up the exposure",
+                                       "it is underexposed, lighten it"
+                                   ],
+                      "darker":  [
+                                     "decrease the exposure",
+                                     "lower the overall light level",
+                                     "the frame is overexposed",
+                                     "reduce the lightness",
+                                     "bring the exposure down",
+                                     "it is blown out, deepen it"
+                                 ],
+                      "warmer":  [
+                                     "give it a warmer colour temperature",
+                                     "shift the white balance towards orange",
+                                     "the scene should feel less cold",
+                                     "add a golden tone",
+                                     "raise the colour temperature",
+                                     "move the tone towards yellow"
+                                 ],
+                      "cooler":  [
+                                     "give it a cooler colour temperature",
+                                     "shift the white balance towards blue",
+                                     "the scene should feel less warm",
+                                     "add an icy tone",
+                                     "lower the colour temperature",
+                                     "move the tone towards cyan"
+                                 ],
+                      "less_green":  [
+                                         "remove the green tint",
+                                         "reduce the green colour cast",
+                                         "the image has a green cast",
+                                         "neutralise the green tone",
+                                         "take out the emerald hue",
+                                         "correct the green tinge"
+                                     ],
+                      "less_magenta":  [
+                                           "remove the magenta tint",
+                                           "reduce the pink colour cast",
+                                           "the image has a purple cast",
+                                           "neutralise the magenta tone",
+                                           "take out the pinkish hue",
+                                           "correct the magenta tinge"
+                                       ],
+                      "more_red":  [
+                                       "restore the missing red channel",
+                                       "recover the lost red tones",
+                                       "the warm hues have vanished from the scene",
+                                       "put the red back",
+                                       "red light was absorbed, compensate for it",
+                                       "boost the red end of the spectrum"
+                                   ],
+                      "less_red":  [
+                                       "reduce the red channel",
+                                       "the red tones are overdone",
+                                       "too much red in the image",
+                                       "pull back the red cast",
+                                       "lessen the reddish tone",
+                                       "tame the crimson hues"
+                                   ],
+                      "dehaze_up":  [
+                                        "remove the veil of particles",
+                                        "clear the milky look",
+                                        "cut the backscatter",
+                                        "the image looks hazy and washed with mist",
+                                        "sharpen through the particles in the water",
+                                        "get rid of the cloudiness"
+                                    ],
+                      "dehaze_down":  [
+                                          "put the haze back in",
+                                          "restore some of the mist",
+                                          "the scene looks too clinical, bring back some atmosphere",
+                                          "add back the particle veil"
+                                      ],
+                      "clearer_water":  [
+                                            "improve the water clarity",
+                                            "the sea looks cloudy, clean it up",
+                                            "increase visibility in the water",
+                                            "make the ocean look crisp",
+                                            "purify the look of the water",
+                                            "lift the dull blue sea"
+                                        ],
+                      "auto_correct":  [
+                                           "run the automatic correction",
+                                           "apply the automatic fix",
+                                           "correct it automatically",
+                                           "do the one-click correction"
+                                       ],
+                      "reset_all":  [
+                                        "go back to the original settings",
+                                        "reset everything",
+                                        "clear all my changes",
+                                        "remove every adjustment"
+                                    ],
+                      "undo":  [
+                                   "take that back",
+                                   "undo the last step",
+                                   "revert my last change",
+                                   "step back once"
+                               ],
+                      "redo":  [
+                                   "put that change back",
+                                   "redo the last step",
+                                   "reapply what I just undid",
+                                   "step forward once"
+                               ],
+                      "show_original":  [
+                                            "show me the untouched photo",
+                                            "display the original image",
+                                            "let me see the before picture",
+                                            "view the unedited version"
+                                        ],
+                      "match_reference_prompt":  [
+                                                     "match the colours of another photo",
+                                                     "use a second picture as a colour guide",
+                                                     "copy the look from a different image",
+                                                     "take the colours from my reference shot"
+                                                 ],
+                      "propose_removal":  [
+                                              "erase the object from the scene",
+                                              "take the person out of the picture",
+                                              "delete the item from the photo",
+                                              "get rid of the thing in the middle"
+                                          ],
+                      "clarify":  [
+                                      "improve things",
+                                      "adjust something",
+                                      "fix whatever is wrong",
+                                      "tweak it a little",
+                                      "change the look",
+                                      "do something about it"
+                                  ],
+                      "refuse":  [
+                                     "add a school of fish",
+                                     "paint the background red",
+                                     "insert a logo",
+                                     "change the photo into a cartoon",
+                                     "extend the frame to the left",
+                                     "resize to a poster"
+                                 ]
+                  }
+}

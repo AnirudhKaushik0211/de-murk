@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwater photo colour correction</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#actions">Skip to the controls</a>
+<header class="top">
+  <h1><span id="product-name"></span> <span id="tagline" class="tagline"></span></h1>
+  <p id="level-note" class="muted"></p>
+  <p id="privacy-note" class="muted"></p>
+  <p class="muted small"><a href="results.html">Benchmark results</a>: what the pre-registered tests found, including the nulls.</p>
+</header>
+<noscript><p class="notice">This page needs JavaScript to correct photos. Nothing is uploaded either way.</p></noscript>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="error" class="error" role="alert"></div>
+<main id="main" class="layout">
+  <div class="col col-left">
+  <section id="actions" class="panel area-actions" aria-labelledby="h-actions">
+    <h2 id="h-actions">Photo</h2>
+    <div class="row">
+      <label for="file" class="field-label">Open a photo</label>
+      <input id="file" type="file" accept="image/jpeg,image/png">
+    </div>
+    <div class="row">
+      <button id="sample" type="button">Try a synthetic sample</button>
+      <button id="auto" type="button" disabled>Auto-correct</button>
+    </div>
+    <div class="row">
+      <button id="undo" type="button" disabled>Undo</button>
+      <button id="redo" type="button" disabled>Redo</button>
+      <button id="reset" type="button" disabled>Reset all</button>
+    </div>
+    <p class="muted small">Undo: Ctrl+Z. Redo: Ctrl+Y or Ctrl+Shift+Z.</p>
+  </section>
+  <section id="phrase-panel" class="panel area-phrase" aria-labelledby="h-phrase">
+    <h2 id="h-phrase">Describe an edit</h2>
+    <p id="phrase-note" class="muted small"></p>
+    <form id="phrase-form" class="row" autocomplete="off">
+      <label for="phrase" class="sr-only">Describe an edit</label>
+      <input id="phrase" type="text" class="phrase-input" placeholder="for example: less green, a bit more contrast" disabled>
+      <button id="phrase-apply" type="submit" disabled>Apply</button>
+    </form>
+    <div class="row" id="phrase-examples" role="group" aria-label="Example requests">
+      <button type="button" class="secondary example" data-phrase="less green" disabled>less green</button>
+      <button type="button" class="secondary example" data-phrase="a bit more contrast" disabled>a bit more contrast</button>
+      <button type="button" class="secondary example" data-phrase="brighter water" disabled>brighter water</button>
+      <button type="button" class="secondary example" data-phrase="remove the boat" disabled>remove the boat</button>
+    </div>
+    <div class="row" id="matcher-row" hidden><label class="inline"><input id="use-matcher" type="checkbox" checked> Understand loose wording (Standard matcher)</label></div>
+    <div id="plan-view" class="plan-view" aria-live="polite"></div>
+    <div id="clarify" class="clarify"></div>
+    <ul id="chips" class="chips" aria-label="Region edits waiting for a mask"></ul>
+  </section>
+  <section id="sliders-panel" class="panel area-sliders" aria-labelledby="h-sliders">
+    <h2 id="h-sliders">Adjustments</h2>
+    <div id="sliders"></div>
+  </section>
+  <section id="export-panel" class="panel area-export" aria-labelledby="h-export">
+    <h2 id="h-export">Export</h2>
+    <div class="row">
+      <label for="format">Format</label>
+      <select id="format"><option value="jpeg">JPEG</option><option value="png">PNG</option></select>
+      <label for="quality">JPEG quality</label>
+      <input id="quality" type="number" min="50" max="100" step="1" value="92">
+    </div>
+    <div class="row"><button id="export" type="button" disabled>Export full-size photo</button></div>
+    <p id="export-note" class="muted small"></p>
+  </section>
+  <section id="models-panel" class="panel area-models" aria-labelledby="h-models">
+    <h2 id="h-models">Models: optional downloads</h2>
+    <div class="card" id="card-lite">
+      <h3>Lite (in use)</h3>
+      <p class="small">0 MB. Image processing with fixed filters. Nothing to download. Everything on this page works without the downloads below.</p>
+    </div>
+    <div class="card" id="card-standard">
+      <h3>Standard: small on-device AI models (optional)</h3>
+      <p class="small">Each part is a separate download. The models run in this browser tab on the processor. They only suggest: one model understands more phrasings and asks you instead of refusing when a request is vague, the other proposes a rough mask for a named subject, and the fixed filters make every pixel change. Neither is measured to make the colour correction better, and neither is needed for it.</p>
+      <ul id="model-rows" class="model-rows"></ul>
+    </div>
+
+    <div class="card" id="card-wide">
+      <h3>Wide: generative object removal (optional, large)</h3>
+      <p class="small">Object removal is a generative mode: it makes up new pixels, which are marked on the preview and in the report. It runs in this browser tab on the processor.</p>
+      <ul id="model-rows-wide" class="model-rows"></ul>
+    </div>
+    <div class="card" id="card-download">
+      <h3>Download</h3>
+      <p id="model-total" class="small" aria-live="polite"></p>
+      <div class="row">
+        <button id="model-download" type="button" disabled>Download 0 MB</button>
+        <button id="model-cancel" type="button" class="secondary" hidden>Cancel download</button>
+        <button id="model-remove" type="button" class="secondary">Remove downloaded models</button>
+      </div>
+      <p id="model-progress" class="small" aria-live="polite"></p>
+      <p id="model-data-note" class="muted small"></p>
+    </div>
+    <dialog id="consent-dialog" aria-labelledby="consent-title">
+      <h3 id="consent-title">Download</h3>
+      <p id="consent-text"></p>
+      <ul id="consent-list" class="small"></ul>
+      <p id="consent-warn" class="small"></p>
+      <div class="row">
+        <button id="consent-ok" type="button">Download</button>
+        <button id="consent-no" type="button" class="secondary">Cancel</button>
+      </div>
+    </dialog>
+    <dialog id="remove-dialog" aria-labelledby="remove-title">
+      <h3 id="remove-title">Remove the downloaded models?</h3>
+      <p class="small">This deletes the files this site stored for the Standard level. Your photos are not stored, so nothing else is removed. You can download them again later.</p>
+      <div class="row">
+        <button id="remove-ok" type="button">Remove</button>
+        <button id="remove-no" type="button" class="secondary">Keep them</button>
+      </div>
+    </dialog>
+  </section>
+  <section id="about-panel" class="panel area-about">
+    <details>
+      <summary>How this works and what it cannot do</summary>
+      <p>Each slider is a fixed filter: red recovery, white balance, channel stretch, dehaze, exposure, contrast and saturation. Auto-correct picks starting values from the photo itself and moves the sliders so that you can take over. The phrase box reads simple requests with fixed rules and moves the same sliders. It does not understand free text.</p>
+      <ul id="limits"></ul>
+    </details>
+  </section>
+  </div>
+  <div class="col col-right">
+  <section id="stage" class="panel area-stage" aria-labelledby="h-stage">
+    <h2 id="h-stage">Preview</h2>
+    <div id="dropzone" class="dropzone">
+      <canvas id="preview" width="640" height="360" role="img" aria-label="No photo is open yet."></canvas>
+      <p id="stage-empty" class="muted">Open a photo to begin. JPEG and PNG files work. You can also drop a file onto this area.</p>
+    </div>
+    <fieldset id="view" class="viewbar" disabled>
+      <legend>View</legend>
+      <label><input type="radio" name="view" value="edited" checked> Edited</label>
+      <label><input type="radio" name="view" value="original"> Original</label>
+      <label><input type="radio" name="view" value="split"> Split</label>
+      <button id="hold" type="button">Hold to compare</button>
+      <label class="split-label" for="split">Split position</label>
+      <input id="split" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50 percent">
+    </fieldset>
+  </section>
+  <section id="mask-panel" class="panel area-masks" aria-labelledby="h-masks">
+    <h2 id="h-masks">Regions and masks</h2>
+    <p class="muted small">A mask says where an edit applies. Draw one, or estimate the water (rough). A region edit is added only when you choose it. The brush needs a pointer; the rectangle and ellipse can be made and moved with the keyboard.</p>
+    <div class="row">
+      <label for="mask-select">Mask</label>
+      <select id="mask-select" disabled><option value="">No masks yet</option></select>
+      <label for="mask-name">Name</label>
+      <input id="mask-name" type="text" maxlength="40" value="diver" disabled>
+      <button id="mask-new" type="button" disabled>New empty mask</button>
+      <button id="mask-rename" type="button" disabled>Rename</button>
+    </div>
+    <div class="row">
+      <button id="mask-water" type="button" disabled>Estimate water (rough)</button>
+      <label class="inline"><input id="mask-overlay" type="checkbox" checked disabled> Show the mask on the preview</label>
+    </div>
+    <div class="row" id="subject-row" hidden>
+      <label for="subject-name">Find a subject by name</label><input id="subject-name" type="text" maxlength="40" value="water" disabled>
+      <button id="subject-find" type="button" disabled>Propose a mask</button>
+      <label class="inline"><input id="use-text-masks" type="checkbox" checked> Use this for "water" requests too</label>
+    </div>
+    <p id="mask-info" class="small" aria-live="polite">Open a photo to make masks.</p>
+    <fieldset id="mask-tools" class="group" disabled>
+      <legend>Tool</legend>
+      <label><input type="radio" name="tool" id="tool-brush-add" value="brush-add" checked> Brush, add</label>
+      <label><input type="radio" name="tool" id="tool-brush-erase" value="brush-erase"> Brush, erase</label>
+      <label><input type="radio" name="tool" id="tool-rect-add" value="rect-add"> Rectangle, add</label>
+      <label><input type="radio" name="tool" id="tool-rect-erase" value="rect-erase"> Rectangle, erase</label>
+      <label><input type="radio" name="tool" id="tool-ellipse-add" value="ellipse-add"> Ellipse, add</label>
+      <label><input type="radio" name="tool" id="tool-ellipse-erase" value="ellipse-erase"> Ellipse, erase</label>
+      <div class="row">
+        <label for="brush-size">Brush size (pixels)</label><input id="brush-size" type="number" min="2" max="200" step="1" value="24">
+        <label for="brush-hardness">Edge hardness (0 to 1)</label><input id="brush-hardness" type="number" min="0" max="1" step="0.1" value="0.6">
+      </div>
+    </fieldset>
+    <fieldset id="shape-editor" class="group" disabled>
+      <legend>Rectangle or ellipse (keyboard)</legend>
+      <p class="muted small">Pick a rectangle or ellipse tool, choose Start shape, then use the four numbers or the keys: arrows move, Shift with arrows resize, Enter applies, Escape cancels. Values are percent of the photo.</p>
+      <div class="row">
+        <button id="shape-start" type="button">Start shape</button>
+        <label for="shape-cx">Centre x</label><input id="shape-cx" type="number" min="0" max="100" step="1" value="50">
+        <label for="shape-cy">Centre y</label><input id="shape-cy" type="number" min="0" max="100" step="1" value="50">
+        <label for="shape-w">Width</label><input id="shape-w" type="number" min="1" max="100" step="1" value="30">
+        <label for="shape-h">Height</label><input id="shape-h" type="number" min="1" max="100" step="1" value="30">
+      </div>
+      <div class="row">
+        <button id="shape-keys" type="button" disabled>Shape keys: arrows move, Shift and arrows resize, Enter applies, Escape cancels</button>
+        <button id="shape-apply" type="button" disabled>Apply shape</button>
+        <button id="shape-cancel" type="button" class="secondary" disabled>Cancel shape</button>
+      </div>
+    </fieldset>
+    <div class="row" id="mask-ops" role="group" aria-label="Mask operations">
+      <button id="mask-invert" type="button" class="secondary" disabled>Invert</button>
+      <label for="mask-amount">Grow or shrink by (pixels)</label><input id="mask-amount" type="number" min="1" max="64" step="1" value="6" disabled>
+      <button id="mask-grow" type="button" class="secondary" disabled>Grow</button>
+      <button id="mask-shrink" type="button" class="secondary" disabled>Shrink</button>
+      <button id="mask-clear" type="button" class="secondary" disabled>Clear</button>
+      <button id="mask-undo" type="button" class="secondary" disabled>Undo mask edit</button>
+      <button id="mask-redo" type="button" class="secondary" disabled>Redo mask edit</button>
+    </div>
+    <h3>Region edit for the selected mask</h3>
+    <div id="region-new" class="region-fields"></div>
+    <div class="row"><button id="region-add" type="button" disabled>Add region edit</button></div>
+    <h3>Region edits in this photo</h3>
+    <p class="muted small">Region edits are applied in this order, on top of the whole-photo result.</p>
+    <ol id="region-list" class="region-list"></ol>
+  </section>
+  <section id="generative-panel" class="panel area-generative" aria-labelledby="h-generative" hidden>
+    <h2 id="h-generative">Object removal (generative mode)</h2>
+    <p class="small">Removing an object makes up new pixels where it was. They are plausible, not true, and are not suitable for evidence or scientific use. The generated area is hatched on the preview and listed in the change report, the exported file name ends in -generative, and Show original brings the photo back as it was opened. The model comes from Places2-trained LaMa; its training data allows non-commercial research and education use only.</p>
+    <div class="row"><button id="gen-enter" type="button" disabled>Open generative mode</button></div>
+    <div id="gen-body" class="gen-body" hidden>
+      <p class="gen-banner" role="note">Generative mode: new pixels are created.</p>
+      <div class="row">
+        <label for="gen-mask">Area to remove (a mask from Regions and masks)</label>
+        <select id="gen-mask" disabled></select>
+      </div>
+      <div class="row">
+        <button id="gen-run" type="button" disabled>Remove and fill...</button>
+        <button id="gen-cancel" type="button" class="secondary" hidden>Cancel</button>
+        <button id="gen-reset" type="button" class="secondary" disabled>Undo all generated fills</button>
+        <button id="gen-exit" type="button" class="secondary">Back to deterministic mode</button>
+      </div>
+      <p id="gen-info" class="small" aria-live="polite"></p>
+    </div>
+    <dialog id="gen-dialog" aria-labelledby="gen-dialog-title">
+      <h3 id="gen-dialog-title">Create new pixels?</h3>
+      <p id="gen-dialog-text" class="small"></p>
+      <div class="row">
+        <button id="gen-ok" type="button">Remove and fill</button>
+        <button id="gen-no" type="button" class="secondary">Cancel</button>
+      </div>
+    </dialog>
+  </section>
+  <section id="report-panel" class="panel area-report" aria-labelledby="h-report">
+    <h2 id="h-report">Change report</h2>
+    <div class="row">
+      <button id="report-refresh" type="button" disabled>Update report</button>
+      <button id="report-html" type="button" class="secondary" disabled>Download report (HTML)</button>
+      <button id="report-json" type="button" class="secondary" disabled>Download report (JSON)</button>
+    </div>
+    <p id="report-status" class="muted">Open a photo, make an edit, then choose Update report.</p>
+    <div id="report-body" hidden>
+      <h3>What changed</h3>
+      <ul id="report-params"></ul>
+      <p id="report-generated" class="generated"></p>
+      <h3>Histograms, before (dashed) and after (solid)</h3>
+      <div id="report-hist" class="hists"></div>
+      <p id="report-clip"></p>
+      <h3>Colour difference by region (CIEDE2000)</h3>
+      <table id="report-table" class="estimate"><caption class="sr-only">Mean colour change per region</caption><thead></thead><tbody></tbody></table>
+      <p id="report-structure"></p>
+      <ul id="report-limits" class="muted small"></ul>
+    </div>
+  </section>
+  <section id="set-panel" class="panel area-set" aria-labelledby="h-set">
+    <h2 id="h-set">Reference match, looks and sets</h2>
+    <h3>Reference match</h3>
+    <div class="row">
+      <label for="ref-file">Pick a reference photo</label><input id="ref-file" type="file" accept="image/jpeg,image/png" disabled>
+    </div>
+    <div class="row">
+      <label for="ref-strength">Match strength (0 to 1)</label><input id="ref-strength" type="number" min="0" max="1" step="0.05" value="0.8" disabled>
+      <button id="ref-clear" type="button" class="secondary" disabled>Remove match</button>
+    </div>
+    <p id="ref-info" class="muted small">The match moves the average and spread of lightness and colour of this photo towards the reference. The reference photo is used once and discarded.</p>
+    <h3>Looks</h3>
+    <div class="row">
+      <label for="look-name">Look name</label><input id="look-name" type="text" maxlength="60" value="My look" disabled>
+      <label for="look-mode">Default for sets</label>
+      <select id="look-mode" disabled><option value="adaptive">same target</option><option value="absolute">same parameters</option></select>
+      <button id="look-save" type="button" disabled>Save look from this photo</button>
+    </div>
+    <div class="row">
+      <label for="look-file">Load a look file</label><input id="look-file" type="file" accept=".json,application/json">
+      <button id="look-apply" type="button" class="secondary" disabled>Apply look to this photo</button>
+    </div>
+    <p id="look-info" class="muted small">No look loaded. A look file is a small JSON file of slider values. It never contains a photo or a mask.</p>
+    <h3>Set of photos</h3>
+    <div class="row">
+      <label for="set-files">Add photos to the set</label><input id="set-files" type="file" accept="image/jpeg,image/png" multiple>
+      <button id="set-clear" type="button" class="secondary" disabled>Clear set</button>
+    </div>
+    <div class="row">
+      <label for="set-mode">Apply the look as</label>
+      <select id="set-mode"><option value="adaptive">same target</option><option value="absolute">same parameters</option></select>
+      <button id="set-apply" type="button" disabled>Apply look to all</button>
+    </div>
+    <p id="set-info" class="muted small">Same parameters gives every photo the same slider values. Same target fits a few sliders per photo so that the colours come out alike.</p>
+    <ul id="set-strip" class="strip" aria-label="Photos in the set"></ul>
+    <div id="set-report" hidden>
+      <h3>Consistency report</h3>
+      <p id="set-summary"></p>
+      <canvas id="set-scatter" width="320" height="220" role="img" aria-label="Colour of each photo before and after, in green-red and blue-yellow axes"></canvas>
+      <table id="set-table" class="estimate"><caption class="sr-only">Each photo's distance from the set's median colour</caption><thead></thead><tbody></tbody></table>
+      <p id="set-note" class="muted small"></p>
+    </div>
+  </section>
+  <section id="estimate-panel" class="panel area-estimate" aria-labelledby="h-estimate">
+    <h2 id="h-estimate">Water colour estimate</h2>
+    <p id="estimate-summary">Open a photo to see the estimate.</p>
+    <table id="estimate-table" class="estimate" hidden>
+      <caption class="sr-only">Water colour estimate for the open photo</caption>
+      <tbody></tbody>
+    </table>
+    <p id="estimate-method" class="muted small"></p>
+  </section>
+  </div>
+</main>
+<script type="module" src="src/ui/app.mjs"></script>
+</body>
+</html>

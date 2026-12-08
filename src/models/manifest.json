@@ -1,0 +1,338 @@
+{
+ "v": 1,
+ "unit": "MB means 10^6 bytes",
+ "modelsBase": "../de-murk-models/",
+ "cacheName": "uwe-models-v1",
+ "partCachePrefix": "uwe-part-",
+ "chunkBytes": 8000000,
+ "maxPartBytes": 64000000,
+ "cacheNames": [
+  "webllm/config",
+  "webllm/wasm",
+  "webllm/model"
+ ],
+ "note": "cacheNames are the Cache Storage names that WebLLM 0.2.89 creates (spike report M0 item 2). The manager writes the language-model files straight into them (file.cache), and removal deletes only the entries under our models path.",
+ "models": [
+  {
+   "id": "runtime",
+   "level": "standard",
+   "order": 0,
+   "name": "On-device runtime (needed once by any of the Standard downloads)",
+   "base": "app",
+   "licence": "Apache-2.0 (Transformers.js) and MIT (ONNX Runtime Web)",
+   "source": "npm @huggingface/transformers 3.8.1",
+   "revision": "3.8.1",
+   "enables": "Runs the downloaded files in this browser tab, on the processor (WebAssembly, one thread).",
+   "time": "",
+   "memory": "",
+   "files": [
+    {
+     "path": "vendor/transformers/transformers.min.js",
+     "size": 888173,
+     "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa",
+     "chunks": [
+      "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
+     ]
+    },
+    {
+     "path": "vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
+     "size": 44484,
+     "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9",
+     "chunks": [
+      "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+     ]
+    },
+    {
+     "path": "vendor/transformers/ort-wasm-simd-threaded.jsep.wasm",
+     "size": 21596019,
+     "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39",
+     "chunks": [
+      "6914a03fbd47e04f4ecbe12793350b39bbc326b6121adda990d14c2bf79bb317",
+      "e568be6e4906bbd1db6c4dc82fb60ba3874ffaf941e7aab3467cfae49d13439a",
+      "f7a9670d5d48ccfb3045ece46b18a73d92e29abe45e27135f478216e64d5565c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "runtime-ort",
+   "level": "wide",
+   "order": 0,
+   "name": "On-device runtime for object removal (ONNX Runtime Web loader with WebGPU and WebAssembly)",
+   "base": "app",
+   "licence": "MIT (ONNX Runtime Web)",
+   "source": "npm onnxruntime-web 1.22.0-dev.20250409-89f8206ba4",
+   "revision": "1.22.0-dev.20250409-89f8206ba4",
+   "enables": "Runs the object-removal model in this browser tab, on the processor (WebAssembly, one thread).",
+   "time": "",
+   "memory": "",
+   "files": [
+    {
+     "path": "vendor/ort/ort.webgpu.min.mjs",
+     "size": 355071,
+     "sha256": "0e8b345c2fa92adac1a309e0d01fb8ba3aaf1e42140734bbed6f4ffad0bfcfd6",
+     "chunks": [
+      "0e8b345c2fa92adac1a309e0d01fb8ba3aaf1e42140734bbed6f4ffad0bfcfd6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matcher",
+   "level": "standard",
+   "order": 1,
+   "needs": [
+    "runtime"
+   ],
+   "name": "Request matcher",
+   "repo": "Xenova/all-MiniLM-L6-v2",
+   "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+   "variant": "onnx/model_quantized.onnx (8-bit)",
+   "backend": "wasm",
+   "licence": "Apache-2.0",
+   "source": "huggingface.co/Xenova/all-MiniLM-L6-v2",
+   "enables": "Understands loose wording such as \"it looks too sickly green\" and maps it to the fixed list of edits. It asks you when it is not sure. It never edits pixels.",
+   "time": "well under 1 s per request after about 4 s of preparation the first time",
+   "memory": "about 0.6 GB of memory while it runs (M8 measurements: 500 to 576 MB for the browser tab process)",
+   "files": [
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/config.json",
+     "size": 650,
+     "sha256": "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7",
+     "chunks": [
+      "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7"
+     ]
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/special_tokens_map.json",
+     "size": 125,
+     "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+     "chunks": [
+      "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+     ]
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/tokenizer.json",
+     "size": 711661,
+     "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+     "chunks": [
+      "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+     ]
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/tokenizer_config.json",
+     "size": 366,
+     "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+     "chunks": [
+      "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+     ]
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx",
+     "size": 22972370,
+     "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+     "chunks": [
+      "b1cb226a97f48858eb68bac82c979d3029f256f44e01a38f6109c271e366eb32",
+      "0317adae506968f5bd611e9313b78348b456388676e200966c9a225582aa5432",
+      "827345f9467e8a21b44c4cf02ac2205e4a6fd58cbce689c57df6c758ba4fd584"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "level": "standard",
+   "order": 3,
+   "needs": [
+    "runtime"
+   ],
+   "name": "Regions by name",
+   "repo": "Xenova/clipseg-rd64-refined",
+   "revision": "924dc94f85f58739f353f94258b33bc47eae4862",
+   "variant": "onnx/model_uint8.onnx",
+   "backend": "wasm",
+   "licence": "Apache-2.0 (base model CIDAS/clipseg-rd64-refined; the Xenova card states none)",
+   "source": "huggingface.co/Xenova/clipseg-rd64-refined",
+   "enables": "Proposes a rough mask for a named subject such as \"the diver\" or \"coral\". You see it as an overlay, edit it, and only then apply a region edit to it.",
+   "time": "slow: about 5 to 7 s per named subject on a mid-range laptop processor",
+   "memory": "large: about 1.2 to 1.4 GB of memory while it runs (M8 measurements: 1,153 to 1,422 MB for the browser tab process)",
+   "files": [
+    {
+     "path": "Xenova/clipseg-rd64-refined/config.json",
+     "size": 794,
+     "sha256": "17e418f04a7728ce054371b7536c11965a71f2af147ed9beed6b8e11eaefa7b9",
+     "chunks": [
+      "17e418f04a7728ce054371b7536c11965a71f2af147ed9beed6b8e11eaefa7b9"
+     ]
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/merges.txt",
+     "size": 524619,
+     "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+     "chunks": [
+      "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+     ]
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/preprocessor_config.json",
+     "size": 378,
+     "sha256": "f0ae4c1dd6bffbbfbb9aa2f461489dd72b41f6906743a8bfd258532f09c0332c",
+     "chunks": [
+      "f0ae4c1dd6bffbbfbb9aa2f461489dd72b41f6906743a8bfd258532f09c0332c"
+     ]
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/special_tokens_map.json",
+     "size": 472,
+     "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+     "chunks": [
+      "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+     ]
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/tokenizer.json",
+     "size": 2224080,
+     "sha256": "342739d4a4b111d4b1bda83a96f5c518e1b162cc597252ac89ded17681791d31",
+     "chunks": [
+      "342739d4a4b111d4b1bda83a96f5c518e1b162cc597252ac89ded17681791d31"
+     ]
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/tokenizer_config.json",
+     "size": 775,
+     "sha256": "d64e766f161ee704a0f5c90419b4d4181239d675e8176d94efdb1c64bbcb0055",
+     "chunks": [
+      "d64e766f161ee704a0f5c90419b4d4181239d675e8176d94efdb1c64bbcb0055"
+     ]
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/vocab.json",
+     "size": 862328,
+     "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+     "chunks": [
+      "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+     ]
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx",
+     "size": 138145412,
+     "sha256": "ddbb836e96a8ad6f17035001a9d44e75fc03523a131c9b129dea74226854d4c5",
+     "chunks": [
+      "b891798681b508713c810b0e7afa0ff4a987dd924556682b55eecb89a97adc7a",
+      "68c2f31c43e8593a7dd9480f08b4221c6ae0190a85c5cc1e9debf054e9a6d3bb",
+      "0d1bd92981ddbcaad2e217e6abd61cbba87927f100b4672ada6691862e7c24ee",
+      "41f294b2637211a9b5cb66be6966649168e6913088486757569c1575b7cc756b",
+      "bdba5a78005034861a199da53420477ff23e978e6b8736d8c736fc8223fbe342",
+      "ef71c1fdb28eb82d6793234690baa5abfaea5ff37137a8a406ad3cc641e57192",
+      "616793c1e77c05f0f40818d2202e3289eeb551f1fa4f9699b259b43d5b9c1eaa",
+      "9899ad06611aa2fdaf5656553903210f57e4c03c66be7ae0bca5950033afdaaf",
+      "70afc8bfa1130e3deffe91540a7d0399d14964cceeb136a2c44be8d8a88af710",
+      "15e892fb6f04455d28d72f89a6fbd691bb44e0eedcf9d24aebd76df5de6b937a",
+      "0f677b9078d0696eaeecf8089e9adc9868ce285acb1dc30afa57565cb36124fb",
+      "dad3c81246c0f87e8c422639a412594a657ebe2cd934d31168ab83b104585c12",
+      "94de87c4805e3ae127008269e0813c10aacd4103e1720374ca035e9fe045ef11",
+      "acd2bc43880c656cae0ffd56c682637eca34cc3f99b5f6559d216357a5180bc3",
+      "f9e91668d4528a5b6dd29e9dac0c68918355ad5b476782e6c00a6121ea1bc419",
+      "11461130b16bd21ff31e6cf572052a5697e8a2ad5fc6771764514629ad52b88d",
+      "40c7da61af65e5b8b73bd269091d86f856359485b1fbb8780109b43914d580cb",
+      "de74af1b68115ed7d890b5d47d54e4b26e8547a7e6c9d34b12995c4a89324d33"
+     ],
+     "parts": [
+      {
+       "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx.part00",
+       "size": 64000000,
+       "sha256": "3c55c4337b09b87d0f9c68d51ecce4ce8c5878cc248cc4b56a033b2bbb962294"
+      },
+      {
+       "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx.part01",
+       "size": 64000000,
+       "sha256": "15378356ed15261f505650b93395b47e6726d9ad7826934a251752aa9d855e13"
+      },
+      {
+       "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx.part02",
+       "size": 10145412,
+       "sha256": "7a1092afeeb6e2cf5e12f71cd3f3b7511ba655475d09393ce0d720e6256d9903"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lama",
+   "level": "wide",
+   "order": 5,
+   "needs": [
+    "runtime",
+    "runtime-ort"
+   ],
+   "name": "Object removal (generative mode)",
+   "repo": "Carve/LaMa-ONNX",
+   "revision": "c3c0c9e468934d62e79c329e35d82dd09ff8c444",
+   "variant": "lama_fp32.onnx (LaMa, ONNX Runtime Web on the processor)",
+   "backend": "wasm",
+   "licence": "Apache-2.0 (LaMa code and weights; the model was trained on Places2, whose terms allow non-commercial research and education only)",
+   "source": "huggingface.co/Carve/LaMa-ONNX",
+   "enables": "Removes an object you have masked and fills the gap with new pixels. This is generative: the new pixels are made up, marked on the preview and in the report, and the export name says so. Your original stays one click away.",
+   "time": "slow: about 30 s per fill on a mid-range laptop processor",
+   "memory": "large: about 1.1 GB of memory while it runs (M9 measurements: 1,077 to 1,093 MB for the browser tab process)",
+   "files": [
+    {
+     "path": "Carve/LaMa-ONNX/lama_fp32.onnx",
+     "size": 208044816,
+     "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+     "chunks": [
+      "8fd5ee0a7dbe72e5b3ef168b11ddd10a599ed1262b2752b3c7e9db3649536e22",
+      "dd7054fb12e49d8fb9ebe2ae4b23833415d0ee0b47720f9638f91bf94e3d170f",
+      "26c249002139442177d83e6753332f56385f109d5cc75df2cc0277e5e6b634d5",
+      "a044f4c228fb2eae10e9dbb5a13223c40541c45eed2d02c7ae31a1beaa35f6f8",
+      "8e1c6420825ba0266878464688b0eb015b2edbf6d70acb04867f3d7b09d6c51b",
+      "ed194baa1ade6d35dc0e6b592de193eb2a8ea14f1553eff08fb9ed0a4fed6599",
+      "771c0d0098a5d1282943bf5465cf36b913d512d371671e7b0036fcfa3945cff4",
+      "3efd5283e4d14cf99c12415e1c60b22d97e918a24202ff9471febd82c47fddaa",
+      "707a3cbd16be197434d2825a936453fefed990e2c6e943aa0d6dd0ddb06544be",
+      "811ec029100969a748fcdaa039fb538ca64e40a83ee4953f72b9fa57a02bb4e1",
+      "7c4dff354eaf36a9cd8609e2fb5b87ee646c6555c6d606bd9dd9bfde19493cd6",
+      "16f92481a4d88e04700e44188a28618f01365e5120838f1d20172f0bb2d166e7",
+      "68104aab6341b43dd7774d0995c461554480d7da0080bcb1968b0f82acb42aad",
+      "6976cc9e89eafaf0f4b4619d0a317db36a3964412c44e9e60910d5f15c5601a5",
+      "7a953a1911f6c3ddcd46bcedcdbefbf70b9a73f5c52da490842e6b14f1a645c3",
+      "e0d63568e43e7ac04e31f6175ec3f8cf7232a081c745861bf24def2785b3f73c",
+      "fe2e394ff3632759b365ee6b8b765c47d8238561ca186342149ead93d892a7cf",
+      "49c60d4489040033da0ecb769de836a6e453446e9842739e43c0aa1a91391bc5",
+      "7b69070e3200457f3d5b0d0b7a119f9f4891bec500e6f8ad3a6a0e5368f76e07",
+      "b6fe622f31919d533ad319d0fdf5365f39036cb3a7316db193b0e20197f2b2b1",
+      "37f19d8fefd7acf4dded87fb1930d5b8233f0834c574a134b1445d21b24b97a1",
+      "ac49fa0ae07f216a8b1db8c27b56d025e6335d4dc4f0126cc66b5cb2ac9f61ee",
+      "ef8677180af27e0abebbeeb715091f9a41841735ad1b2b6e1bf7b4a42f5f0bdf",
+      "eb492c3a73972c9bd9519c819d453374fcf2fc31652c7379c1c04db7ef4b8e97",
+      "e05f0093cb4a16665debfe4bc6bf86e4b9c1578d1b84bdd8be18e7001da1dfe3",
+      "025545e9720221361c7e9da81c6cee206ac3f9a30f6222dc274d25a0df950406",
+      "9a95d0d2b98d387255720a9ec916f32b0819b6356d82ab1d0eabf6d4e21e54dc"
+     ],
+     "parts": [
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part00",
+       "size": 64000000,
+       "sha256": "4732ed53d803d1ed9e9862ef4e555ae077ef1008cc7a9e60ff39f877866e6290"
+      },
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part01",
+       "size": 64000000,
+       "sha256": "6883295c3a27ceebec230183281509e0c85fbce3768b9029ac806f44a0bd89fe"
+      },
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part02",
+       "size": 64000000,
+       "sha256": "5ad915150e20e404ac259d84472cccfcff255a60f5d079ec210146138c7f2c59"
+      },
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part03",
+       "size": 16044816,
+       "sha256": "8edadbf7973db958bb0f4f1a7d76c90d9b379b491675f7121046a2e02425b94b"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

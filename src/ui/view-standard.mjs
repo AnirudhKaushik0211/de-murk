@@ -1,0 +1,84 @@
+// Standard features on the page (M8): text-prompted masks (FR-32, AC-20) and the request matcher used by the phrase box (FR-31, AC-19). Each control appears
+// only when its download is installed. The models return mask logits or vectors; the fixed filters in the pipeline worker make every pixel change (design 10).
+// The depth switch (FR-33, AC-21) was evaluated (G2: no improvement) and removed from the page in M10 (docs/DECISIONS.md M10-01). The depth code (pipeline/depth.mjs,
+// the depth worker task, the parity check, AC-10b) stays in the repository as evidence; the version of this file that wired it is in git history (commit 22a5c7c).
+import { buildIndex, exemplarList, matchRequest, embedEach, MATCHER_THRESHOLDS } from '../lang/matcher.mjs';
+import { logitsToMask, thresholdMask } from '../ai/preprocess.mjs';
+const EXEMPLARS_URL = new URL('../lang/exemplars.json', import.meta.url);
+const MATCHER_TIMEOUT_MS = 30000;
+export function initStandard(app) {
+  const $ = app.$;
+  const m = app.models;
+  let index = null, indexP = null, matcherFailed = false;
+  const S = {
+    matcherOn: () => m && m.has('matcher') && $('use-matcher').checked && !matcherFailed,
+    regionsOn: () => m && m.has('regions'),
+    textMasksForWater: () => S.regionsOn() && $('use-text-masks').checked,
+  };
+  app.standard = S;
+  S.refresh = () => showControls();
+  function showControls() {
+    $('matcher-row').hidden = !(m && m.has('matcher'));
+    $('subject-row').hidden = !S.regionsOn();
+    for (const id of ['subject-name', 'subject-find']) $(id).disabled = !app.hasImage;
+    $('phrase-note').dataset.level = S.matcherOn() ? 'standard' : 'lite';
+    if (S.matcherOn()) $('phrase-note').textContent = 'Standard matcher on: it understands more phrasings and maps them to the same fixed list of edits. When a request is vague, it asks you and changes nothing instead of refusing. It cannot remove or add things.';
+  }
+  if (m) m.onChange(showControls);
+  // ---------- matcher ----------
+  async function ensureIndex() {
+    if (index) return index;
+    if (!indexP) indexP = (async () => {
+      const t0 = performance.now();
+      const ex = (await (await fetch(EXEMPLARS_URL)).json()).exemplars;
+      const list = exemplarList(ex);
+      await m.clients.loadMatcher(MATCHER_TIMEOUT_MS);
+      const vecs = await embedEach((t) => m.clients.embed(t, MATCHER_TIMEOUT_MS), list.map((x) => x.text));
+      const dim = vecs[0].length;
+      const flat = new Float32Array(list.length * dim);
+      vecs.forEach((v, i) => flat.set(v, i * dim));
+      index = buildIndex(ex, flat, dim);
+      app.diagnostics.matcherReadyMs = performance.now() - t0;
+      return index;
+    })();
+    try { return await indexP; } catch (e) { indexP = null; throw e; }
+  }
+  // Returns the same shape as rules.parseRequest, or null when the matcher could not run (the caller falls back to the rules, and says so once).
+  S.match = async (text, ctx) => {
+    try {
+      const idx = await ensureIndex();
+      const t0 = performance.now();
+      const r = await matchRequest(text, { embed: (t) => m.clients.embed(t, MATCHER_TIMEOUT_MS), index: idx, thresholds: MATCHER_THRESHOLDS, maskLabels: ctx.maskLabels || [], regions: S.regionsOn() });
+      app.diagnostics.lastMatch = { text, ms: performance.now() - t0, trace: r.trace, plan: r.plan || null };
+      return r;
+    } catch (e) {
+      matcherFailed = true;
+      showControls();
+      app.say('The Standard matcher could not start, so the fixed phrases are used instead.');
+      return null;
+    }
+  };
+  app.diagnostics.matchText = async (text) => { const r = await S.match(text, {}); return r ? { ok: r.ok, plan: r.plan, trace: r.trace } : null; };
+  $('use-matcher').addEventListener('change', showControls);
+  // ---------- text-prompted masks ----------
+  // Proposes a mask for a named subject. The mask is pending: no region edit uses it until the user accepts it (design 11.4).
+  S.proposeMask = async (phrase) => {
+    const label = String(phrase).toLowerCase().replace(/[^\p{L}\p{N} \-]+/gu, ' ').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '').slice(0, 40).trim() || 'subject';
+    app.say(`Looking for "${label}" in the photo on this device (about 2 s, longer the first time)...`);
+    const t0 = performance.now();
+    const img = app.orig.imageData;
+    const r = await m.clients.segment(img, [label]);
+    const soft = logitsToMask(r.logits.subarray(0, r.side * r.side), r.side, r.side, img.width, img.height);
+    const { data, coverage } = thresholdMask(soft, 0.5);
+    app.diagnostics.lastSegment = { label, ms: r.ms, totalMs: performance.now() - t0, coverage, loadMs: r.loadMs };
+    return app.masks.propose(label, data, coverage);
+  };
+  $('subject-find').addEventListener('click', async () => {
+    try {
+      const mk = await S.proposeMask($('subject-name').value);
+      if (mk) app.say(`Proposed a rough mask for "${mk.label}" covering ${Math.round(mk.coverage * 100)} % of the photo. Check it on the preview, correct it with the tools, then add a region edit.`);
+    } catch (e) { app.fail(e); }
+  });
+  app.on('loaded', () => showControls());
+  showControls();
+}

@@ -1,0 +1,73 @@
+{
+ "sources": [
+  {
+   "name": "transformers.js (browser build)",
+   "package": "@huggingface/transformers",
+   "version": "3.8.1"
+  },
+  {
+   "name": "onnxruntime-web loader (bundled in transformers.js 3.8.1)",
+   "package": "@huggingface/transformers",
+   "version": "3.8.1"
+  },
+  {
+   "name": "onnxruntime-web wasm (bundled in transformers.js 3.8.1)",
+   "package": "@huggingface/transformers",
+   "version": "3.8.1"
+  },
+  {
+   "name": "transformers.js licence (Apache-2.0)",
+   "package": "@huggingface/transformers",
+   "version": "3.8.1"
+  },
+  {
+   "name": "WebLLM (browser bundle, Apache-2.0)",
+   "package": "@mlc-ai/web-llm",
+   "version": "0.2.89"
+  },
+  {
+   "name": "WebLLM licence (Apache-2.0)",
+   "package": "@mlc-ai/web-llm",
+   "version": "0.2.89"
+  },
+  {
+   "name": "onnxruntime-web loader with the WebGPU and WASM backends (used by the object-removal worker; MIT)",
+   "package": "onnxruntime-web",
+   "version": "1.22.0-dev.20250409-89f8206ba4"
+  }
+ ],
+ "files": {
+  "ort/LICENSE": {
+   "size": 1073,
+   "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  },
+  "ort/ort.webgpu.min.mjs": {
+   "size": 355071,
+   "sha256": "0e8b345c2fa92adac1a309e0d01fb8ba3aaf1e42140734bbed6f4ffad0bfcfd6"
+  },
+  "transformers/LICENSE": {
+   "size": 11358,
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "transformers/ort-wasm-simd-threaded.jsep.mjs": {
+   "size": 44484,
+   "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+  },
+  "transformers/ort-wasm-simd-threaded.jsep.wasm": {
+   "size": 21596019,
+   "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39"
+  },
+  "transformers/transformers.min.js": {
+   "size": 888173,
+   "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
+  },
+  "web-llm/LICENSE": {
+   "size": 11726,
+   "sha256": "87935f332472db09253871326ef23d5d6a45f4fd2e6c96772f72052866dfab0d"
+  },
+  "web-llm/index.js": {
+   "size": 6822309,
+   "sha256": "2655840c7eb90cd8b310a3e3394a91fae30d20012fd8274e9291d688e88325b5"
+  }
+ }
+}
