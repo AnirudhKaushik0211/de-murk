@@ -2,7 +2,7 @@
 
 A static, client-only web page that corrects the colour cast of underwater photos. The LITE level is image processing with fixed filters. It is not an AI feature, needs no download and makes no network request beyond same-origin static files. Photos never leave the browser tab.
 
-Status: batch 1 (milestones M1 to M3) of the approved design in `.agents/tasks/underwater-enhancer/`. Later levels (on-device models) are not built yet.
+Status: milestones M1 to M7 of the approved design in `.agents/tasks/underwater-enhancer/` (Lite level and its evaluation harness). Later levels (on-device models) are not built yet.
 
 ## Run it
 
@@ -23,7 +23,18 @@ node scripts/smoke.mjs          # headless Edge or Chrome check, screenshots in 
 - `scripts/`: server, build, vendoring, import check, smoke test. `test/`: Node tests.
 - `docs/`: decisions, spike report, screenshots. `spike/`: M0 feasibility code, not product code.
 
-## Privacy and network
+## Evaluation harness (eval/)
+The evaluation compares the Lite auto-correct with baselines on the UIEB benchmark under a pre-registered protocol (`.agents/tasks/underwater-enhancer/eval-plan.md`; gates in `eval/gates.json`). The images are not part of this repository and must never be added (UIEB terms: non-commercial academic use, no re-distribution); only identifiers, per-image numbers and aggregates are committed, and `.gitignore`, `scripts/precommit-scan.mjs`, the test suite and the runner reject image files under `eval/`. Put the dataset in `.datasets/uieb/` next to the repository (or set `UIEB_DIR`), then:
+```
+npm install                                         # dev-only: pngjs, jpeg-js
+node eval/precheck.mjs                              # counts, formats, dimension distribution (headers only)
+node eval/run-images.mjs --split dev                # development run (may be repeated; every run is a new record)
+node eval/run-parse.mjs --split dev                 # Lite rule phrase box on the 30 dev requests
+node eval/run-images.mjs --split heldout --decision HO-1   # ONE run per decision; refused if a record exists
+node eval/make-report.mjs --readme                  # docs/EVAL-REPORT.md, eval/published/summary.json, the section below
+node scripts/verify-records.mjs                     # re-checks the hash chain of eval/records/
+```
+Data sources, licence terms, archive hashes and the metric papers: `eval/DATA-SOURCES.md`. Tuning procedure: `eval/TUNING-PROTOCOL.md`.## Privacy and network
 
 The page CSP allows only same-origin loads (`connect-src 'self'`). Because a meta CSP does not cover workers, a service worker answers any request outside the app's own origin and path with a network error, and the worker lockdown refuses foreign `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `importScripts` and `Cache.add` or `addAll` calls. Exports are re-encoded from a canvas, so EXIF and other metadata are removed.
 
