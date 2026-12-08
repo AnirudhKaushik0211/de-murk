@@ -3,7 +3,8 @@
 // same-origin URLs under the app path (src/net-allowlist.mjs). Wrappers are non-writable and non-configurable, so a library cannot put the original back.
 // M0 finding: WebLLM fetches shards through Cache.prototype.add(url), which never calls self.fetch, so add and addAll are wrapped too.
 // Blocked calls throw TypeError('uwe-blocked') and post {type:'uwe-blocked', api, url} to the page.
-import { makeAllowlist, appPathFromModuleUrl } from '../net-allowlist.mjs';
+import { makeAllowlist, appPathFromModuleUrl, modelsPathFor } from '../net-allowlist.mjs';
+import { MODELS_BASE } from '../hosting.mjs';
 
 const BLOCKED = 'uwe-blocked';
 
@@ -77,6 +78,7 @@ if (isWorker) {
   installLockdown(self, {
     origin: self.location.origin,
     appPath: appPathFromModuleUrl(import.meta.url, '../../'),
+    modelsPath: modelsPathFor(new URL('../../', import.meta.url), MODELS_BASE), // the models may be hosted next to the app (src/hosting.mjs)
     report: (m) => self.postMessage(m),
   });
   Object.defineProperty(self, '__uweLockdown', { value: true, writable: false, configurable: false });

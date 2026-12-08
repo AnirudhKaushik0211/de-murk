@@ -1,32 +1,62 @@
-# underwater-enhancer (working name: Resurface)
+# De-murk
+A private, on-device, reversible underwater photo editor. Your photo stays in the browser tab, every change is a fixed, visible filter that you can move and undo, and a change report says what happened. It is a static web page with no server and no account.
 
-A static, client-only web page that corrects the colour cast of underwater photos. The LITE level is image processing with fixed filters. It is not an AI feature, needs no download and makes no network request beyond same-origin static files. Photos never leave the browser tab.
+**What a pre-registered benchmark found.** The tool was tested against the published UIEB benchmark with the gates and the split committed before any photo was processed. Most answers were no, and they are reported as found:
+- **G1, auto-correct.** The Lite auto-correct did not beat a generic auto-enhance (G1): "On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references." Median CIEDE2000 improvement -0.87 (95 % interval -1.16 to -0.62), win rate 39.7 % of 642 held-out photos.
+- **G2, depth.** "Monocular depth did not improve colour correction on underwater images." Median change 0.00; depth changed the output on 20 of 642 photos. The depth model was removed from the product.
+- **G3, intended edits.** "Applying the user's intended edit after auto-correct did not move colour toward the references." 1 of 17 request groups met the condition; 9 were needed.
+- **G4, request understanding.** Request understanding did not beat simple rules. On 30 held-out requests the fixed rules and the Standard matcher have identical counts (A+B exact 9 of 15 and 9 of 15, wrong actions 10 of 21 and 10 of 21), and the language model was behind both (4 of 15 and 16 of 21). "Each sub-condition is reported separately and failure of any is stated": none of the three conditions was met at any level.
+- **G5, matcher against language model (descriptive).** d = -2: "no difference detected between the 23 MB matcher and the 290 MB language model on these 14 requests" (matcher 4 of 14, language model 2 of 14). The language model was removed from the product.
 
-Status: milestones M1 to M9 of the approved design in `.agents/tasks/underwater-enhancer/`: Lite, the optional Standard downloads (matcher, depth, text-prompted masks) and the optional Wide downloads (an on-device language model for the phrase box and a separate generative object-removal mode).
+So the value of this tool is transparency, control and privacy. It makes no accuracy claim and no claim that AI makes photos better. The numbers are on the results page of the app (`results.html`) and in `docs/EVAL-REPORT.md`; the UIEB reference images are the best existing output among 12 methods, not ground truth, and the benchmark says nothing about real users.
 
-Memory of the Wide downloads on the reference machine (Core Ultra 5 235U, headless Edge, each model alone): the language model takes about 0.7 GB in the browser tab plus graphics memory of typically about 940 to 1,000 MB (worst seen about 1,410 MB); object removal takes about 1.1 GB. See `docs/DECISIONS.md` M9-01 and `docs/DATA-USAGE.md`.
+![The editor after Auto-correct](docs/screenshots/lite-1400-2-auto-corrected.png)
 
-## Run it
+## Levels
+- **Lite** (default, nothing to download). Image processing with fixed filters: red recovery, white balance, channel stretch, dehaze, exposure, contrast and saturation. Auto-correct picks starting values from the photo and moves the sliders so that you can take over. A phrase box reads simple requests with fixed rules ("less green", "a bit more contrast") and moves the same sliders. Masks, region edits, a reference match, saved looks, photo sets and a change report are all Lite. Lite is not AI.
+- **Standard** (optional downloads, each chosen separately after a consent dialog that shows the exact size). The request matcher (23.7 MB) understands more phrasings and asks instead of refusing on vague requests. Regions by name (141.8 MB, CLIPSeg) proposes a rough mask for a named subject such as "the diver"; you see it, edit it and only then apply an edit to it. Neither is measured to make colour correction better, and neither is needed for it. The models only suggest; the fixed filters make every pixel change.
+- **Object removal** (optional download, 208.0 MB, off by default). A clearly labelled generative mode: it makes up new pixels where you remove an object. The new area is hatched on the preview, listed in the change report, and the exported file name ends in `-generative`. "Undo all generated fills" and "Show original" bring the photo back. The pixels are plausible, not true, and are not suitable for evidence or scientific use. The weights come from a model trained on Places2, whose terms allow non-commercial research and education use only (see `docs/THIRD-PARTY-LICENCES.md`).
 
-Requires Node 22 or newer. No install step: nothing is bundled and there are no runtime dependencies.
+Evaluated and removed: the depth model (G2) and the on-device language model (G4, G5). Their code, prompts and results stay in the repository (`src/pipeline/depth.mjs`, `src/lang/llm-prompt.mjs`, `eval/records/`) as documented negative results; the product neither offers nor hosts them (`docs/DECISIONS.md` M10-01 and M10-02).
 
+## Run it locally
+Requires Node 22 or newer. No install step is needed to run the page: nothing is bundled and there are no runtime dependencies. `npm install` adds the test-only packages (`pngjs`, `jpeg-js`, `axe-core`, and the packages the evaluation harness uses).
 ```
 node scripts/serve.mjs          # http://127.0.0.1:8080/  (loopback only, no host option)
 node --test test/*.test.mjs     # unit tests
 node scripts/check-imports.mjs  # import-graph and lockdown-first lint
-node scripts/build.mjs          # writes dist/ and scans it
-node scripts/smoke.mjs          # headless Edge or Chrome check, screenshots in docs/screenshots/
+node scripts/build.mjs          # writes dist/ (with an offline file list) and scans it
+node scripts/smoke.mjs          # headless Edge or Chrome checks, screenshots in docs/screenshots/
+node scripts/smoke-m10.mjs      # offline shell, CSP, results page, accessibility scan
 ```
+The model files are not in the repository. To try the optional downloads locally, put them in a `models/` folder (git-ignored; layout `<repo>/<file>`, see `models/README.md`) and run `node scripts/split-models.mjs` once to write the 64 MB parts that the manifest lists.
+
+## Privacy and network
+The page policy allows only same-origin loads: `script-src 'self' 'wasm-unsafe-eval'` and `connect-src 'self'`, with no inline script and no third-party host. Because a meta policy does not cover workers, a service worker answers any request outside the app's own origin and path with a network error, and the worker lockdown refuses foreign `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `importScripts` and `Cache.add` or `addAll` calls. Browser checks record zero off-origin requests. Exports are re-encoded from a canvas, so EXIF and other metadata are removed. Photos, masks and reports are never stored; the browser keeps only the app files and the model files you chose to download, in Cache Storage names that start with `uwe-`.
+
+After the first visit the page also works offline: a service worker keeps the app files (about 1 MB) and answers them from the cache. Downloaded models work offline too.
+
+## What was tested, and what was not
+- Tested: headless Microsoft Edge 158 on one Windows machine (Core Ultra 5 235U, integrated graphics) for every flow in this README (`docs/verification/`); Chrome for the Lite flows. Not tested: Firefox, Safari, phones.
+- Memory of the optional models while they run, measured on that machine: the matcher about 0.5 to 0.6 GB, Regions about 1.2 to 1.4 GB, object removal about 1.1 GB. Other devices differ. Measured limits are in `docs/DECISIONS.md` (M8-12, M9).
+- Masks are rough. They were not scored, and there is no accuracy number for them.
+- The accessibility scan (axe-core) found no serious or critical violation on the main states; a manual keyboard-only walkthrough was not done.
+
+## Data use
+Lite downloads nothing beyond the page. The optional parts add: matcher with its runtime 46.2 MB, Regions with the runtime 164.3 MB, object removal with its runtimes 230.9 MB, all of them 396.4 MB. Details and what development downloaded: `docs/DATA-USAGE.md`.
+
+## Licences
+This project: MIT (`LICENSE`). Bundled libraries (Transformers.js with ONNX Runtime Web, the ONNX Runtime Web loader), the three hosted models (the all-MiniLM-L6-v2 matcher, CLIPSeg, LaMa), the test-only packages and the data terms (UIEB is never redistributed; no UIEB image is in this repository) are listed with their licences and redistribution notes in `docs/THIRD-PARTY-LICENCES.md`. The claims made about the project and their evidence: `docs/CLAIMS-LEDGER.md`. Before publishing: `docs/PUBLISH-CHECKLIST.md`.
 
 ## Layout
-
-- `index.html`, `css/`, `sw.js`: the page and its service worker (network gate).
-- `src/core`: colour maths, statistics, edit-state schema, errors. `src/pipeline`: analysis and filters. `src/workers`: lockdown and the pipeline worker. `src/ui`: page code. All of `core` and `pipeline` is free of browser APIs, so Node tests run the same code.
-- `scripts/`: server, build, vendoring, import check, smoke test. `test/`: Node tests.
-- `docs/`: decisions, spike report, screenshots. `spike/`: M0 feasibility code, not product code.
+- `index.html`, `results.html`, `css/`, `sw.js`: the page, the results page and the service worker (network gate and offline shell).
+- `src/core`: colour maths, statistics, edit-state schema, errors. `src/pipeline`: analysis and filters. `src/workers`: lockdown and the pipeline worker. `src/ui`: page code. `src/lang`, `src/ai`, `src/models`, `src/generative`: the phrase box, the optional model clients and the model manager. All of `core` and `pipeline` is free of browser APIs, so Node tests run the same code. The product name is the constant `PRODUCT_NAME` in `src/ui/strings.mjs`; `src/hosting.mjs` names the folder of the model files.
+- `scripts/`: server, build, manifest and split tools, scans, browser checks. `test/`: Node tests. `eval/`: the evaluation harness and its records. `data/`: the synthetic sample and `results.json`.
+- `docs/`: decisions, evaluation report, data usage, claims ledger, third-party licences, publish checklist, spike report, screenshots and verification records. `spike/`: M0 feasibility code, not product code.
+- The design, requirements and evaluation plan live in a planning folder next to this repository and are not part of it.
 
 ## Evaluation harness (eval/)
-The evaluation compares the Lite auto-correct with baselines on the UIEB benchmark under a pre-registered protocol (`.agents/tasks/underwater-enhancer/eval-plan.md`; gates in `eval/gates.json`). The images are not part of this repository and must never be added (UIEB terms: non-commercial academic use, no re-distribution); only identifiers, per-image numbers and aggregates are committed, and `.gitignore`, `scripts/precommit-scan.mjs`, the test suite and the runner reject image files under `eval/`. Put the dataset in `.datasets/uieb/` next to the repository (or set `UIEB_DIR`), then:
+The evaluation compares the Lite auto-correct with baselines on the UIEB benchmark under a pre-registered protocol (the plan is kept in a planning folder next to the repository; its gates are in `eval/gates.json`). The images are not part of this repository and must never be added (UIEB terms: non-commercial academic use, no re-distribution); only identifiers, per-image numbers and aggregates are committed, and `.gitignore`, `scripts/precommit-scan.mjs`, the test suite and the runner reject image files under `eval/`. Put the dataset in `.datasets/uieb/` next to the repository (or set `UIEB_DIR`; the dataset is never inside the repository), then:
 ```
 npm install                                         # dev-only: pngjs, jpeg-js
 node eval/precheck.mjs                              # counts, formats, dimension distribution (headers only)
@@ -36,9 +66,7 @@ node eval/run-images.mjs --split heldout --decision HO-1   # ONE run per decisio
 node eval/make-report.mjs --readme                  # docs/EVAL-REPORT.md, eval/published/summary.json, the section below
 node scripts/verify-records.mjs                     # re-checks the hash chain of eval/records/
 ```
-Data sources, licence terms, archive hashes and the metric papers: `eval/DATA-SOURCES.md`. Tuning procedure: `eval/TUNING-PROTOCOL.md`.## Privacy and network
-
-The page CSP allows only same-origin loads (`connect-src 'self'`). Because a meta CSP does not cover workers, a service worker answers any request outside the app's own origin and path with a network error, and the worker lockdown refuses foreign `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `importScripts` and `Cache.add` or `addAll` calls. Exports are re-encoded from a canvas, so EXIF and other metadata are removed.
+Data sources, licence terms, archive hashes and the metric papers: `eval/DATA-SOURCES.md`. Tuning procedure: `eval/TUNING-PROTOCOL.md`.
 
 <!-- eval-results:start -->
 ## Evaluation results (UIEB benchmark)
@@ -94,10 +122,6 @@ Applying the user's intended edit after auto-correct did not move colour toward 
 
 What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part, and a request set of 60 written requests (30 held out), so the parse intervals are wide. Full tables, tuning history and records: `docs/EVAL-REPORT.md` and `eval/records/`.
 <!-- eval-results:end -->
-## Licence
-
-MIT, see `LICENSE`.
 
 ## Verification results
-
-See docs/verification/batch1-smoke-edge.json and batch1-smoke-chrome.json (timings, checks) and docs/screenshots/.
+Browser check records are in `docs/verification/` (`m8-smoke-edge.json`, `m9-smoke-edge.json`, `m10-smoke-edge.json`, and the earlier batch records) with screenshots in `docs/screenshots/` (synthetic images only).

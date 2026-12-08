@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 export const HOST = '127.0.0.1';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, '..');
-const TOP = new Set(['index.html', 'sw.js', 'css', 'src', 'vendor', 'data', 'build-manifest.json']);
+const TOP = new Set(['index.html', 'results.html', 'sw.js', 'css', 'src', 'vendor', 'data', 'LICENSE', 'build-manifest.json']);
 // Model weights come from a local folder (default <repo>/models, git-ignored) and are served at /models/ whatever the root is.
 // Hosting them (a second Pages repository) is a later owner decision.
 export const MODELS_DIR = path.join(REPO, 'models');

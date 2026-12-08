@@ -1,6 +1,6 @@
-// Visible text. The product name is one constant so it can change in one place (working name, owner decision).
+// Visible text. The product name is one constant so it can be renamed with a one-line change here and the README title (owner decision 2026-12-08: De-murk).
 // Terminology rule (design 1, AC-31): this level is "image processing". The words AI, chat, model and language layer never appear in LITE text.
-export const PRODUCT_NAME = 'Resurface';
+export const PRODUCT_NAME = 'De-murk';
 export const TAGLINE = 'Underwater photo colour correction';
 
 export const TEXT = {

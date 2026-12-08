@@ -13,6 +13,7 @@
   <h1><span id="product-name"></span> <span id="tagline" class="tagline"></span></h1>
   <p id="level-note" class="muted"></p>
   <p id="privacy-note" class="muted"></p>
+  <p class="muted small"><a href="results.html">Benchmark results</a>: what the pre-registered tests found, including the nulls.</p>
 </header>
 <noscript><p class="notice">This page needs JavaScript to correct photos. Nothing is uploaded either way.</p></noscript>
 <div id="status" class="status" role="status" aria-live="polite"></div>
@@ -50,7 +51,6 @@
       <button type="button" class="secondary example" data-phrase="brighter water" disabled>brighter water</button>
       <button type="button" class="secondary example" data-phrase="remove the boat" disabled>remove the boat</button>
     </div>
-    <div class="row" id="llm-row" hidden><label class="inline"><input id="use-llm" type="checkbox" checked> Read longer requests (Wide language model)</label></div>
     <div class="row" id="matcher-row" hidden><label class="inline"><input id="use-matcher" type="checkbox" checked> Understand loose wording (Standard matcher)</label></div>
     <div id="plan-view" class="plan-view" aria-live="polite"></div>
     <div id="clarify" class="clarify"></div>
@@ -79,14 +79,13 @@
     </div>
     <div class="card" id="card-standard">
       <h3>Standard: small on-device AI models (optional)</h3>
-      <p class="small">Each part is a separate download. The models run in this browser tab on the processor. They only suggest: a model picks an edit from the fixed list, proposes a mask or estimates distance, and the fixed filters make every pixel change. Measured results so far: the depth model did not improve colour on the benchmark (see the notes under each part).</p>
+      <p class="small">Each part is a separate download. The models run in this browser tab on the processor. They only suggest: one model understands more phrasings and asks you instead of refusing when a request is vague, the other proposes a rough mask for a named subject, and the fixed filters make every pixel change. Neither is measured to make the colour correction better, and neither is needed for it.</p>
       <ul id="model-rows" class="model-rows"></ul>
     </div>
 
     <div class="card" id="card-wide">
-      <h3>Wide: a language model and object removal (optional, large)</h3>
-      <p class="small">Two more separate downloads. The language model reads longer or looser requests and still only picks edits from the same fixed list. Object removal is a generative mode: it makes up new pixels, which are marked on the preview and in the report. Both run in this browser tab. The language model needs WebGPU.</p>
-      <p id="wide-status" class="small" aria-live="polite"></p>
+      <h3>Wide: generative object removal (optional, large)</h3>
+      <p class="small">Object removal is a generative mode: it makes up new pixels, which are marked on the preview and in the report. It runs in this browser tab on the processor.</p>
       <ul id="model-rows-wide" class="model-rows"></ul>
     </div>
     <div class="card" id="card-download">
@@ -309,10 +308,6 @@
       <tbody></tbody>
     </table>
     <p id="estimate-method" class="muted small"></p>
-    <div id="depth-row" hidden>
-      <label class="inline"><input id="use-depth" type="checkbox"> Use depth for the water estimate (Standard)</label>
-      <p id="depth-info" class="small" aria-live="polite"></p>
-    </div>
   </section>
   </div>
 </main>

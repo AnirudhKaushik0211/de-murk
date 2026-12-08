@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-export const DEFAULT_UIEB_DIR = 'C:\\Users\\anikaus\\Desktop\\Vendor Specialist\\Kiro Projects\\.datasets\\uieb';
+// The dataset lives next to the repository (never inside it): <parent of the repository>/.datasets/uieb. UIEB_DIR overrides it.
+export const DEFAULT_UIEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.datasets', 'uieb');
 export const SETS = Object.freeze({
   raw: 'raw/raw-890',
   reference: 'reference/reference-890',

@@ -55,29 +55,6 @@
    ]
   },
   {
-   "id": "runtime-llm",
-   "level": "wide",
-   "order": 0,
-   "name": "On-device language-model runtime (WebLLM, needed by the language model)",
-   "base": "app",
-   "licence": "Apache-2.0 (WebLLM)",
-   "source": "npm @mlc-ai/web-llm 0.2.89",
-   "revision": "0.2.89",
-   "enables": "Runs the language model on the graphics processor (WebGPU) in this browser tab.",
-   "time": "",
-   "memory": "",
-   "files": [
-    {
-     "path": "vendor/web-llm/index.js",
-     "size": 6822309,
-     "sha256": "2655840c7eb90cd8b310a3e3394a91fae30d20012fd8274e9291d688e88325b5",
-     "chunks": [
-      "2655840c7eb90cd8b310a3e3394a91fae30d20012fd8274e9291d688e88325b5"
-     ]
-    }
-   ]
-  },
-  {
    "id": "runtime-ort",
    "level": "wide",
    "order": 0,
@@ -158,53 +135,6 @@
       "b1cb226a97f48858eb68bac82c979d3029f256f44e01a38f6109c271e366eb32",
       "0317adae506968f5bd611e9313b78348b456388676e200966c9a225582aa5432",
       "827345f9467e8a21b44c4cf02ac2205e4a6fd58cbce689c57df6c758ba4fd584"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "depth",
-   "level": "standard",
-   "order": 2,
-   "needs": [
-    "runtime"
-   ],
-   "name": "Depth for the water estimate",
-   "repo": "onnx-community/depth-anything-v2-small",
-   "revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
-   "variant": "onnx/model_uint8.onnx",
-   "backend": "wasm",
-   "licence": "Apache-2.0",
-   "source": "huggingface.co/onnx-community/depth-anything-v2-small",
-   "enables": "Estimates how far each part of the photo is from the camera, to refine the per-photo water-colour estimate. It is a toggle and the change report says whether it was used.",
-   "time": "about 3 to 4 s per photo on a mid-range laptop processor",
-   "memory": "about 0.7 GB of memory while it runs (M8 measurements: 646 to 704 MB for the browser tab process)",
-   "files": [
-    {
-     "path": "onnx-community/depth-anything-v2-small/config.json",
-     "size": 38,
-     "sha256": "3aee5b9bc4f711ee885c2526d871f0c8c6c8c4b26b8e04253d0167f6a83264f5",
-     "chunks": [
-      "3aee5b9bc4f711ee885c2526d871f0c8c6c8c4b26b8e04253d0167f6a83264f5"
-     ]
-    },
-    {
-     "path": "onnx-community/depth-anything-v2-small/preprocessor_config.json",
-     "size": 461,
-     "sha256": "03576db3c13dd0471fdf5f5e1428befcb95de063fe699879150b293dc9e0a2c6",
-     "chunks": [
-      "03576db3c13dd0471fdf5f5e1428befcb95de063fe699879150b293dc9e0a2c6"
-     ]
-    },
-    {
-     "path": "onnx-community/depth-anything-v2-small/onnx/model_uint8.onnx",
-     "size": 27258801,
-     "sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d",
-     "chunks": [
-      "810b1546ac2b2f1af8d0f1464f1e417815d25db56fb5e70946e97c61825f5339",
-      "7e6ddd0f62e1ad469892c13b9d8693873f5eaac089a476cc55fd8e79528c49fe",
-      "9dccfa04045dc3371c7c0854f0fd70b5c10a4ed934a5497c5468e511bf77d6f4",
-      "354fe88a3b6158517ffc23e86daead1af709efe920c7393a4c6316f28dd3b95c"
      ]
     }
    ]
@@ -306,343 +236,24 @@
       "11461130b16bd21ff31e6cf572052a5697e8a2ad5fc6771764514629ad52b88d",
       "40c7da61af65e5b8b73bd269091d86f856359485b1fbb8780109b43914d580cb",
       "de74af1b68115ed7d890b5d47d54e4b26e8547a7e6c9d34b12995c4a89324d33"
+     ],
+     "parts": [
+      {
+       "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx.part00",
+       "size": 64000000,
+       "sha256": "3c55c4337b09b87d0f9c68d51ecce4ce8c5878cc248cc4b56a033b2bbb962294"
+      },
+      {
+       "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx.part01",
+       "size": 64000000,
+       "sha256": "15378356ed15261f505650b93395b47e6726d9ad7826934a251752aa9d855e13"
+      },
+      {
+       "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx.part02",
+       "size": 10145412,
+       "sha256": "7a1092afeeb6e2cf5e12f71cd3f3b7511ba655475d09393ce0d720e6256d9903"
+      }
      ]
-    }
-   ]
-  },
-  {
-   "id": "llm-f16",
-   "level": "wide",
-   "order": 4,
-   "needs": [
-    "runtime-llm"
-   ],
-   "name": "Language model (this device supports 16-bit shaders)",
-   "repo": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
-   "revision": "32ff081fe7e4dfe4ffb167b94c66fdf11e02b8ad",
-   "variant": "Qwen2.5-0.5B-Instruct q4f16_1 (WebLLM prebuilt, WebGPU)",
-   "backend": "webgpu",
-   "licence": "Apache-2.0 (base model Qwen/Qwen2.5-0.5B-Instruct; the MLC repository card states none)",
-   "source": "huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
-   "enables": "Reads longer or looser requests and turns them into the same fixed list of edits. It asks when it is unsure and refuses what the filters cannot do. It never edits pixels.",
-   "time": "a few seconds per request after about 4 to 9 s of loading",
-   "memory": "about 0.7 GB for the browser tab plus graphics memory of typically about 940 to 1,000 MB (worst seen about 1,410 MB) while it runs (M9 measurements)",
-   "sourceRepo": "mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
-   "webllm": {
-    "modelId": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
-    "lib": "libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
-    "vramMB": 944.62,
-    "build": "f16",
-    "dir": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC"
-   },
-   "files": [
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
-     "size": 2041,
-     "sha256": "5439c03bdf4ee7cfe0f8a97a6588018b0144dc1280c71bbaea2853cdbab874b9",
-     "chunks": [
-      "5439c03bdf4ee7cfe0f8a97a6588018b0144dc1280c71bbaea2853cdbab874b9"
-     ],
-     "cache": "webllm/config"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
-     "size": 7031645,
-     "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
-     "chunks": [
-      "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
-     "size": 102431,
-     "sha256": "23a54b5e9b271204561901b513c5b359498733429ee219ccc907eb1cd0790e3f",
-     "chunks": [
-      "23a54b5e9b271204561901b513c5b359498733429ee219ccc907eb1cd0790e3f"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
-     "size": 68067328,
-     "sha256": "9f309954d310dc63adfaf3ef6aa987c681b8aa6d1b9686aa2525b454b0d058d5",
-     "chunks": [
-      "6468dfa7a352fbb4973001a363acbc47870d0d62ac8ff77a244458b76620c838",
-      "3361852c6c6c2afcab8b527201a7b300c0b94dc7e430a0c15b8fcc1fc5342248",
-      "e4a9967d1f6eb520cf3b3c59afd6efc6282a4ab09cfc163f9017838d7bcbcf8f",
-      "2624d63429e43ad48c4533415ae5ff65c857258b137f385ec388853a8a7194e5",
-      "3c414937fa539c6fc05e170d667ec36086e378e3f49ae57eca0ab484698a5531",
-      "8ee2015ac5bf57737381df4a10719a1769c15932503c4a2ac6162d94c89b5b38",
-      "f0291178487a6a27aecf243e901046fc7317602d3a25027d7f6028ed1e5f1ed8",
-      "7867e47f1cd5854fd307c09211a99099ba569d161f607355209eb84d7880f5cf",
-      "48a8bd84a1c83f06ee00224facb7f4af1f655997055887074ff95e642227961c"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin",
-     "size": 33234176,
-     "sha256": "6d174758dd299d9ef4222b1ad4283be832ebd43853951da25b50501ab1b75ba7",
-     "chunks": [
-      "97844486106c128de68f8703ae74a50e5cdbe8d1a777152501f2bf508d8500f3",
-      "0c67cfdd4ef266cf96921a1b3466e13f930161e207bd3499c54de85fe6bcd8a5",
-      "a28db3195b9bdaa0d8b157f7a0419adb41d5b80d7e42ed7bec58a59c16fa21de",
-      "9e26c89bf38b5cff1279267510748583c38c0cbd5c2b6f124eefeca8ff162fa1",
-      "c2bba455a1243d2c5427199c49959d198824dd7c24846368a1b5a7ddbaada8d1"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
-     "size": 33505280,
-     "sha256": "83e0b530bf5c44cbead1a6c220af81040a975f7c81fb708977a02e3ac8d7ffa7",
-     "chunks": [
-      "41bf340a3383e5f0f79ac08317c60ada82a6b1d36cc8d14a3d3e5618214d24c7",
-      "046344ca1db11abdb647c17b92276c9595fb32ee0bfbf8226d2ceb4ee810b0cc",
-      "181467a97aa3d5f7f021625d94584df0e74d0c30067d6d0fb61ee0467f5590f7",
-      "27cae9c5e796b8b8ac6dbbd826bdeaa2a8d5f65563a29a7b4136d4df4fc2bbf7",
-      "063b5b7bcd707b0e00d61975d4fc930721975f38f1bdce516b23326d9e97427b"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
-     "size": 33053696,
-     "sha256": "5ff16197c197d8783d398d0c35fa9641e606e6e2dc1d53b9f26a0c9c17a97921",
-     "chunks": [
-      "6957a29868780ac733044dc1215e650936bedc99356e0c0ea9618499a7f845e5",
-      "848f332e797805fd686f4d02ec4db8a8656c533c245a7aacc593e99c85ad4aff",
-      "2580eb5f803413017a23a097f6effff349eb2a1457e97babf9f3023b2530ab81",
-      "d668cd2710bd09be9f9bc26e64b9683805448d9ed5b61f600547ab8fc641b329",
-      "dd46141aa37080a26860768dfda8b0ba66d7516ea22e634381d99dbced636664"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
-     "size": 33020928,
-     "sha256": "a7a3d2b02aa9258154f250a714d1743672e423c5c7c8e5c5eefcb9bf337aa0fd",
-     "chunks": [
-      "781bfcb6f2c96a643389673bd3603d202a5c51f7953b5d76794e74531fbb47ad",
-      "8bd13d0ef0fa4ed705b9858bc9486bdafe4d4f3c095700f79ca4565d6a601b7a",
-      "9557c37eeda93f26665b5bd66d35f442f703441b356134d639610b74ef6efd6c",
-      "23f8dc6128f5185ec0b859c2798702dad7b9006fa71d2fd3a9008623a3e9aa20",
-      "b9842eb1b967a1093ba8d3fc5650d5eaae7ad6c7c6f5159432693940bd166d2d"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
-     "size": 29211648,
-     "sha256": "19dfd7a3064b84082915575c0e5a57fc1cd7108828e1ce9fbbbaf9db4b63b9af",
-     "chunks": [
-      "f4b9562d1b7ed43476e5185d5d1f43d39f9fa465ce779879fc7bcd5e9416a062",
-      "e8ff7936a0b972156b1976dc7e6480c8719a2420a26d8663aa4f394491def359",
-      "cfbb19084a80ae408dd536d61a787bd0be973bc21d64b0fa58482fb592e1d994",
-      "f5a571a1c93504df01f6ed574311f4a2f5937c498e15f8a3badc6aebc17f9849"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
-     "size": 33297408,
-     "sha256": "192576d43956aa977ec60848b8a7fc8483b5fe38ca9669aa9a3ca2ba795a7a33",
-     "chunks": [
-      "15c955f64ef819e8164186d36e1fa504c058450c401e9b76cd8954bcf5865caf",
-      "7656bcc539fde98a46ff22b2d426d4cfc74fd29cc11ed0d36232e346ce6ed32f",
-      "e08adfe7765a4ed723efe5235a031072c2ed8889fb2d54ffec51940f3bc395e2",
-      "69c4319b7d5c2b07ce83735735f3ca44d8a36a87facc34daab5d40eb52536185",
-      "191a522fdd949e4a23e247d5c132c262b036845215461765b5d6af6f93510933"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_7.bin",
-     "size": 14605824,
-     "sha256": "1ee25c2a41dad6833e000b7e3ec13a5a1761c32ffbed0ad8a98a6ad313338dc0",
-     "chunks": [
-      "5a7b1eb5320c5bab8e240cad61b01e4eed92d1e88410e636a9eb10c17786fa87",
-      "676770164e3bc8fb3a02afd56324856731e6c67d7274c92dbcab36b5de55d20f"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "libs/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
-     "size": 5742843,
-     "sha256": "2a203aa9280044fd4b6d279c2c8bf3ef11e9e450435b973ef494e5d461e4f2dd",
-     "chunks": [
-      "2a203aa9280044fd4b6d279c2c8bf3ef11e9e450435b973ef494e5d461e4f2dd"
-     ],
-     "cache": "webllm/wasm"
-    }
-   ]
-  },
-  {
-   "id": "llm-f32",
-   "level": "wide",
-   "order": 4,
-   "needs": [
-    "runtime-llm"
-   ],
-   "name": "Language model (this device has no 16-bit shaders)",
-   "repo": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
-   "revision": "8e6ec5f417c7d0e1414703ef619b8a24686e3ab0",
-   "variant": "Qwen2.5-0.5B-Instruct q4f32_1 (WebLLM prebuilt, WebGPU)",
-   "backend": "webgpu",
-   "licence": "Apache-2.0 (base model Qwen/Qwen2.5-0.5B-Instruct; the MLC repository card states none)",
-   "source": "huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
-   "enables": "Reads longer or looser requests and turns them into the same fixed list of edits. It asks when it is unsure and refuses what the filters cannot do. It never edits pixels.",
-   "time": "a few seconds per request after about 4 to 9 s of loading",
-   "memory": "about 0.7 GB for the browser tab plus graphics memory of typically about 940 to 1,000 MB (worst seen about 1,410 MB) while it runs (M9 measurements)",
-   "sourceRepo": "mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
-   "webllm": {
-    "modelId": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
-    "lib": "libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",
-    "vramMB": 1060.2,
-    "build": "f32",
-    "dir": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC"
-   },
-   "files": [
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/mlc-chat-config.json",
-     "size": 2041,
-     "sha256": "6ac10b5805b22c82f1867d9be61530d03755e8741c2b7335f120ffa1c15ae8f1",
-     "chunks": [
-      "6ac10b5805b22c82f1867d9be61530d03755e8741c2b7335f120ffa1c15ae8f1"
-     ],
-     "cache": "webllm/config"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tokenizer.json",
-     "size": 7031645,
-     "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
-     "chunks": [
-      "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/tensor-cache.json",
-     "size": 102431,
-     "sha256": "bfb7adf1d3c1b8ea6606e6f126a126c575ce39381a4712ca65da992beb177e98",
-     "chunks": [
-      "bfb7adf1d3c1b8ea6606e6f126a126c575ce39381a4712ca65da992beb177e98"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_0.bin",
-     "size": 68067328,
-     "sha256": "cb329fab0c8928aa483b43cf425b8dc19c9b669418c102c0411f45fb0a515b55",
-     "chunks": [
-      "883e8026f879fe07e0cb8b4a7ef8414a1f26281d668da089c2294796fbd7f3e6",
-      "36a53f70c87754bc4909140427702fe68597cb4abbd8416261f9b04e2b943228",
-      "403635644de4f71f892b305b023ca9ac00fc32247ae8a73c7be1bbff422500af",
-      "cea2084d942b1ef2f9cc21940ff279c9b194851096fde56959f7093807f6590f",
-      "85dbc1215b580ad42d7c5eadd239f122cc01d6f790651e8d5e47d5c9704f98ad",
-      "3236cce31bfb777dfd784369a4444e306b5b2867aeed60092441e20a394a5948",
-      "73a407af2fbd5d0b11f43798107bbd447e230c199301f476eb00af88cfc152ea",
-      "51ea8391cd7dfd943d5575a9d864d31218a77a5dc060fdf7619de7c3dcb3c49e",
-      "8d035f92db60e05966cf406bcb6c800ac0a3aa06f80130957f0bff3c0a95f608"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_1.bin",
-     "size": 33234176,
-     "sha256": "08da1b93fd5d427aa7dafb5af8e2ffc68a630698186eb41abb1229f090fdd990",
-     "chunks": [
-      "2eea7729f19855473fa23a04d4aa96900fd0ccc162fb9ef8296d7038958cfc86",
-      "4b2612b99e83bd4c0fde9ebe297b8f39f666b775a4d58a4ab712f4b444083c8d",
-      "d70d9de57444c748316c2442a882d0efd3b218f60e9ca69ffcff084d21d77925",
-      "81f23153a38bcf2bb015c09878cfcc03459e5a28d346413264fe46fe71e7d46c",
-      "2555b08707212d2ae5c1846171cc6a36b4f8a072a66c429c07873ac0d2fdd002"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_2.bin",
-     "size": 33505280,
-     "sha256": "114106e371472c94f39c28834f95a44924eeac8202d9520bbb46d5f7457657c4",
-     "chunks": [
-      "6baaae42989e5475481e41a4e97e6322184d168bf7235a97c4e4ef6690d5da97",
-      "b6876347ad142111441a37dfad1d765135a50671c8a6a439c3fc2f2999e23f8b",
-      "04ca095e2a7201975679d9ba010d0606376debd342818637f83fed9bbf2eec25",
-      "bb89889dfec47489eab92edffb247b76df37452263324680aed1455e330c0807",
-      "73a5a2b34bcd2c9771756c5bd1d10fb9680dabebe9ec316925bb668de7ef80c2"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_3.bin",
-     "size": 33053696,
-     "sha256": "2de95c1472f18315d1bf1e26c34a79b2f3645141e221d9a7da825203ea6ee90e",
-     "chunks": [
-      "3914e13e673c0b3da8b79b1ddde97d8c0f7fc68e2975654c1e41e1938af93987",
-      "1a69babb94dbe24337fe689cc93412a096316dccbc3fef6ab52133d26cf13fc6",
-      "16445de8c86dcbb59fc5b50da68768175a4b54d4e20736cbeb3c3670f0b9e9fd",
-      "bc51ebdac345e4184ad188388a80d8e12072c4675c4025c7f933b0b0a5b058ae",
-      "b2f834e9be8d82195850fae10b47e23ca45fbfe7f26bf01ff864c79e817a5a6c"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_4.bin",
-     "size": 33020928,
-     "sha256": "8e6f54644b2cbbb9c041083c1e3a8a3475e3a5b37e5e361140e35cff5f50d9e6",
-     "chunks": [
-      "6d259237a35888a790e9b90171506dd2a60d40f88369be4883d2b86f2f35e83a",
-      "ad5644199637392d03eae0ec58196d225aa60b8f3612354bb9f54c65e2e3e80e",
-      "90e0f05c6417f8575ddc288d3781b4ccd1d9d2050bb8c3462d35cde72cb0a353",
-      "add9d030943b83f98b72038ce0ed6ac2a6fd6be70ed5e8c0895307e4c32b4e77",
-      "206e070ba813842bc929fba59cdfaa988f5d8700557ef8e59355985aaa45b024"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_5.bin",
-     "size": 29211648,
-     "sha256": "e78186d6ef6ddc381b5d1846ebb7c3ddc62bf5a1bc9544966fca084f5305f8a3",
-     "chunks": [
-      "2e4c312c1d6f11a9937ddff3e957ed4c01ddb92e931ca794aabdcff424b36e85",
-      "1deb69f420e8e1252af013273203318e4ac01be649215f64bb7ac7fb539869ca",
-      "48eaaf3a299a066e05665f6ef6eacb0faca56ad40d2dad117af3c2275cebf10d",
-      "4621bed3979e39a42cab376108eefc36ba68ad9f7a43880f87f6d9884a2ccbbd"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_6.bin",
-     "size": 33297408,
-     "sha256": "8d625775408fb8ffc99430e4293a7283cd372683965b982649c73daa856cb41d",
-     "chunks": [
-      "2e1edd501c7b51a9396e51f87ac30f295e1e14dd5513c33dbe8023da013a9904",
-      "3b3c4af6084e40b3904983182a5177e676183f474be9830a8c09f8b18364d358",
-      "060860ca9a498f65cd35eb958b6589049ec0046131c6fe4bfbf969375ea18e2e",
-      "004af3ff44428686749c56e837e7987be8680ffa803d877ef1125ff56f2b27e1",
-      "721995cbdcd77c2f0791a3959b749b8067ae1cfb43955f313fd9210dbc673a50"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC/resolve/main/params_shard_7.bin",
-     "size": 14605824,
-     "sha256": "5d333f26220b8c084c5019b0e25ff2bebf1cccbc7c1f1a59724f9ba6d4afb5a9",
-     "chunks": [
-      "50c62bc577e9d230769e29681fa6d2061cbbe726a3dbada2a02042ef2478ce90",
-      "2588301acef2f998ffb3bfc49e456b0aa6887efdaf2cd1347cb67963a3fb15cc"
-     ],
-     "cache": "webllm/model"
-    },
-    {
-     "path": "libs/Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",
-     "size": 5713183,
-     "sha256": "6ba8b8f85be2e86f7ca16454d199bfc83e672ec010f4f6e265240c22505f5829",
-     "chunks": [
-      "6ba8b8f85be2e86f7ca16454d199bfc83e672ec010f4f6e265240c22505f5829"
-     ],
-     "cache": "webllm/wasm"
     }
    ]
   },
@@ -697,6 +308,28 @@
       "e05f0093cb4a16665debfe4bc6bf86e4b9c1578d1b84bdd8be18e7001da1dfe3",
       "025545e9720221361c7e9da81c6cee206ac3f9a30f6222dc274d25a0df950406",
       "9a95d0d2b98d387255720a9ec916f32b0819b6356d82ab1d0eabf6d4e21e54dc"
+     ],
+     "parts": [
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part00",
+       "size": 64000000,
+       "sha256": "4732ed53d803d1ed9e9862ef4e555ae077ef1008cc7a9e60ff39f877866e6290"
+      },
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part01",
+       "size": 64000000,
+       "sha256": "6883295c3a27ceebec230183281509e0c85fbce3768b9029ac806f44a0bd89fe"
+      },
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part02",
+       "size": 64000000,
+       "sha256": "5ad915150e20e404ac259d84472cccfcff255a60f5d079ec210146138c7f2c59"
+      },
+      {
+       "path": "Carve/LaMa-ONNX/lama_fp32.onnx.part03",
+       "size": 16044816,
+       "sha256": "8edadbf7973db958bb0f4f1a7d76c90d9b379b491675f7121046a2e02425b94b"
+      }
      ]
     }
    ]

@@ -30,7 +30,7 @@ export const MATCHER_FILES = ['src/lang/matcher.mjs', 'src/lang/exemplars.json']
 // request (M9): the language-model prompt, decision code and client. The weight files are hashed through the manifest (sizes and SHA-256 of all 12 files).
 export const LLM_FILES = ['src/lang/llm-prompt.mjs', 'src/lang/llm-plan.mjs', 'src/ai/llm-client.mjs'];
 function llmFilesSha() {
-  const man = JSON.parse(read('src/models/manifest.json'));
+  const man = JSON.parse(read('eval/evaluated-models.json')); // the language model left the product in M10; its entry is kept here as evidence
   const m = man.models.find((x) => x.id === 'llm-f16');
   return m ? sha256(m.files.map((f) => `${f.path} ${f.size} ${f.sha256}`).join('\n')) : null;
 }

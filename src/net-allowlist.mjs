@@ -30,6 +30,10 @@ export function makeAllowlist({ origin, appPath = '/', modelsPath = null }) {
   return { check, isAllowed: (raw, base) => check(raw, base).ok, prefixes };
 }
 
+// Path of the models folder: modelsBase (src/hosting.mjs) resolved against the app root URL.
+export function modelsPathFor(appUrl, modelsBase) {
+  return new URL(modelsBase, appUrl).pathname;
+}
 // Path of the app root for a script located at `relDepth` directories below it (e.g. src/workers/lockdown.mjs is 2 below the root).
 export function appPathFromModuleUrl(moduleUrl, relUp) {
   return new URL(relUp, moduleUrl).pathname;

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T15:07:48.891Z",
+ "when": "2026-12-08T16:16:08.769Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,7 +9,7 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:61243"
+   "detail": "http://127.0.0.1:64894"
   },
   {
    "name": "service worker controls the page",
@@ -28,15 +28,14 @@
    }
   },
   {
-   "name": "Standard controls are hidden while nothing is installed",
+   "name": "Standard controls are hidden while nothing is installed; the depth and language-model switches no longer exist (M10-01, M10-02)",
    "ok": true
   },
   {
-   "name": "the three Standard rows show exact sizes in MB (matcher 23.7, depth 27.3, regions 141.8), licence and purpose",
+   "name": "the two Standard rows show exact sizes in MB (matcher 23.7, regions 141.8), licence and purpose; depth is not offered",
    "ok": true,
    "detail": [
     " Request matcher: 23.7 MBUnderstands loose wording such as \"it looks too sickly ",
-    " Depth for the water estimate: 27.3 MBEstimates how far each part of the photo i",
     " Regions by name: 141.8 MBProposes a rough mask for a named subject such as \"the"
    ]
   },
@@ -45,30 +44,25 @@
    "ok": true
   },
   {
-   "name": "the depth row states the measured null result",
-   "ok": true
-  },
-  {
    "name": "download button is disabled with nothing selected",
    "ok": true
   },
   {
-   "name": "selecting matcher and depth shows Download 73.5 MB (23.7 + 27.3 + the 22.5 MB runtime once)",
+   "name": "selecting the matcher shows Download 46.2 MB (23.7 + the 22.5 MB runtime)",
    "ok": true,
-   "detail": "Selected: runtime 22.5 MB, Request matcher 23.7 MB, Depth for the water estimate 27.3 MB. To download now: 73.5 MB."
+   "detail": "Selected: runtime 22.5 MB, Request matcher 23.7 MB. To download now: 46.2 MB."
   },
   {
-   "name": "consent dialog: \"This downloads 73.5 MB from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data.\"",
+   "name": "consent dialog: \"This downloads 46.2 MB from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data.\"",
    "ok": true,
-   "detail": "This downloads 73.5 MB from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data."
+   "detail": "This downloads 46.2 MB from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data."
   },
   {
    "name": "consent dialog lists each part with size, purpose and licence, and focus starts on Cancel",
    "ok": true,
    "detail": [
     "On-device runtime (needed once by any of the Standard downloads): 22.5 MB. Runs the downlo",
-    "Request matcher: 23.7 MB. Understands loose wording such as \"it looks too sickly green\" an",
-    "Depth for the water estimate: 27.3 MB. Estimates how far each part of the photo is from th"
+    "Request matcher: 23.7 MB. Understands loose wording such as \"it looks too sickly green\" an"
    ]
   },
   {
@@ -85,9 +79,9 @@
    "name": "AC-18: after a reload the download resumes: verified chunks and finished files are not fetched again (at most the chunk in flight at Cancel)",
    "ok": true,
    "detail": {
-    "resumedChunks": 2,
-    "firstRanges": 12,
-    "secondRanges": 7,
+    "resumedChunks": 1,
+    "firstRanges": 11,
+    "secondRanges": 2,
     "refetchedSame": 1
    }
   },
@@ -96,11 +90,11 @@
    "ok": true,
    "info": true,
    "detail": [
-    "/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx bytes=16000000-22972369"
+    "/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx bytes=8000000-15999999"
    ]
   },
   {
-   "name": "matcher and depth show as downloaded; their controls appear",
+   "name": "the matcher shows as downloaded; its control appears",
    "ok": true
   },
   {
@@ -208,20 +202,6 @@
    }
   },
   {
-   "name": "AC-21: the depth switch runs the depth model and the estimate says whether depth was used",
-   "ok": true,
-   "detail": "Depth was not used for this photo: the fit found no attenuation with distance in one colour channel. The estimate is the one without depth."
-  },
-  {
-   "name": "AC-21: the change report states whether depth was used",
-   "ok": true,
-   "detail": "Depth was switched on but not used: the fit found no attenuation with distance in one colour channel. The estimate without depth was used."
-  },
-  {
-   "name": "AC-21: switching depth off restores the estimate without depth exactly (same preview pixels)",
-   "ok": true
-  },
-  {
    "name": "the regions add-on alone shows Download 141.8 MB (the runtime is already here)",
    "ok": true
   },
@@ -239,10 +219,10 @@
    "ok": true,
    "detail": {
     "label": "colour chart",
-    "ms": 2975.600000023842,
-    "totalMs": 4350.800000011921,
+    "ms": 3467.199999988079,
+    "totalMs": 5039.600000023842,
     "coverage": 0.5570520833333333,
-    "loadMs": 1165.300000011921
+    "loadMs": 1311.5
    }
   },
   {
@@ -300,7 +280,7 @@
    "ok": true
   },
   {
-   "name": "offline after download: matcher, depth and regions ran on a new page with no request reaching the server for model files or the runtime",
+   "name": "offline after download: matcher and regions ran on a new page with no request reaching the server for model files or the runtime",
    "ok": true,
    "detail": {
     "hits": [],
@@ -311,12 +291,13 @@
    "name": "AC-04: the only Cache Storage names are uwe- names",
    "ok": true,
    "detail": [
+    "uwe-shell-v54d61eec65cf479a",
     "uwe-part-v1",
     "uwe-models-v1"
    ]
   },
   {
-   "name": "EXIF and GPS canaries are stripped from an export made with depth switched on",
+   "name": "EXIF and GPS canaries are stripped from an export made after the Standard features were used",
    "ok": true,
    "detail": {
     "bytes": 17830
@@ -336,126 +317,92 @@
    }
   },
   {
-   "name": "AC-18: Remove downloaded models deletes the uwe- caches; every row is back to Not downloaded; the controls hide",
+   "name": "AC-18: Remove downloaded models deletes the uwe- model caches (the offline app shell stays); every row is back to Not downloaded; the controls hide",
    "ok": true,
-   "detail": []
+   "detail": [
+    "uwe-shell-v54d61eec65cf479a"
+   ]
   },
   {
    "name": "Lite still works after removal",
    "ok": true
   },
   {
-   "name": "AC-35: matcher alone, renderer process peak 495.2 MB, NFR-02 ceiling 600 MB (owner amendment to the M8 measurements)",
+   "name": "AC-35: matcher alone, renderer process peak 565.2 MB, NFR-02 ceiling 600 MB (owner amendment to the M8 measurements)",
    "ok": true,
    "detail": {
-    "rendererPeakMB": 495.2,
-    "rendererIdleMB": 53.6,
+    "rendererPeakMB": 565.2,
+    "rendererIdleMB": 52.9,
     "ceilingMB": 600,
-    "workMs": 4927,
-    "gpuProcessPeakMB": 638.1
+    "workMs": 4721,
+    "gpuProcessPeakMB": 159.7
    }
   },
   {
-   "name": "AC-35: depth alone, renderer process peak 702.4 MB, NFR-02 ceiling 720 MB (owner amendment to the M8 measurements)",
+   "name": "AC-35: regions alone, renderer process peak 1186.6 MB, NFR-02 ceiling 1450 MB (owner amendment to the M8 measurements)",
    "ok": true,
    "detail": {
-    "rendererPeakMB": 702.4,
-    "rendererIdleMB": 195.8,
-    "ceilingMB": 720,
-    "workMs": 14905,
-    "gpuProcessPeakMB": 641.7
-   }
-  },
-  {
-   "name": "AC-35: regions alone, renderer process peak 1119 MB, NFR-02 ceiling 1450 MB (owner amendment to the M8 measurements)",
-   "ok": true,
-   "detail": {
-    "rendererPeakMB": 1119,
-    "rendererIdleMB": 571.4,
+    "rendererPeakMB": 1186.6,
+    "rendererIdleMB": 462.6,
     "ceilingMB": 1450,
-    "workMs": 20658,
-    "gpuProcessPeakMB": 635.4
+    "workMs": 36314,
+    "gpuProcessPeakMB": 156.7
    }
   }
  ],
  "timings": {
   "install": {
    "ids": [
-    "matcher",
-    "depth"
+    "matcher"
    ],
-   "ms": 1266.699999988079,
-   "resumedChunks": 2,
+   "ms": 718.1999999880791,
+   "resumedChunks": 1,
    "rangeSupported": true,
-   "wallMs": 1511
+   "wallMs": 1102
   },
-  "matcherFirstRequestMs": 4368,
-  "matcherReadyMs": 3840.600000023842,
-  "matcherRequestMs": 569,
-  "depth": {
-   "used": false,
-   "reason": "the fit found no attenuation with distance in one colour channel",
-   "beta": null,
-   "k": null,
-   "z0": null,
-   "r2": null,
-   "patches": 0,
-   "text": "Depth was not used for this photo: the fit found no attenuation with distance in one colour channel. The estimate is the one without depth.",
-   "ms": 39.09999996423721,
-   "modelMs": 3125.599999964237,
-   "totalMs": 4113.899999976158,
-   "inferMs": 4074.199999988079,
-   "width": 518,
-   "height": 350
-  },
+  "matcherFirstRequestMs": 5046,
+  "matcherReadyMs": 4502.199999988079,
+  "matcherRequestMs": 583,
   "installRegions": {
    "ids": [
     "regions"
    ],
-   "ms": 3521,
+   "ms": 3131.199999988079,
    "resumedChunks": 0,
    "rangeSupported": true,
-   "wallMs": 3624
+   "wallMs": 3203
   },
   "segmentFirst": {
    "label": "colour chart",
-   "ms": 2975.600000023842,
-   "totalMs": 4350.800000011921,
+   "ms": 3467.199999988079,
+   "totalMs": 5039.600000023842,
    "coverage": 0.5570520833333333,
-   "loadMs": 1165.300000011921
+   "loadMs": 1311.5
   },
   "segmentSecond": {
    "label": "diver",
-   "ms": 3510,
-   "totalMs": 3592.7999999523163,
+   "ms": 2832.5,
+   "totalMs": 2942.5,
    "coverage": 0,
    "loadMs": 0
   }
  },
  "memory": {
   "matcher": {
-   "rendererPeakMB": 713.8,
-   "rendererBeforeMB": 238.8,
-   "addedMB": 475,
-   "totalPrivatePeakMB": 1621.3,
-   "gpuProcessPeakMB": 694,
-   "samples": 12
-  },
-  "depth": {
-   "rendererPeakMB": 688.6,
-   "rendererBeforeMB": 610.7,
-   "addedMB": 77.9,
-   "totalPrivatePeakMB": 1569,
-   "gpuProcessPeakMB": 693.3,
-   "samples": 18
+   "rendererPeakMB": 587.1,
+   "rendererBeforeMB": 150.6,
+   "addedMB": 436.5,
+   "totalPrivatePeakMB": 1065.4,
+   "gpuProcessPeakMB": 214.1,
+   "samples": 16
   },
   "regions": {
-   "rendererPeakMB": 2763.8,
-   "rendererBeforeMB": 1040.1,
-   "addedMB": 1723.7,
-   "totalPrivatePeakMB": 3698,
-   "gpuProcessPeakMB": 704.8,
-   "samples": 30
+   "rendererPeakMB": 1379.6,
+   "rendererBeforeMB": 684.6,
+   "addedMB": 695,
+   "totalPrivatePeakMB": 1902.6,
+   "gpuProcessPeakMB": 226.3,
+   "samples": 27
   }
  },
  "device": {
@@ -472,27 +419,20 @@
  },
  "isolated": {
   "matcher": {
-   "rendererPeakMB": 495.2,
-   "rendererIdleMB": 53.6,
+   "rendererPeakMB": 565.2,
+   "rendererIdleMB": 52.9,
    "ceilingMB": 600,
-   "workMs": 4927,
-   "gpuProcessPeakMB": 638.1
-  },
-  "depth": {
-   "rendererPeakMB": 702.4,
-   "rendererIdleMB": 195.8,
-   "ceilingMB": 720,
-   "workMs": 14905,
-   "gpuProcessPeakMB": 641.7
+   "workMs": 4721,
+   "gpuProcessPeakMB": 159.7
   },
   "regions": {
-   "rendererPeakMB": 1119,
-   "rendererIdleMB": 571.4,
+   "rendererPeakMB": 1186.6,
+   "rendererIdleMB": 462.6,
    "ceilingMB": 1450,
-   "workMs": 20658,
-   "gpuProcessPeakMB": 635.4
+   "workMs": 36314,
+   "gpuProcessPeakMB": 156.7
   }
  },
- "totalSeconds": 169,
- "serverRequests": 587
+ "totalSeconds": 127,
+ "serverRequests": 382
 }

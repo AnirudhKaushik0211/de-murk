@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const FLAGDIR = 'C:\\Users\\anikaus\\Desktop\\Vendor Specialist\\Kiro Projects\\.agents\\tasks\\underwater-enhancer';
+const FLAGDIR = process.env.UWE_FLAGDIR || path.join(__dirname, '..', '..', '.agents', 'tasks', 'underwater-enhancer'); // owner's planning folder next to the repository
 const MODELS = path.join(__dirname, 'models');
 const LOG = path.join(__dirname, 'logs', 'downloads.jsonl');
 const HF = 'https://huggingface.co';

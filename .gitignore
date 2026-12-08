@@ -32,3 +32,9 @@ eval/**/*.7z
 # Model weights stay out of git (M8). They are served from this local folder in development; hosting them is a later owner decision.
 models/*
 !models/README.md
+
+# The publishable tree of the model files written by scripts/split-models.mjs --out (weights never enter this repository).
+/models-publish/
+
+# The publishable tree of the model files written by scripts/split-models.mjs --out (weights never enter this repository).
+/models-publish/

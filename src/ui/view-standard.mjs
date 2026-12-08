@@ -1,16 +1,14 @@
-// Standard features on the page (M8): the depth switch for the water estimate (FR-33, AC-21), text-prompted masks (FR-32, AC-20) and the request
-// matcher used by the phrase box (FR-31, AC-19). Each control appears only when its download is installed. The models return a depth map, mask logits
-// or vectors; the fixed filters in the pipeline worker make every pixel change (design 10).
+// Standard features on the page (M8): text-prompted masks (FR-32, AC-20) and the request matcher used by the phrase box (FR-31, AC-19). Each control appears
+// only when its download is installed. The models return mask logits or vectors; the fixed filters in the pipeline worker make every pixel change (design 10).
+// The depth switch (FR-33, AC-21) was evaluated (G2: no improvement) and removed from the page in M10 (docs/DECISIONS.md M10-01). The depth code (pipeline/depth.mjs,
+// the depth worker task, the parity check, AC-10b) stays in the repository as evidence; the version of this file that wired it is in git history (commit 22a5c7c).
 import { buildIndex, exemplarList, matchRequest, embedEach, MATCHER_THRESHOLDS } from '../lang/matcher.mjs';
 import { logitsToMask, thresholdMask } from '../ai/preprocess.mjs';
-import { cloneState } from '../core/schema.mjs';
 const EXEMPLARS_URL = new URL('../lang/exemplars.json', import.meta.url);
 const MATCHER_TIMEOUT_MS = 30000;
 export function initStandard(app) {
   const $ = app.$;
   const m = app.models;
-  let depthFor = null; // the photo the pipeline worker holds a depth fit for (by load counter)
-  let loadCount = 0;
   let index = null, indexP = null, matcherFailed = false;
   const S = {
     matcherOn: () => m && m.has('matcher') && $('use-matcher').checked && !matcherFailed,
@@ -21,12 +19,10 @@ export function initStandard(app) {
   S.refresh = () => showControls();
   function showControls() {
     $('matcher-row').hidden = !(m && m.has('matcher'));
-    $('depth-row').hidden = !(m && m.has('depth'));
     $('subject-row').hidden = !S.regionsOn();
-    $('use-depth').disabled = !app.hasImage;
     for (const id of ['subject-name', 'subject-find']) $(id).disabled = !app.hasImage;
     $('phrase-note').dataset.level = S.matcherOn() ? 'standard' : 'lite';
-    if (S.matcherOn()) $('phrase-note').textContent = 'Standard matcher on: loose wording is matched to the same fixed list of edits. When it is not sure, it asks you and changes nothing. It cannot remove or add things.';
+    if (S.matcherOn()) $('phrase-note').textContent = 'Standard matcher on: it understands more phrasings and maps them to the same fixed list of edits. When a request is vague, it asks you and changes nothing instead of refusing. It cannot remove or add things.';
   }
   if (m) m.onChange(showControls);
   // ---------- matcher ----------
@@ -64,34 +60,6 @@ export function initStandard(app) {
   };
   app.diagnostics.matchText = async (text) => { const r = await S.match(text, {}); return r ? { ok: r.ok, plan: r.plan, trace: r.trace } : null; };
   $('use-matcher').addEventListener('change', showControls);
-  // ---------- depth ----------
-  async function ensureDepth() {
-    if (depthFor === loadCount) return app.diagnostics.lastDepth;
-    app.say('Estimating distance in the photo on this device (about 3 s)...');
-    const t0 = performance.now();
-    const d = await m.clients.depth(app.orig.imageData);
-    const t1 = performance.now();
-    const copy = d.data.slice();
-    const fit = await app.call('setDepth', { width: d.width, height: d.height, buffer: copy.buffer }, [copy.buffer]);
-    depthFor = loadCount;
-    app.diagnostics.lastDepth = { ...fit, modelMs: d.ms, totalMs: performance.now() - t0, inferMs: t1 - t0, width: d.width, height: d.height };
-    return app.diagnostics.lastDepth;
-  }
-  $('use-depth').addEventListener('change', async () => {
-    const on = $('use-depth').checked;
-    try {
-      let info = null;
-      if (on) info = await ensureDepth();
-      const next = cloneState(app.history.state);
-      next.use_depth = on;
-      app.setState(next);
-      if (on) {
-        $('depth-info').textContent = info.text;
-        app.say(info.used ? 'Depth is used for the haze removal. Undo or untick to go back to the estimate without depth.' : 'Depth was checked but not used for this photo; the estimate without depth stays in place.');
-      } else { $('depth-info').textContent = 'Depth is off. The estimate without depth is used.'; app.say('Depth switched off.'); }
-    } catch (e) { $('use-depth').checked = false; app.fail(e); }
-  });
-  app.on('state', () => { if (app.hasImage) $('use-depth').checked = !!app.history.state.use_depth; });
   // ---------- text-prompted masks ----------
   // Proposes a mask for a named subject. The mask is pending: no region edit uses it until the user accepts it (design 11.4).
   S.proposeMask = async (phrase) => {
@@ -111,6 +79,6 @@ export function initStandard(app) {
       if (mk) app.say(`Proposed a rough mask for "${mk.label}" covering ${Math.round(mk.coverage * 100)} % of the photo. Check it on the preview, correct it with the tools, then add a region edit.`);
     } catch (e) { app.fail(e); }
   });
-  app.on('loaded', () => { loadCount++; $('use-depth').checked = false; $('depth-info').textContent = ''; showControls(); });
+  app.on('loaded', () => showControls());
   showControls();
 }

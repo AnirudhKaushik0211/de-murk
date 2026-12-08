@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "license": "MIT",
-    "description": "Client-only underwater photo colour correction (image processing). Working name: Resurface.",
+    "description": "Client-only underwater photo colour correction (image processing). Product name: De-murk (set in src/ui/strings.mjs).",
     "engines": {
         "node": ">=22"
     },
@@ -13,16 +13,18 @@
         "check": "node scripts/check-imports.mjs",
         "build": "node scripts/build.mjs",
         "serve": "node scripts/serve.mjs",
-        "smoke": "node scripts/smoke.mjs && node scripts/smoke-m8.mjs",
+        "smoke": "node scripts/smoke.mjs && node scripts/smoke-m8.mjs && node scripts/smoke-m9.mjs && node scripts/smoke-m10.mjs",
         "assets": "node scripts/fetch-assets.mjs && node scripts/verify-assets.mjs",
         "eval:dev": "node eval/run-images.mjs --split dev",
         "eval:parse-dev": "node eval/run-parse.mjs --split dev",
         "verify-records": "node scripts/verify-records.mjs",
+        "publish-scan": "node scripts/publish-scan.mjs",
         "hooks": "node scripts/install-hooks.mjs"
     },
     "devDependencies": {
         "@huggingface/transformers": "3.8.1",
         "@mlc-ai/web-llm": "0.2.89",
+        "axe-core": "^4.14.1",
         "jpeg-js": "^0.4.4",
         "pngjs": "^7.0.0"
     }

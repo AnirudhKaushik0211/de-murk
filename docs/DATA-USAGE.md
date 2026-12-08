@@ -3,30 +3,23 @@
 MB means 10^6 bytes. Sizes are the byte counts in `src/models/manifest.json`.
 
 ## What a visitor downloads
-
-- **Lite**: the page itself (HTML, CSS and JavaScript modules, plus the 0.6 MB synthetic sample if it is opened). No runtime library and no model is fetched. Lite works with none of the downloads below.
+Since M10 (owner decisions of 2026-12-08, `docs/DECISIONS.md` M10-01 and M10-02) the product offers three optional model downloads: the request matcher, Regions by name and object removal. The depth model and the language model were evaluated, did not help on the benchmark, and are not offered or hosted any more.
+- **Lite**: the page itself (HTML, CSS and JavaScript modules, plus the 0.1 MB synthetic sample if it is opened) and the results page. No runtime library and no model is fetched. Lite works with none of the downloads below. The service worker stores these small page files in the browser (`uwe-shell-v<build>`, about 1 MB) so that the page opens offline.
 - **Standard** (optional, each part chosen separately in the Models panel, after a consent dialog that states the size):
-
 | Part | Size | Notes |
 |---|---|---|
 | On-device runtime (Transformers.js 3.8.1 with ONNX Runtime Web) | 22.5 MB | Fetched once, with the first part chosen |
-| Request matcher (Xenova/all-MiniLM-L6-v2, 8-bit) | 23.7 MB | |
-| Depth for the water estimate (onnx-community/depth-anything-v2-small, uint8) | 27.3 MB | Did not improve colour on the benchmark (gate G2, see `docs/EVAL-REPORT.md`) |
-| Regions by name (Xenova/clipseg-rd64-refined, uint8) | 141.8 MB | Slow and large (about 1.2 GB of memory while it runs) |
-
-Matcher plus depth with the runtime: 73.5 MB. All three parts with the runtime: 215.2 MB.
-
-- **Wide** (optional, M9, each part chosen separately, after the same consent dialog):
+| Request matcher (Xenova/all-MiniLM-L6-v2, 8-bit) | 23.7 MB | Understands more phrasings and asks instead of refusing on vague requests |
+| Regions by name (Xenova/clipseg-rd64-refined, uint8) | 141.8 MB | Rough masks. Slow and large (about 1.2 GB of memory while it runs) |
+Matcher with the runtime: 46.2 MB. Regions with the runtime: 164.3 MB. Both parts with the runtime: 188.0 MB.
+- **Wide** (optional, one part, after the same consent dialog):
 | Part | Size | Notes |
 |---|---|---|
-| Language-model runtime (WebLLM 0.2.89) | 6.8 MB | Fetched once with the language model |
-| Language model, 16-bit build (mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC, 11 files plus the 5.7 MB model library) | 290.9 MB | Offered when the graphics processor supports 16-bit shaders (checked before the dialog); needs WebGPU |
-| Language model, 32-bit build (mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC) | 290.8 MB | Offered instead on WebGPU devices without 16-bit shaders; only one of the two builds is ever offered |
 | Object-removal runtime (ONNX Runtime Web loader with WebGPU and WebAssembly) | 0.4 MB | Fetched once with object removal; it also uses the 22.5 MB Standard runtime files |
 | Object removal (Carve/LaMa-ONNX lama_fp32.onnx) | 208.0 MB | Generative mode; trained on Places2 (non-commercial research and education terms) |
-Both Wide parts with the runtimes they need, on a 16-bit device with nothing else installed: 528.6 MB. Every part of every level (one language-model build): 721.3 MB.
-Everything comes from the same site. Downloaded files are kept in this browser's Cache Storage (`uwe-models-v1`, and for the language model the three names WebLLM reads: `webllm/config`, `webllm/wasm`, `webllm/model`) until "Remove downloaded models" is chosen; after that nothing of this app remains in Cache Storage (the WebLLM names may stay as empty caches; only entries under this app's models path are deleted from them). Photos are never uploaded. On a metered connection the downloads use data.
-
+Object removal with the runtimes it needs, with nothing else installed: 230.9 MB. Every part (matcher, regions, object removal) with the runtimes: 396.4 MB.
+Everything comes from the same site (a second GitHub Pages site for the model files, see `docs/PUBLISH-CHECKLIST.md`). Downloaded files are kept in this browser's Cache Storage (`uwe-models-v1`) until "Remove downloaded models" is chosen; after that only the app shell cache (`uwe-shell-v<build>`) of this app remains. Photos are never uploaded. On a metered connection the downloads use data.
+Evaluated and removed (not offered, not hosted): depth (27.3 MB), the language model (290.9 MB for the 16-bit build, plus a 6.8 MB runtime). Their file lists and hashes stay in `eval/evaluated-models.json` as evidence for the held-out records.
 ## What development downloaded
 
 The model files used in M8 are the ones the M0 spike downloaded and logged (`spike/logs/downloads.jsonl`, 1,129.5 MB in total for M0, including the language-model and LaMa files that M8 does not use). M8 downloaded no model file. M8 installed the npm package `@huggingface/transformers` 3.8.1 with its dependencies (onnxruntime-node 1.21.0, sharp 0.34.5); the transfer size was not measured.

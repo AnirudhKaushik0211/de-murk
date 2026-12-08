@@ -2,7 +2,7 @@
 // M0 spike: fetch a small set of public-domain / CC0 underwater photographs from Wikimedia Commons (1024 px thumbnails) for smoke tests and the parity gate.
 // Images go to spike/data/images (git-ignored). Each download is logged with URL, bytes, sha256, licence and credit. Not UIEB.
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
-const FLAGDIR = 'C:\\Users\\anikaus\\Desktop\\Vendor Specialist\\Kiro Projects\\.agents\\tasks\\underwater-enhancer';
+const FLAGDIR = process.env.UWE_FLAGDIR || path.join(__dirname, '..', '..', '.agents', 'tasks', 'underwater-enhancer'); // owner's planning folder next to the repository
 const OUT = path.join(__dirname, 'data', 'images'); const LOG = path.join(__dirname, 'logs', 'downloads.jsonl');
 const UA = { 'user-agent': 'uwe-spike-m0/0.1 (local feasibility test; AnirudhKaushik0211)' };
 const log = (o) => fs.appendFileSync(LOG, JSON.stringify(Object.assign({ t: new Date().toISOString() }, o)) + '\n');

@@ -78,8 +78,13 @@ test('exact sizes come from the manifest in decimal MB, and the real manifest ha
     assert.ok(m.licence && m.enables && m.source && m.revision, m.id);
   }
   assert.equal(real.cacheName, 'uwe-models-v1');
-  assert.equal(mbText(totalBytes(real, ['matcher', 'depth'])), '50.9 MB');
+  // M10: depth and the language model were removed from the product manifest (docs/DECISIONS.md M10-01, M10-02); only matcher, regions and object removal are offered
+  assert.deepEqual(real.models.filter((m) => !m.id.startsWith('runtime')).map((m) => m.id), ['matcher', 'regions', 'lama']);
+  assert.ok(!real.models.some((m) => /depth|llm/.test(m.id)), 'no depth or language-model entry is offered');
+  assert.equal(mbText(totalBytes(real, ['matcher'])), '23.7 MB');
+  assert.equal(mbText(totalBytes(real, ['matcher', 'regions'])), '165.4 MB');
   assert.equal(mbText(totalBytes(real, ['regions'])), '141.8 MB');
+  assert.equal(mbText(totalBytes(real, ['lama'])), '208.0 MB');
 });
 test('no request is made before install() is called with consent; without consent nothing is fetched', async () => {
   const t = await setup();

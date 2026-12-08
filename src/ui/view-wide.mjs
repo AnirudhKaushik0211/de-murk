@@ -1,4 +1,5 @@
-// Wide request layer on the page (M9; design 11.3, FR-40). With the language-model download installed and the switch on, the phrase box reads the request with
+// Wide request layer on the page (M9; design 11.3, FR-40). The language model was evaluated (G4, G5: behind the rules and the matcher) and removed from the product in M10:
+// no manifest entry, no switch. This code stays for the evaluation harness (eval/run-parse.mjs installs the model by hand). With the language model installed the phrase box reads the request with
 // the on-device language model (lang/llm-plan.mjs): the model's answer must pass the plan validator (one retry), otherwise the user sees a refusal and the Standard
 // matcher (if on) or the fixed rules answer instead. The model returns text only; the fixed filters make every pixel change (design 10).
 import { llmRequest } from '../lang/llm-plan.mjs';
@@ -7,20 +8,10 @@ export function initWide(app) {
   const $ = app.$;
   const m = app.models;
   const W = {
-    llmOn: () => !!m && m.has('llm') && $('use-llm').checked,
+    llmOn: () => !!m && m.has('llm'), // false in the product: the language model was removed in M10 (docs/DECISIONS.md M10-02); only the evaluation harness installs it
     removalOn: () => !!m && m.has('lama'),
   };
   app.wide = W;
-  function showControls() {
-    $('llm-row').hidden = !(m && m.has('llm'));
-    if (W.llmOn()) $('phrase-note').textContent = 'Language model on: longer or looser requests are read on this device by a small language model and turned into the same fixed list of edits. Its answer is checked before anything is applied. When it fails or is unsure, you see why, and nothing is changed. It cannot add things; removing objects opens the separate generative mode.';
-  }
-  if (m) m.onChange(showControls);
-  $('use-llm').addEventListener('change', () => {
-    showControls();
-    if (W.llmOn()) return;
-    if (app.standard && app.standard.matcherOn()) app.standard.refresh(); else $('phrase-note').textContent = app.phraseNoteLite;
-  });
   // Fallback chain of design 11.3: the Standard matcher if it is installed and on, else the rules.
   async function fallbackFor(ctx) {
     return async (text) => {
@@ -60,5 +51,4 @@ export function initWide(app) {
     const r = await llmRequest(text, { generate: (msgs) => m.llm.generate(msgs), fallback: null, regions: !!(app.standard && app.standard.regionsOn()), maskLabels: [] });
     return { ms: performance.now() - t0, ok: r.ok, plan: r.ok ? r.plan : null, code: r.ok ? null : r.code, trace: r.trace || null };
   };
-  showControls();
 }

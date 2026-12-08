@@ -114,7 +114,7 @@ async function main() {
   const text = await ev('[...document.body.querySelectorAll("*")].filter((e) => !document.getElementById("models-panel").contains(e) && e.children.length === 0 && e.offsetParent !== null).map((e) => e.textContent).join(" ") + " " + [...document.querySelectorAll("[aria-label],[title]")].filter((e) => !document.getElementById("models-panel").contains(e)).map((e) => (e.getAttribute("aria-label") || "") + " " + (e.title || "")).join(" ")');
   const bad = text.match(/\b(ai|chat|models?|language layer)\b/gi);
   check('LITE wording: no "AI", "chat", "model" or "language layer" in visible text or labels outside the Models panel', !bad, bad);
-  check('product name comes from the constant', (await ev("document.getElementById('product-name').textContent")) === 'Resurface');
+  check('product name comes from the constant', (await ev("document.getElementById('product-name').textContent")) === 'De-murk');
   const unlabeled = await ev(`[...document.querySelectorAll('input,select,button,textarea')].filter((e) => !(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !(e.textContent || '').trim()).map((e) => e.id || e.name || e.tagName)`);
   check('every control has an accessible name', unlabeled.length === 0, unlabeled);
 

@@ -20,13 +20,15 @@ const require = createRequire(import.meta.url);
 const { openEdge } = require('../scripts/lib/browser.cjs');
 export const PARITY_MIN_SPEARMAN = 0.99;
 const pearson = (a, b) => { let ma = 0, mb = 0; const n = a.length; for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; s += x * y; sa += x * x; sb += y * y; } return s / Math.sqrt(sa * sb); };
+// The depth entry was removed from the product manifest in M10; the evaluation reads it from eval/evaluated-models.json.
+const EVALUATED_JSON = fs.readFileSync(path.join(REPO_ROOT, 'eval', 'evaluated-models.json'), 'utf8');
 export async function openModelPage({ install = ['depth'] } = {}) {
   const srv = await createServer({ root: REPO_ROOT });
   const d = await openEdge({});
   await d.goto(srv.origin + '/');
   const res = await d.evaluate(`(async () => {
     const { createManager } = await import('/src/models/manager.mjs');
-    const manifest = await (await fetch('/src/models/manifest.json')).json();
+    const manifest = await JSON.parse(${JSON.stringify(EVALUATED_JSON)});
     const m = createManager({ manifest, modelsUrl: location.origin + '/models/' });
     const t0 = performance.now();
     await m.install(${JSON.stringify(install)}, { consent: true });

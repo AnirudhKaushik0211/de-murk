@@ -264,7 +264,8 @@ export function createManager(opts) {
     const storage = cs();
     const names = await storage.keys();
     const removed = { caches: [], entries: 0 };
-    for (const n of names) if (n.startsWith('uwe-')) { await storage.delete(n); removed.caches.push(n); }
+    // the offline app shell (uwe-shell-) is not a downloaded model and stays
+    for (const n of names) if (n.startsWith('uwe-') && !n.startsWith('uwe-shell-')) { await storage.delete(n); removed.caches.push(n); }
     const base = new URL(modelsUrl).pathname;
     for (const n of manifest.cacheNames || []) {
       if (!(await storage.has(n))) continue;

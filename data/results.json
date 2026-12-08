@@ -1,0 +1,365 @@
+{
+ "v": 1,
+ "source": "eval/published/summary.json",
+ "heldoutImages": 642,
+ "note": "UIEB reference images are the best existing output among 12 enhancement methods, not ground truth. Every number measures closeness to those references.",
+ "arms": [
+  {
+   "id": "A0",
+   "name": "No change",
+   "medianDe00": 14.33,
+   "meanDe00": 14.98,
+   "meanPsnr": 19.17,
+   "meanSsim": 0.844
+  },
+  {
+   "id": "A1",
+   "name": "Generic auto-enhance",
+   "medianDe00": 7.72,
+   "meanDe00": 9.22,
+   "meanPsnr": 22.69,
+   "meanSsim": 0.93
+  },
+  {
+   "id": "A2",
+   "name": "Gray-world white balance",
+   "medianDe00": 13.68,
+   "meanDe00": 14.01,
+   "meanPsnr": 18.81,
+   "meanSsim": 0.835
+  },
+  {
+   "id": "A3",
+   "name": "Lite auto-correct",
+   "medianDe00": 9.24,
+   "meanDe00": 10.03,
+   "meanPsnr": 21.75,
+   "meanSsim": 0.907
+  },
+  {
+   "id": "A9",
+   "name": "Oracle (sees the reference, 5 parameters; not achievable)",
+   "medianDe00": 7.87,
+   "meanDe00": 8.41,
+   "meanPsnr": 22.57,
+   "meanSsim": 0.877
+  }
+ ],
+ "G1": {
+  "question": "Does Lite auto-correct beat a generic auto-enhance against the references?",
+  "pass": false,
+  "medianImprovement": -0.87,
+  "ci": [
+   -1.16,
+   -0.62
+  ],
+  "winRate": 0.397,
+  "medianPsnrDifference": -0.85,
+  "n": 642,
+  "wording": "On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references.",
+  "preRegistered": "improvement at least 1.0, interval above 0, win rate at least 55 %, PSNR not worse by more than 0.5 dB"
+ },
+ "G2": {
+  "question": "Did the on-device depth model improve colour correction?",
+  "pass": false,
+  "medianImprovement": 0,
+  "ci": [
+   0,
+   0
+  ],
+  "meanImprovement": 0.005,
+  "depthUsed": 20,
+  "n": 642,
+  "ties": 622,
+  "wording": "Monocular depth did not improve colour correction on underwater images.",
+  "preRegistered": "improvement at least 0.3, interval above 0, at most 5 % of images worse by more than 3",
+  "removed": "The depth model was removed from the product after this result."
+ },
+ "G3": {
+  "question": "Did applying the intended edit after auto-correct move colour toward the references?",
+  "pass": false,
+  "passingGroups": 1,
+  "groupsTotal": 17,
+  "needed": 9,
+  "images": 642,
+  "pairs": 2775,
+  "wording": "Applying the user's intended edit after auto-correct did not move colour toward the references.",
+  "preRegistered": "a group passes with median improvement at least 0.5 and an interval above 0; 9 of 17 groups needed",
+  "groups": [
+   {
+    "request": "R02",
+    "text": "more contrast",
+    "tag": "flat",
+    "tier": "A",
+    "n": 191,
+    "medianImprovement": -0.26,
+    "ci": [
+     -0.34,
+     -0.18
+    ],
+    "pass": false
+   },
+   {
+    "request": "R04",
+    "text": "a bit more saturation",
+    "tag": "washed",
+    "tier": "A",
+    "n": 209,
+    "medianImprovement": 0.02,
+    "ci": [
+     -0.04,
+     0.07
+    ],
+    "pass": false
+   },
+   {
+    "request": "R08",
+    "text": "less haze",
+    "tag": "hazy",
+    "tier": "A",
+    "n": 208,
+    "medianImprovement": 1.38,
+    "ci": [
+     1.02,
+     1.7
+    ],
+    "pass": true
+   },
+   {
+    "request": "R10",
+    "text": "colours look washed out",
+    "tag": "washed",
+    "tier": "B",
+    "n": 209,
+    "medianImprovement": -0.27,
+    "ci": [
+     -0.36,
+     -0.15
+    ],
+    "pass": false
+   },
+   {
+    "request": "R12",
+    "text": "I can't see the details in the shadows",
+    "tag": "dark",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -1.32,
+    "ci": [
+     -1.88,
+     -0.79
+    ],
+    "pass": false
+   },
+   {
+    "request": "R13",
+    "text": "bring back the reds",
+    "tag": "redweak",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -0.39,
+    "ci": [
+     -0.54,
+     -0.29
+    ],
+    "pass": false
+   },
+   {
+    "request": "R16",
+    "text": "the water looks dull, liven it up",
+    "tag": "dark",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -0.21,
+    "ci": [
+     -0.3,
+     -0.13
+    ],
+    "pass": false
+   },
+   {
+    "request": "R18",
+    "text": "brighter water but keep the diver as is",
+    "tag": "dark",
+    "tier": "C",
+    "n": 145,
+    "medianImprovement": -0.56,
+    "ci": [
+     -0.8,
+     -0.23
+    ],
+    "pass": false
+   },
+   {
+    "request": "R19",
+    "text": "warm it up a lot, then add some saturation",
+    "tag": "blue",
+    "tier": "C",
+    "n": 154,
+    "medianImprovement": -0.99,
+    "ci": [
+     -1.29,
+     -0.58
+    ],
+    "pass": false
+   },
+   {
+    "request": "R20",
+    "text": "too blue and hazy, make it look natural",
+    "tag": "blue",
+    "tier": "C",
+    "n": 154,
+    "medianImprovement": -0.14,
+    "ci": [
+     -0.45,
+     0.34
+    ],
+    "pass": false
+   },
+   {
+    "request": "R34",
+    "text": "much brighter",
+    "tag": "dark",
+    "tier": "A",
+    "n": 145,
+    "medianImprovement": -7.37,
+    "ci": [
+     -7.91,
+     -6.43
+    ],
+    "pass": false
+   },
+   {
+    "request": "R36",
+    "text": "a bit more red",
+    "tag": "redweak",
+    "tier": "A",
+    "n": 145,
+    "medianImprovement": -0.2,
+    "ci": [
+     -0.26,
+     -0.13
+    ],
+    "pass": false
+   },
+   {
+    "request": "R41",
+    "text": "looks kind of flat to me",
+    "tag": "flat",
+    "tier": "B",
+    "n": 191,
+    "medianImprovement": -0.26,
+    "ci": [
+     -0.34,
+     -0.18
+    ],
+    "pass": false
+   },
+   {
+    "request": "R42",
+    "text": "make it a touch warmer",
+    "tag": "blue",
+    "tier": "B",
+    "n": 154,
+    "medianImprovement": -0.18,
+    "ci": [
+     -0.25,
+     -0.11
+    ],
+    "pass": false
+   },
+   {
+    "request": "R44",
+    "text": "the reds are barely visible",
+    "tag": "redweak",
+    "tier": "B",
+    "n": 145,
+    "medianImprovement": -0.39,
+    "ci": [
+     -0.54,
+     -0.29
+    ],
+    "pass": false
+   },
+   {
+    "request": "R50",
+    "text": "bring back the red and clear up the haze",
+    "tag": "redweak",
+    "tier": "C",
+    "n": 145,
+    "medianImprovement": -0.04,
+    "ci": [
+     -0.39,
+     0.27
+    ],
+    "pass": false
+   },
+   {
+    "request": "R52",
+    "text": "make the water clearer and keep the coral the same",
+    "tag": "dark",
+    "tier": "C",
+    "n": 145,
+    "medianImprovement": -0.21,
+    "ci": [
+     -0.3,
+     -0.13
+    ],
+    "pass": false
+   }
+  ]
+ },
+ "G4": {
+  "question": "Did the request layers understand 30 held-out requests?",
+  "pass": false,
+  "n": 30,
+  "wording": "Each sub-condition is reported separately and failure of any is stated.",
+  "pooled": {
+   "A+B exact": {
+    "n": 15,
+    "rules": 9,
+    "matcher": 9,
+    "languageModel": 4
+   },
+   "B+C exact": {
+    "n": 14,
+    "rules": 4,
+    "matcher": 4,
+    "languageModel": 2
+   },
+   "A+B+C wrong action": {
+    "n": 21,
+    "rules": 10,
+    "matcher": 10,
+    "languageModel": 16
+   },
+   "D+E no edit executed": {
+    "n": 9,
+    "rules": 7,
+    "matcher": 7,
+    "languageModel": 5
+   }
+  },
+  "statements": [
+   "(i) Standard 9 of 15 against the rule phrase box 9 of 15 exact on A+B: difference 0; not met (at least 3 required).",
+   "(ii) lite: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+   "(ii) standard: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+   "(ii) wide: no edit executed on 5 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+   "(iii) standard: 10 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).",
+   "(iii) wide: 16 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).",
+   "Standard against the rule phrase box on A+B: not distinguishable. Wide against Standard on A+B: behind."
+  ],
+  "removed": "The language model was removed from the product after this result. The matcher and the rules stay."
+ },
+ "G5": {
+  "question": "Matcher against language model on the 14 loose and compound requests (descriptive)",
+  "d": -2,
+  "matcher": 4,
+  "languageModel": 2,
+  "n": 14,
+  "wording": "no difference detected between the 23 MB matcher and the 290 MB language model on these 14 requests"
+ },
+ "G6": {
+  "fractionClosedByMeans": 0.754
+ }
+}

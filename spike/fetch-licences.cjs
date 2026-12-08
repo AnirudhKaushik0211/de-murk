@@ -1,7 +1,7 @@
 'use strict';
 // M0 item 6: fetch licence texts for the libraries and models (small text files) into spike/licences/ and log URL, bytes, sha256 to logs/downloads.jsonl.
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
-const FLAGDIR = 'C:\\Users\\anikaus\\Desktop\\Vendor Specialist\\Kiro Projects\\.agents\\tasks\\underwater-enhancer';
+const FLAGDIR = process.env.UWE_FLAGDIR || path.join(__dirname, '..', '..', '.agents', 'tasks', 'underwater-enhancer'); // owner's planning folder next to the repository
 const OUT = path.join(__dirname, 'licences'); const LOG = path.join(__dirname, 'logs', 'downloads.jsonl');
 const ORT = '89f8206ba4f1c22c39e0297fb55272e8ce8cd7d0';
 const FILES = [

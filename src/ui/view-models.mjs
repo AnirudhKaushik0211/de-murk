@@ -29,7 +29,8 @@ export async function initModels(app) {
     manifest = await (await fetch(MANIFEST_URL)).json();
   } catch (e) { $('model-total').textContent = 'The list of downloads could not be read. Lite works as before.'; return; }
   manager = createManager({ manifest, modelsUrl: new URL(manifest.modelsBase, APP_URL).href, appUrl: APP_URL.href });
-  probe = await probeWide();
+  // M10: the language model left the product (docs/DECISIONS.md M10-02); the WebGPU probe only runs if a manifest still lists it.
+  probe = manifest.models.some((m) => m.id.startsWith('llm-')) ? await probeWide() : { webgpu: false, f16: false, build: null, reason: 'No language model is offered.' };
   llmEntry = manifest.models.find((m) => m.id === LLM_BUILDS[probe.build || 'f16']) || null;
   if (llmEntry) llmClient = createLlmClient({ modelsUrl: manager.modelsUrl, entry: llmEntry, diagnostics: app.diagnostics, onOff: () => { app.fail(new Error('Not enough memory for the on-device language model on this device. The feature is off for this session.')); emit(); } });
   // rows: the runtimes are not rows, and only the language-model build that fits this device is listed
@@ -38,10 +39,7 @@ export async function initModels(app) {
   const bytesOf = (m) => m.files.reduce((s, f) => s + f.size, 0);
   const rows = new Map();
   // ---------- rows ----------
-  $('wide-status').textContent = !probe.webgpu
-    ? `Language model: not offered. ${probe.reason} Object removal does not need WebGPU.`
-    : `Language model: this device has WebGPU${probe.f16 ? ' with 16-bit shaders, so the 16-bit build is offered' : ' without 16-bit shaders, so the 32-bit build is offered (it was only checked for valid output, not for accuracy)'}.`;
-  for (const m of offered) {
+ for (const m of offered) {
     const ul = $(m.level === 'wide' ? 'model-rows-wide' : 'model-rows');
     const li = document.createElement('li');
     const label = document.createElement('label');
@@ -54,7 +52,6 @@ export async function initModels(app) {
     const lic = document.createElement('p'); lic.textContent = `Licence: ${m.licence}. Source: ${m.source} (revision ${m.revision.slice(0, 10)}), file ${m.variant}, served from this site.`;
     const st = document.createElement('p'); st.className = 'state'; st.textContent = 'Checking...';
     li.append(label, what, cost, lic, st);
-    if (m.id === 'depth') { const n = document.createElement('p'); n.textContent = 'Measured: on 642 held-out benchmark photos the depth path did not improve colour against the reference photos (it was used on 3 % of them). It is kept as an optional, labelled switch.'; li.append(n); }
     ul.append(li);
     rows.set(m.id, { box, st });
     box.addEventListener('change', updateTotal);

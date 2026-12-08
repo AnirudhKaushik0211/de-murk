@@ -1,0 +1,140 @@
+{
+ "when": "2026-12-08T16:22:21.451Z",
+ "checks": [
+  {
+   "name": "build scan clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "server bound to 127.0.0.1",
+   "ok": true,
+   "detail": "http://127.0.0.1:65252"
+  },
+  {
+   "name": "the app shell is stored: one uwe-shell-v<build> cache holding every file of build-manifest.json except vendor/ (and the root URL)",
+   "ok": true,
+   "detail": {
+    "name": "uwe-shell-v54d61eec65cf479a",
+    "files": 60,
+    "needed": 59
+   }
+  },
+  {
+   "name": "service worker controls the page",
+   "ok": true
+  },
+  {
+   "name": "CSP: the shipped meta equals src/csp.mjs; script-src is self and wasm-unsafe-eval only",
+   "ok": true,
+   "detail": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'"
+  },
+  {
+   "name": "CSP: a fetch to https://example.com/ is blocked by the page policy and reported (negative test)",
+   "ok": true,
+   "detail": {
+    "foreignFetch": "blocked",
+    "viol": 1
+   }
+  },
+  {
+   "name": "the product name in the header is the constant De-murk, and the page title carries it",
+   "ok": true
+  },
+  {
+   "name": "axe-core (loaded and corrected): zero serious or critical violations",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "axe-core (change report open): zero serious or critical violations",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "axe-core (models panel): zero serious or critical violations",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "axe-core (results page): zero serious or critical violations",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "results page: G1 to G5 are stated with the pre-registered wordings and counts",
+   "ok": true,
+   "detail": {
+    "g1": "Not met. On UIEB, underwater-specific correction was not better than a generic auto-enhance against the references. Lite against the generic auto-enhance: media",
+    "g4rows": [
+     "A+B exact (n = 15)9 of 159 of 154 of 15",
+     "B+C exact (n = 14)4 of 144 of 142 of 14",
+     "A+B+C wrong action (n = 21)10 of 2110 of 2116 of 21",
+     "D+E no edit executed (n = 9)7 of 97 of 95 of 9"
+    ]
+   }
+  },
+  {
+   "name": "results page: no accuracy or AI-superiority claim",
+   "ok": true
+  },
+  {
+   "name": "results page at 375 px: no horizontal scroll",
+   "ok": true
+  },
+  {
+   "name": "no third-party network request by the editor or the results page (only the deliberate negative test went to example.com, and it was blocked)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "service worker and worker lockdown blocked nothing on a normal page load",
+   "ok": true,
+   "detail": {
+    "blocked": [],
+    "violations": []
+   }
+  },
+  {
+   "name": "the server is stopped (a request from Node fails)",
+   "ok": true
+  },
+  {
+   "name": "AC-01 offline: with the server stopped the page loads from the service worker cache",
+   "ok": true
+  },
+  {
+   "name": "AC-01 offline: Auto-correct runs",
+   "ok": true
+  },
+  {
+   "name": "AC-01 offline: export writes a JPEG file",
+   "ok": true,
+   "detail": "synthetic-reef-corrected.jpg"
+  },
+  {
+   "name": "offline: the results page loads from the cache with its numbers",
+   "ok": true
+  },
+  {
+   "name": "offline: the first-visit worker still controls the page",
+   "ok": true
+  },
+  {
+   "name": "the same origin answers again after the restart (the cache is keyed by the build, not the process)",
+   "ok": true
+  }
+ ],
+ "device": {
+  "browser": "Edg/158.0.4370.61",
+  "os": "Windows_NT 10.0.26200",
+  "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+  "logicalCores": 14
+ },
+ "axe": {
+  "loaded and corrected": [],
+  "change report open": [],
+  "models panel": [],
+  "results page": []
+ }
+}
