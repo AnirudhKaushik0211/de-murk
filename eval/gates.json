@@ -6,9 +6,9 @@
   "decisions": [
     { "id": "HO-1", "kind": "images", "runnable": true, "gates": ["G1", "G6", "G7"], "arms": ["A0", "A1", "A2", "A3", "A9"], "split": "heldout", "owner": "core", "note": "M7. Lite versus baselines." },
     { "id": "HO-2", "kind": "images", "runnable": true, "gates": ["G2"], "arms": ["A3", "A4"], "reads": { "decision": "HO-1", "arms": ["A3"] }, "split": "heldout", "owner": "A4", "note": "M8. Reads the A3 rows (and the A3 challenge rows) from the HO-1 record; only A4 is computed. Made runnable in M8; the G2 conditions are unchanged." },
-    { "id": "HO-3a", "kind": "images", "runnable": false, "runner": "eval/run-gold.mjs", "gates": ["G3"], "arms": ["A3", "A5"], "reads": { "decision": "HO-1", "arms": ["A3"] }, "split": "heldout", "owner": "request", "note": "M9. Reads the A3 rows from the HO-1 record; only A5 is computed (eval/run-gold.mjs, one row per image and applicable request)." },
-    { "id": "HO-3b", "kind": "parse", "runnable": false, "runner": "eval/run-parse.mjs", "gates": ["G4"], "split": "heldout", "owner": "request", "note": "M9. Parse run with every level installed." },
-    { "id": "HO-3c", "kind": "parse", "runnable": false, "runner": "eval/run-parse.mjs", "gates": ["G5"], "split": "heldout", "owner": "request", "note": "M9. Parse run with every level installed." }
+    { "id": "HO-3a", "kind": "images", "runnable": true, "runner": "eval/run-gold.mjs", "gates": ["G3"], "arms": ["A3", "A5"], "reads": { "decision": "HO-1", "arms": ["A3"] }, "split": "heldout", "owner": "request", "note": "M9. Reads the A3 rows from the HO-1 record; only A5 is computed (eval/run-gold.mjs, one row per image and applicable request). Made runnable in M9 after the request keys were frozen; G3 unchanged." },
+    { "id": "HO-3b", "kind": "parse", "runnable": true, "runner": "eval/run-parse.mjs", "gates": ["G4"], "split": "heldout", "owner": "request", "note": "M9. Parse run with every level installed. Made runnable in M9 after the request keys were frozen (TUNING-PROTOCOL Amendment A3); G4 and G5 unchanged." },
+    { "id": "HO-3c", "kind": "parse", "runnable": true, "runner": "eval/run-parse.mjs", "gates": ["G5"], "split": "heldout", "owner": "request", "note": "M9. Parse run with every level installed. Made runnable in M9 after the request keys were frozen (TUNING-PROTOCOL Amendment A3); G4 and G5 unchanged." }
   ],
   "gates": [
     {
