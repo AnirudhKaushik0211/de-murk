@@ -41,9 +41,14 @@ if (models) {
       if (m.base === 'app') continue;
       for (const f of m.files) for (const p of (f.parts || [{ path: f.path, size: f.size }])) {
         n++;
-        const r = await fetch(models + p.path, { method: 'HEAD', credentials: 'omit' });
-        const len = Number(r.headers.get('content-length'));
-        if (r.status !== 200 || (len && len !== p.size)) { bad++; console.log(`  missing or wrong size: ${p.path} (status ${r.status}, ${len})`); }
+        // Full GET, counting the decoded bytes received: GitHub Pages gzips responses, so Content-Length is the compressed size and must not be trusted.
+        let status = 0, got = 0;
+        try {
+          const r = await get(models + p.path);
+          status = r.status;
+          if (r.body) for await (const c of r.body) got += c.length;
+        } catch (e) { status = 0; }
+        if (status !== 200 || got !== p.size) { bad++; console.log(`  missing or wrong size: ${p.path} (status ${status}, ${got} bytes received, expected ${p.size})`); }
       }
     }
     check(`all ${n} model files or parts are served anonymously with the manifest size`, bad === 0, bad ? `${bad} failed` : '');
