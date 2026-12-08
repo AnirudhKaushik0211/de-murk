@@ -4,6 +4,10 @@ import { PRODUCT_NAME, TAGLINE, TEXT, valueText } from './strings.mjs';
 import { PARAMS, identityState, setParam, getParam, isIdentity } from '../core/schema.mjs';
 import { History } from './state.mjs';
 import { describeEstimate } from '../pipeline/analyse.mjs';
+import { initMasks } from './view-masks.mjs';
+import { initReport } from './view-report.mjs';
+import { initSet } from './view-set.mjs';
+import { initPhrase } from './view-phrase.mjs';
 
 const $ = (id) => document.getElementById(id);
 const GROUPS = { cast: 'Colour cast', light: 'Light', colour: 'Colour' };
@@ -49,6 +53,7 @@ function call(type, payload, transfer = [], onProgress) {
   return new Promise((resolve, reject) => {
     const id = nextId++;
     pending.set(id, { resolve, reject, onProgress });
+    if (!worker) startWorker(); // the set panel can be used before any photo is opened
     worker.postMessage({ id, type, payload }, transfer);
   });
 }
@@ -63,6 +68,26 @@ let busy = false;
 const canvas = $('preview');
 const ctx = canvas.getContext('2d');
 
+// What the view modules (masks, report, looks and sets, phrase box) can use. They never touch the history or the worker directly.
+const listeners = { loaded: [], state: [], draw: [] };
+const app = {
+  $, call, diagnostics,
+  say: (m) => say(m), fail: (e) => fail(e), clearError: () => clearError(),
+  get history() { return history; },
+  get hasImage() { return hadImage; },
+  get orig() { return orig; },
+  get canvas() { return canvas; },
+  on(ev, fn) { listeners[ev].push(fn); },
+  emit(ev, arg) { for (const fn of listeners[ev]) fn(arg); },
+  prepare: async () => {},
+  // One complete edit: one history entry, sliders and preview follow.
+  setState(next) { history.set(next); syncControls(); updateButtons(); requestRender(performance.now()); },
+  requestRender: () => requestRender(performance.now()),
+  redraw: () => draw(),
+  undo: () => undo(), redo: () => redo(),
+  autoCorrectState: async () => (await call('autocorrect', {})).state,
+  openSetPhoto: (index, name, state) => openBuffer(null, name, { type: 'setOpenFile', payload: { index } }, state),
+};
 function say(msg) { $('status').textContent = msg; }
 function fail(e) {
   $('error').textContent = e && e.message ? e.message : 'Something went wrong. Your original is untouched.';
@@ -138,6 +163,7 @@ function updateButtons() {
   $('undo').disabled = !hadImage || !history.canUndo;
   $('redo').disabled = !hadImage || !history.canRedo;
   $('reset').disabled = !hadImage || isIdentity(history.state);
+  app.emit('state');
 }
 
 // ---------- drawing ----------
@@ -173,6 +199,7 @@ function draw() {
     if (x < w) paintEdited(x, w, h);
     label = `split view, original on the left and edited on the right, divider at ${$('split').value} percent`;
   }
+  app.emit('draw', ctx);
   canvas.setAttribute('aria-label', `Preview of ${orig.name}, ${orig.full.width} by ${orig.full.height} pixels, showing the ${label}.`);
 }
 
@@ -203,6 +230,7 @@ async function pump() {
       if (isIdentity(state)) {
         edited = new ImageData(new Uint8ClampedArray(orig.imageData.data), orig.imageData.width, orig.imageData.height);
       } else {
+        await app.prepare(state);
         const r = await call('render', { state, drag });
         edited = new ImageData(new Uint8ClampedArray(r.buffer), r.width, r.height);
         renderTimes.push({ ms: r.ms, drag, width: r.width, height: r.height });
@@ -216,17 +244,18 @@ async function pump() {
 }
 
 // ---------- loading ----------
-async function openBuffer(buffer, name) {
+async function openBuffer(buffer, name, via = null, initialState = null) {
   clearError();
   say('Opening the photo...');
   const t0 = performance.now();
   try {
     if (!worker) startWorker();
-    const r = await call('load', { buffer, name }, [buffer]);
+    const r = via ? await call(via.type, via.payload) : await call('load', { buffer, name }, [buffer]);
     const px = new ImageData(new Uint8ClampedArray(r.buffer), r.proxyWidth, r.proxyHeight);
     orig = { width: r.proxyWidth, height: r.proxyHeight, name, full: { width: r.width, height: r.height }, imageData: px };
     edited = new ImageData(new Uint8ClampedArray(px.data), px.width, px.height);
     history = new History(identityState());
+    if (initialState) history.set(initialState);
     hadImage = true;
     syncControls();
     setControlsEnabled(true);
@@ -234,6 +263,8 @@ async function openBuffer(buffer, name) {
     document.querySelector('input[name="view"][value="edited"]').checked = true;
     draw();
     showEstimate(r.estimate);
+    if (initialState) requestRender(t0);
+    app.emit('loaded', { width: r.proxyWidth, height: r.proxyHeight, name });
     performance.measure('uwe-load', { start: t0, end: performance.now() });
     const mp = ((r.width * r.height) / 1e6).toFixed(1);
     say(`Opened ${name}, ${r.width} by ${r.height} pixels (${mp} megapixels).${r.hadAlpha ? ' Transparent areas were filled with white.' : ''} Decode ${Math.round(r.decodeMs)} ms, analysis ${Math.round(r.analyseMs)} ms.`);
@@ -302,6 +333,7 @@ async function exportPhoto(ev) {
   $('export').disabled = true;
   try {
     say('Exporting the full-size photo: 0 percent.');
+    await app.prepare(history.state);
     const r = await call('export', { state: history.state, format, quality }, [], (done, total) => {
       if (done === total || done % 4 === 0) say(`Exporting the full-size photo: ${Math.round((done / total) * 100)} percent.`);
     });
@@ -383,4 +415,8 @@ if ('serviceWorker' in navigator) {
     .catch(() => { diagnostics.serviceWorker = 'failed'; });
 }
 
+initMasks(app);
+initReport(app);
+initSet(app);
+initPhrase(app);
 say('Ready. Open a photo to begin.');

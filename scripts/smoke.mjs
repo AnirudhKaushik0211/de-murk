@@ -1,7 +1,7 @@
 // Browser verification (design 18.3 and 18.4), headless Edge (or Chrome through EDGE_PATH) over CDP. No test framework.
 //   node scripts/smoke.mjs [--no-24mp]
 // Builds dist/, serves it on 127.0.0.1 with the test fixtures, and checks: zero off-origin requests, negative network tests, keyboard-only operation,
-// EXIF stripping, NFR-01 timings, and the LITE wording. Screenshots go to docs/screenshots/, results to docs/verification/batch1-smoke-<edge|chrome>.json.
+// EXIF stripping, NFR-01 timings, and the LITE wording. Screenshots go to docs/screenshots/, results to docs/verification/batch2-smoke-<edge|chrome>.json.
 //   flags: --no-24mp, --chrome (use Google Chrome instead of Edge), --no-shots
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,6 +12,7 @@ import { build } from './build.mjs';
 import { createServer } from './serve.mjs';
 import { makeScene, underwater, makeLarge } from './lib/synth.mjs';
 import { encodePng } from './lib/png.mjs';
+import { runM456, makeM456Images } from './smoke-m456.mjs';
 
 const require = createRequire(import.meta.url);
 const { openEdge } = require('./lib/browser.cjs');
@@ -73,7 +74,7 @@ async function main() {
   const ev = (s, ms) => d.evaluate(s, ms);
   const until = async (expr, ms = 30000, step = 100) => { const r = await d.waitFor(async () => { const v = await ev(expr); return v || null; }, ms, step); return r; };
   const key = async (k, { ctrl = false, shift = false } = {}) => {
-    const map = { Tab: [9, 'Tab', ''], Enter: [13, 'Enter', '\r'], ' ': [32, 'Space', ' '], ArrowRight: [39, 'ArrowRight', ''], ArrowLeft: [37, 'ArrowLeft', ''], z: [90, 'KeyZ', ''], y: [89, 'KeyY', ''] };
+    const map = { Tab: [9, 'Tab', ''], Enter: [13, 'Enter', '\r'], ' ': [32, 'Space', ' '], ArrowRight: [39, 'ArrowRight', ''], ArrowLeft: [37, 'ArrowLeft', ''], ArrowDown: [40, 'ArrowDown', ''], ArrowUp: [38, 'ArrowUp', ''], Escape: [27, 'Escape', ''], z: [90, 'KeyZ', ''], y: [89, 'KeyY', ''] };
     const [vk, code, text] = map[k];
     const base = { key: k, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers: (ctrl ? 2 : 0) | (shift ? 8 : 0) };
     await d.send('Input.dispatchKeyEvent', ctrl ? { type: 'rawKeyDown', ...base } : { type: 'keyDown', ...base, text: text || undefined });
@@ -82,6 +83,15 @@ async function main() {
   };
   const waitFile = async (pred, ms = 15000) => { const end = Date.now() + ms; while (Date.now() < end) { if (fs.readdirSync(DL).some((f) => !f.endsWith('.crdownload') && pred(f))) return true; await sleep(200); } return false; };
   const active = () => ev('document.activeElement && document.activeElement.id');
+  const type = async (t) => { await d.send('Input.insertText', { text: t }); await sleep(40); };
+  // Screenshot of the union of some elements (page coordinates), for the panels of M4 to M6.
+  const shotEls = async (name, ids) => {
+    if (process.argv.includes('--no-shots')) return name;
+    const r = await ev(`(() => { const rs = ${JSON.stringify(ids)}.map((i) => document.getElementById(i).getBoundingClientRect()); const x = Math.max(0, Math.min(...rs.map((q) => q.left)) + scrollX - 8); const y = Math.max(0, Math.min(...rs.map((q) => q.top)) + scrollY - 8); const x2 = Math.max(...rs.map((q) => q.right)) + scrollX + 8; const y2 = Math.max(...rs.map((q) => q.bottom)) + scrollY + 8; return { x, y, width: x2 - x, height: y2 - y, scale: 1 }; })()`);
+    const res = await d.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: r }, 60000);
+    fs.writeFileSync(path.join(SHOTS, name), Buffer.from(res.data, 'base64'));
+    return name;
+  };
   const tabTo = async (id, max = 150) => { for (let i = 1; i <= max; i++) { await key('Tab'); if ((await active()) === id) return i; } return -1; };
   const reloadNormal = async () => { await d.goto(origin + '/'); }; // a normal navigation, so the service worker stays in control (Page.reload with ignoreCache bypasses it)
   const shot = async (name) => { if (process.argv.includes('--no-shots')) return name; const buf = await d.screenshot({ captureBeyondViewport: true }); fs.writeFileSync(path.join(SHOTS, name), buf); return name; };
@@ -243,6 +253,41 @@ async function main() {
   const exportRequests = d.requests.filter((u) => !u.startsWith(origin + '/'));
   check('(a) still zero off-origin requests after the keyboard and export session', exportRequests.length === 0, exportRequests);
 
+  // ---------- M4 to M6: masks, region edits, change report, reference match, looks, sets, phrase box ----------
+  const imgs = makeM456Images(TMP);
+  d.requests.length = 0; d.responses.length = 0;
+  const m456env = { d, ev, until, key, tabTo, check, info, shotEls, sleep, type, origin, DL, TMP, reloadNormal, ready, waitFile, imgs };
+  await d.setViewport(1400, 1000);
+  out.m456 = await runM456({ ...m456env, assert: true, tag: '1400' });
+  const m456Foreign = d.requests.filter((u) => !u.startsWith(origin + '/'));
+  check('(a) M4 to M6 session: zero requests outside the page origin (masks, report, reference, look, set, phrase box)', m456Foreign.length === 0, m456Foreign.length ? m456Foreign : `${d.requests.length} requests, all same-origin`);
+  const m456Diag = JSON.parse(await ev('JSON.stringify(window.uweDiagnostics)'));
+  check('(a) M4 to M6 session: service worker blocked nothing, no CSP violations, no lockdown blocks', m456Diag.blocked.length === 0 && m456Diag.violations.length === 0, `blocked=${m456Diag.blocked.length} violations=${m456Diag.violations.length}`);
+  await d.setViewport(375, 812);
+  await runM456({ ...m456env, assert: false, tag: '375' });
+  check('375 px layout (M4 to M6 panels open) has no horizontal scroll', await ev('document.documentElement.scrollWidth <= window.innerWidth'));
+  await d.setViewport(1400, 1000);
+  // export with a region edit, from a JPEG that carries EXIF canaries: the region renders at full size and the metadata is still stripped
+  fs.rmSync(path.join(DL, 'exif-input-corrected.jpg'), { force: true });
+  await reloadNormal();
+  await ready();
+  await d.setFiles('#file', [exifPath]);
+  await until("document.getElementById('status').textContent.startsWith('Opened')");
+  await ev("document.getElementById('mask-new').click()");
+  await ev("document.getElementById('tool-ellipse-add').click()");
+  await ev("document.getElementById('shape-start').click()");
+  await key('Enter');
+  await ev("document.getElementById('f-new-saturation').value = '0.8'; document.getElementById('f-new-exposure').value = '0.6'");
+  await ev("document.getElementById('region-add').click()");
+  await sleep(500);
+  await ev("document.getElementById('export').click()");
+  await until("document.getElementById('status').textContent.startsWith('Exported')", 60000);
+  await waitFile((f) => f === 'exif-input-corrected.jpg');
+  const regionJpg = fs.readFileSync(path.join(DL, 'exif-input-corrected.jpg'));
+  const rsz = jpegSize(regionJpg);
+  check('(c) export with a region edit: full size, still no EXIF, GPS, XMP or ICC canary bytes', rsz && rsz.width === 1200 && rsz.height === 800 && !hasBytes(regionJpg, 'Exif\0\0') && !hasBytes(regionJpg, 'CANARY') && !hasBytes(regionJpg, 'ns.adobe.com'), { size: rsz, bytes: regionJpg.length, regions: await ev("document.querySelectorAll('#region-list > li').length") });
+  check('(a) still zero off-origin requests after the region export', d.requests.filter((u) => !u.startsWith(origin + '/')).length === 0);
+
   // ---------- (d) NFR-01 timing on 12 MP and 24 MP synthetic images ----------
   const c12 = { beta: [0.38, 0.07, 0.04], B: [0.02, 0.22, 0.36], z0: 2.2, gz: 1.0, gx: 0.3 };
   const p12 = path.join(TMP, 'synth-12mp.png');
@@ -309,7 +354,7 @@ async function main() {
   }
   fs.rmSync(p12, { force: true });
 
-  fs.writeFileSync(path.join(VERIFY, `batch1-smoke-${tag}.json`), JSON.stringify(out, null, 1));
+  fs.writeFileSync(path.join(VERIFY, `batch2-smoke-${tag}.json`), JSON.stringify(out, null, 1));
   const failed = results.filter((r) => !r.ok);
   console.log(`\n${results.length - failed.length} of ${results.length} browser checks passed`);
   await d.close();

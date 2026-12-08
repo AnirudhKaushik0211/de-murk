@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #f4f8fa;
   --panel: #ffffff;
   --ink: #12222b;
@@ -44,23 +44,25 @@ h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
   padding-bottom: 2rem;
 }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.75rem 1rem; min-width: 0; }
+.col { display: contents; min-width: 0; }
+.area-actions { order: 1; }
+.area-stage { order: 2; }
+.area-phrase { order: 3; }
+.area-sliders { order: 4; }
+.area-masks { order: 5; }
+.area-report { order: 6; }
+.area-set { order: 7; }
+.area-estimate { order: 8; }
+.area-export { order: 9; }
+.area-about { order: 10; }
+.layout { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 62rem) {
-  .layout {
-    grid-template-columns: 24rem minmax(0, 1fr);
-    grid-template-areas:
-      "actions stage"
-      "sliders stage"
-      "estimate stage"
-      "export stage"
-      "about stage";
-    align-items: start;
-  }
-  .area-actions { grid-area: actions; }
-  .area-stage { grid-area: stage; position: sticky; top: 0.5rem; }
-  .area-sliders { grid-area: sliders; }
-  .area-estimate { grid-area: estimate; }
-  .area-export { grid-area: export; }
-  .area-about { grid-area: about; }
+  .layout { grid-template-columns: 24rem minmax(0, 1fr); align-items: start; }
+  .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-content: start; min-width: 0; }
+  .col-left { grid-column: 1; }
+  .col-right { grid-column: 2; }
+  .area-stage { position: sticky; top: 0.5rem; z-index: 0; }
+  .col-right > .panel:not(.area-stage) { position: relative; z-index: 1; }
 }
 
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
@@ -110,3 +112,33 @@ details summary { cursor: pointer; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* M4 to M6: phrase box, masks, regions, report, looks and sets */
+.phrase-input { flex: 1 1 12rem; min-width: 0; min-height: 2.5rem; border: 1px solid var(--muted); border-radius: 0.3rem; padding: 0.2rem 0.5rem; font: inherit; background: #fff; color: var(--ink); }
+.plan-view ul, .chips { margin: 0.3rem 0; padding-left: 1.2rem; }
+.plan-view .refused { color: var(--error-ink); background: var(--error-bg); border-radius: 0.3rem; padding: 0.3rem 0.5rem; }
+.plan-view .done { margin: 0.2rem 0; font-weight: 600; }
+.clarify { margin: 0.3rem 0; }
+.chips { list-style: none; padding: 0; }
+.chips li { border: 2px dashed var(--accent); border-radius: 0.4rem; padding: 0.4rem 0.6rem; margin: 0.4rem 0; background: #eef6f9; }
+.chips .row { margin: 0.3rem 0 0; }
+h3 { font-size: 1rem; margin: 0.9rem 0 0.3rem; }
+label.inline { display: inline-flex; gap: 0.3rem; align-items: center; }
+fieldset.group label { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.8rem; }
+.region-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.4rem 0.8rem; }
+.region-fields label { display: block; font-weight: 500; }
+.region-fields input { width: 100%; }
+.region-list { padding-left: 1.4rem; }
+.region-list li { margin: 0.5rem 0; padding: 0.4rem; border: 1px solid var(--line); border-radius: 0.4rem; }
+.hists { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.5rem; }
+.hists figure { margin: 0; }
+.hists figcaption { font-weight: 600; }
+.hists canvas { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.generated { font-weight: 600; background: #e6f3ec; border: 1px solid #2c7a4b; border-radius: 0.3rem; padding: 0.4rem 0.6rem; }
+.strip { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.4rem 0; }
+.strip li { width: 9.5rem; font-size: 0.8125rem; border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.3rem; background: #fff; overflow-wrap: anywhere; }
+.strip canvas { width: 100%; height: auto; display: block; background: #dfe8ec; }
+.badge { display: inline-block; font-weight: 700; border: 2px solid var(--error-ink); color: var(--error-ink); border-radius: 0.25rem; padding: 0 0.3rem; }
+#set-scatter { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+table.estimate td, table.estimate th { overflow-wrap: anywhere; }
+table.estimate thead th { font-weight: 700; width: auto; }
