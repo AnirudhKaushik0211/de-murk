@@ -24,9 +24,9 @@ export function limitRegions(plan, { regions = false, maskLabels = [] } = {}) {
   }
   return { ...plan, ops, unsupported };
 }
-// opts: { generate (required), fallback: async (text) => result of the same shape, or null; regions, maskLabels }
+// opts: { generate (required), fallback: async (text) => result of the same shape, or null; regions, maskLabels; variant (dev comparison of prompt variants only) }
 // Returns { ok, plan, suggestions, notes, trace } like lang/rules.parseRequest. trace: { via: 'llm'|'fallback', attempts, raw, errors, llmPlan, fallbackFrom }.
-export async function llmRequest(text, { generate, fallback = null, regions = false, maskLabels = [] } = {}) {
+export async function llmRequest(text, { generate, fallback = null, regions = false, maskLabels = [], variant = undefined } = {}) {
   const raw = typeof text === 'string' ? text : '';
   if (!raw.trim()) return { ok: false, code: 'E_EMPTY', message: 'Type a request, for example "less green".' };
   if (raw.length > MAX_INPUT_CHARS) return { ok: false, code: 'E_TOO_LONG', message: `Requests can be at most ${MAX_INPUT_CHARS} characters.` };
@@ -37,7 +37,7 @@ export async function llmRequest(text, { generate, fallback = null, regions = fa
   for (let attempt = 0; attempt < 2; attempt++) {
     trace.attempts++;
     let out = '';
-    try { out = String(await generate(buildMessages(clean, errors))); } catch (e) { trace.raw.push(`[error] ${String(e && e.message || e).slice(0, 120)}`); trace.errors.push([{ path: '$', message: 'the model did not answer' }]); break; }
+    try { out = String(await generate(buildMessages(clean, errors, variant))); } catch (e) { trace.raw.push(`[error] ${String(e && e.message || e).slice(0, 120)}`); trace.errors.push([{ path: '$', message: 'the model did not answer' }]); break; }
     trace.raw.push(out.slice(0, 600));
     const obj = extractJson(out);
     const v = obj === null ? { ok: false, errors: [{ path: '$', rule: 'json', message: 'no JSON object found' }] } : validateEditPlan(obj);
