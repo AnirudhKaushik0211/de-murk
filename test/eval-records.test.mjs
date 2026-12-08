@@ -27,7 +27,8 @@ test('every record header names the exact frozen parameters it used, and a held-
     const h = readHeader(r.file);
     assert.ok(h.paramsFrozenSha256, r.name);
     if (h.paramsFrozen) assert.equal(sha256(canonical(h.paramsFrozen)), h.paramsFrozenSha256, r.name);
-    if (r.split === 'heldout') { assert.ok(h.paramsFrozen && h.gatesSha256 && h.splitSha256 && h.codeCommit, r.name); assert.equal(h.codeDirty, false, 'held-out run on a clean tree'); }
+    // image records name the image split; parse records (M9) name the request set, which carries its own dev/held-out assignment
+    if (r.split === 'heldout') { assert.ok(h.paramsFrozen && h.gatesSha256 && h.codeCommit && (r.kind === 'images' ? h.splitSha256 : h.requestsSha256), r.name); assert.equal(h.codeDirty, false, 'held-out run on a clean tree'); }
   }
 });
 test('a held-out record contains only held-out identifiers (and the 60 challenging ones as a separate set), never a dev identifier', () => {
@@ -40,7 +41,14 @@ test('a held-out record contains only held-out identifiers (and the 60 challengi
       else if (r.split === 'heldout') assert.ok(held.has(row.id) && !dev.has(row.id), `${r.name} ${row.id}`);
       else assert.ok(dev.has(row.id), `${r.name} ${row.id}`);
     }
-    if (r.split === 'heldout') assert.equal(rows.filter((x) => !x.set).length, held.size, 'every held-out image appears exactly once');
+    if (r.split !== 'heldout') continue;
+    if (/^A5/.test(readHeader(r.file).arm || '')) {
+      // M9 gold-arm record (HO-3a): one row per image and applicable request, so each pair appears exactly once and only listed requests appear
+      const reqs = new Set(readHeader(r.file).requests);
+      const pairs = rows.map((x) => `${x.id}|${x.request}`);
+      assert.equal(new Set(pairs).size, pairs.length, 'every image and request pair appears exactly once');
+      assert.ok(rows.every((x) => reqs.has(x.request)), 'only the registered requests appear');
+    } else assert.equal(rows.filter((x) => !x.set).length, held.size, 'every held-out image appears exactly once');
   }
 });
 test('records contain numbers and identifiers only (no pixel data, no file paths)', () => {

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T10:52:26.382Z",
+ "when": "2026-12-08T15:05:09.627Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,7 +9,7 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:62551"
+   "detail": "http://127.0.0.1:63602"
   },
   {
    "name": "service worker controls the page after one reload",
@@ -50,7 +50,7 @@
   {
    "name": "(a) zero requests outside the page origin during the LITE session",
    "ok": true,
-   "detail": "88 requests, all same-origin"
+   "detail": "106 requests, all same-origin"
   },
   {
    "name": "(a) no failed same-origin requests",
@@ -184,7 +184,7 @@
   {
    "name": "JPEG with EXIF opens",
    "ok": true,
-   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 23 ms, analysis 105 ms."
+   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 11 ms, analysis 39 ms."
   },
   {
    "name": "(b) keyboard: Tab then Space on Auto-correct runs it",
@@ -197,7 +197,7 @@
    "detail": {
     "before": 0.3,
     "after": 0.35,
-    "tabs": 37
+    "tabs": 38
    }
   },
   {
@@ -285,7 +285,7 @@
   {
    "name": "(M4) keyboard: Tab reaches \"New empty mask\" from the top of the page",
    "ok": true,
-   "detail": "59 Tab presses"
+   "detail": "62 Tab presses"
   },
   {
    "name": "(M4) keyboard: Enter creates the mask named in the Name field",
@@ -627,7 +627,7 @@
   {
    "name": "(M5) a set photo opens in the editor with the look applied (undoable)",
    "ok": true,
-   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 4 ms, analysis 63 ms."
+   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 4 ms, analysis 44 ms."
   },
   {
    "name": "(M6) the phrase box and new panels never say \"AI\", \"chat\", \"model\" or \"language layer\"",
@@ -642,7 +642,7 @@
   {
    "name": "(a) M4 to M6 session: zero requests outside the page origin (masks, report, reference, look, set, phrase box)",
    "ok": true,
-   "detail": "87 requests, all same-origin"
+   "detail": "105 requests, all same-origin"
   },
   {
    "name": "(a) M4 to M6 session: service worker blocked nothing, no CSP violations, no lockdown blocks",
@@ -673,11 +673,11 @@
    "name": "(d) AC-34 / NFR-01: Auto-correct on a 12 MP image (open + analyse + correct + paint) under 5 s",
    "ok": true,
    "detail": {
-    "openMs": 774,
-    "decodeMs": 262,
-    "analyseMs": 370,
-    "clickToPaintMs": 341,
-    "endToEndMs": 1115,
+    "openMs": 2758,
+    "decodeMs": 2287,
+    "analyseMs": 351,
+    "clickToPaintMs": 331,
+    "endToEndMs": 3090,
     "limitMs": 5000
    }
   },
@@ -686,25 +686,25 @@
    "ok": true,
    "detail": {
     "n": 100,
-    "p50": 90.3,
-    "p95": 124.9,
-    "max": 215.5,
-    "workerMsP50": 59.2,
-    "workerMsP95": 76.1,
+    "p50": 23.5,
+    "p95": 62.9,
+    "max": 117.6,
+    "workerMsP50": 30.6,
+    "workerMsP95": 48.4,
     "size": "666 x 500"
    }
   },
   {
-   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 309.8 ms, limit 150 ms, over",
+   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 181.5 ms, limit 150 ms, over",
    "ok": true,
    "info": true,
    "detail": {
     "n": 100,
-    "p50": 232.5,
-    "p95": 309.8,
-    "max": 503.1,
-    "workerMsP50": 231.8,
-    "workerMsP95": 318.7,
+    "p50": 120.5,
+    "p95": 181.5,
+    "max": 192.1,
+    "workerMsP50": 119.7,
+    "workerMsP95": 180.3,
     "size": "1333 x 1000"
    }
   },
@@ -715,9 +715,9 @@
     "width": 4000,
     "height": 3000,
     "bytes": 1857855,
-    "renderMs": 3291,
-    "encodeMs": 447.4000000357628,
-    "totalMs": 3744.5
+    "renderMs": 927.5,
+    "encodeMs": 188.80000001192093,
+    "totalMs": 1118.699999988079
    }
   },
   {
@@ -736,16 +736,16 @@
     "width": 6000,
     "height": 4000,
     "bytes": 3437178,
-    "renderMs": 10097.799999952316,
-    "encodeMs": 2078.5,
-    "totalMs": 12185.800000011921,
+    "renderMs": 1982.800000011921,
+    "encodeMs": 460.19999998807907,
+    "totalMs": 2445.800000011921,
     "limitMs": 20000,
     "open": {
      "width": 6000,
      "height": 4000,
-     "decodeMs": 558.5,
-     "analyseMs": 522.3000000119209,
-     "totalMs": 1276.199999988079
+     "decodeMs": 1725.800000011921,
+     "analyseMs": 206.79999995231628,
+     "totalMs": 2025.5
     }
    }
   },
@@ -756,31 +756,31 @@
  ],
  "timings": {
   "autoCorrect12MP": {
-   "openMs": 774,
-   "decodeMs": 262,
-   "analyseMs": 370,
-   "clickToPaintMs": 341,
-   "endToEndMs": 1115,
+   "openMs": 2758,
+   "decodeMs": 2287,
+   "analyseMs": 351,
+   "clickToPaintMs": 331,
+   "endToEndMs": 3090,
    "limitMs": 5000
   },
   "sliderDrag100": {
    "limitMs": 150,
    "dragPreview": {
     "n": 100,
-    "p50": 90.3,
-    "p95": 124.9,
-    "max": 215.5,
-    "workerMsP50": 59.2,
-    "workerMsP95": 76.1,
+    "p50": 23.5,
+    "p95": 62.9,
+    "max": 117.6,
+    "workerMsP50": 30.6,
+    "workerMsP95": 48.4,
     "size": "666 x 500"
    },
    "fullPreview": {
     "n": 100,
-    "p50": 232.5,
-    "p95": 309.8,
-    "max": 503.1,
-    "workerMsP50": 231.8,
-    "workerMsP95": 318.7,
+    "p50": 120.5,
+    "p95": 181.5,
+    "max": 192.1,
+    "workerMsP50": 119.7,
+    "workerMsP95": 180.3,
     "size": "1333 x 1000"
    }
   },
@@ -788,9 +788,9 @@
    "width": 4000,
    "height": 3000,
    "bytes": 1857855,
-   "renderMs": 3291,
-   "encodeMs": 447.4000000357628,
-   "totalMs": 3744.5
+   "renderMs": 927.5,
+   "encodeMs": 188.80000001192093,
+   "totalMs": 1118.699999988079
   },
   "longTasksMainThread": {
    "count": 0,
@@ -801,16 +801,16 @@
    "width": 6000,
    "height": 4000,
    "bytes": 3437178,
-   "renderMs": 10097.799999952316,
-   "encodeMs": 2078.5,
-   "totalMs": 12185.800000011921,
+   "renderMs": 1982.800000011921,
+   "encodeMs": 460.19999998807907,
+   "totalMs": 2445.800000011921,
    "limitMs": 20000,
    "open": {
     "width": 6000,
     "height": 4000,
-    "decodeMs": 558.5,
-    "analyseMs": 522.3000000119209,
-    "totalMs": 1276.199999988079
+    "decodeMs": 1725.800000011921,
+    "analyseMs": 206.79999995231628,
+    "totalMs": 2025.5
    }
   }
  },
@@ -822,8 +822,8 @@
   "memoryGB": 31
  },
  "network": {
-  "requests": 88,
-  "distinctPaths": 36
+  "requests": 106,
+  "distinctPaths": 44
  },
  "m456": {
   "waterCoverage": 67,
