@@ -18,6 +18,7 @@ export function initStandard(app) {
     textMasksForWater: () => S.regionsOn() && $('use-text-masks').checked,
   };
   app.standard = S;
+  S.refresh = () => showControls();
   function showControls() {
     $('matcher-row').hidden = !(m && m.has('matcher'));
     $('depth-row').hidden = !(m && m.has('depth'));

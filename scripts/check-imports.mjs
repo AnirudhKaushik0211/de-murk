@@ -95,8 +95,8 @@ export function checkImports(srcRoot) {
       const tr = rel(target);
       const tparts = tr.split('/');
       if (tparts[0] === '..') {
-        // ai/ may load the vendored runtime (vendor/, pinned and hashed in vendor/MANIFEST.json) by relative path; nothing else may leave src
-        if (area === 'ai' && tparts[1] === 'vendor') continue;
+        // ai/ and generative/ may load the vendored runtime (vendor/, pinned and hashed in vendor/MANIFEST.json) by relative path; nothing else may leave src
+        if ((area === 'ai' || area === 'generative') && tparts[1] === 'vendor') continue;
         violations.push({ file: r, rule: 'outside-src', message: `'${imp.spec}' leaves src` }); continue;
       }
       const tarea = tparts.length > 1 ? tparts[0] : null;

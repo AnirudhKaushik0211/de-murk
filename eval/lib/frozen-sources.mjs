@@ -17,6 +17,7 @@ import { UCIQE_COEFFS } from '../metrics/uciqe.mjs';
 import { UIQM_COEFFS, BLOCK, PLIP_GAMMA } from '../metrics/uiqm.mjs';
 import { DEPTH_TRANSFORM } from '../../src/pipeline/depth.mjs';
 import { MATCHER_GRID, MATCHER_THRESHOLDS } from '../../src/lang/matcher.mjs';
+import { SYSTEM_PROMPT, FEW_SHOT, PLAN_JSON_SCHEMA, LLM_SAMPLING, LLM_PROMPT_VERSION } from '../../src/lang/llm-prompt.mjs';
 import crypto from 'node:crypto';
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => fs.readFileSync(path.join(REPO_ROOT, rel));
@@ -26,6 +27,13 @@ export const RULE_FILES = ['src/lang/lexicon.mjs', 'src/lang/rules.mjs', 'src/la
 // A4: the depth input tensor, the transform and the depth-aided render step. request: the matcher code and its shipped exemplar copy.
 export const DEPTH_FILES = ['src/ai/preprocess.mjs', 'src/pipeline/depth.mjs', 'eval/lib/depth-node.mjs'];
 export const MATCHER_FILES = ['src/lang/matcher.mjs', 'src/lang/exemplars.json'];
+// request (M9): the language-model prompt, decision code and client. The weight files are hashed through the manifest (sizes and SHA-256 of all 12 files).
+export const LLM_FILES = ['src/lang/llm-prompt.mjs', 'src/lang/llm-plan.mjs', 'src/ai/llm-client.mjs'];
+function llmFilesSha() {
+  const man = JSON.parse(read('src/models/manifest.json'));
+  const m = man.models.find((x) => x.id === 'llm-f16');
+  return m ? sha256(m.files.map((f) => `${f.path} ${f.size} ${f.sha256}`).join('\n')) : null;
+}
 const modelSha = (repo, file) => { const p = path.join(REPO_ROOT, 'models', ...repo.split('/'), ...file.split('/')); return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex') : null; };
 export function buildFrozen() {
   const keys = {};
@@ -64,7 +72,14 @@ export function buildFrozen() {
   put('request', 'exemplars.sha256', sha256(read('eval/exemplars.json')));
   put('request', 'matcher', { ...MATCHER_THRESHOLDS, grid: MATCHER_GRID, model: { repo: 'Xenova/all-MiniLM-L6-v2', file: 'onnx/model_quantized.onnx', sha256: modelSha('Xenova/all-MiniLM-L6-v2', 'onnx/model_quantized.onnx') } });
   put('request', 'matcher.source_sha256', hashOfFiles(MATCHER_FILES));
-  put('request', 'llm', { model: null, prompt_sha256: null, schema_sha256: null, sampling: null });
+  // M9: the Wide language model (arm A8 and the Wide level of HO-3b and HO-3c). Results apply to the f16 build only (eval-plan 4, A8).
+  put('request', 'llm', {
+    model: { repo: 'mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC', build: 'q4f16_1', runtime: '@mlc-ai/web-llm 0.2.89 (WebGPU, headless Edge)', files_sha256: llmFilesSha() },
+    prompt_sha256: sha256(JSON.stringify({ system: SYSTEM_PROMPT, fewShot: FEW_SHOT, version: LLM_PROMPT_VERSION })),
+    schema_sha256: sha256(JSON.stringify(PLAN_JSON_SCHEMA)),
+    sampling: { ...LLM_SAMPLING, constrained: 'json_object with PLAN_JSON_SCHEMA', retries: 1, fallback: 'Standard matcher if installed, else the rules (design 11.3)' },
+  });
+  put('request', 'llm.source_sha256', hashOfFiles(LLM_FILES));
   return { v: 1, note: 'Frozen parameters of eval-plan sections 3 and 7. Every key has an owner (core, A4 or request); core keys are locked by HO-1, A4 keys by HO-2, request keys by the first of HO-3a/b/c. null means "not defined yet; set by the owner decision before its run".', keys };
 }
 export function frozenText(f = buildFrozen()) { return JSON.stringify({ v: f.v, note: f.note, keys: Object.fromEntries(Object.keys(f.keys).sort().map((k) => [k, f.keys[k]])) }, null, 1) + '\n'; }

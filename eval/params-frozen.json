@@ -512,11 +512,27 @@
   "request.llm": {
    "owner": "request",
    "value": {
-    "model": null,
-    "prompt_sha256": null,
-    "schema_sha256": null,
-    "sampling": null
+    "model": {
+     "repo": "mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+     "build": "q4f16_1",
+     "runtime": "@mlc-ai/web-llm 0.2.89 (WebGPU, headless Edge)",
+     "files_sha256": "d29241266fc8532265b4944ef5f04227c7fb8485cd93a82e7f400f7ab73dfaa6"
+    },
+    "prompt_sha256": "a64167e3164fc3237cb5e4f117db8557d43feab427c34cc16f02a254a2aa2a53",
+    "schema_sha256": "dd6d467c4957b694195a2c203b5a80da69e5b1bb8f52aaf594e455f3fbf4166c",
+    "sampling": {
+     "temperature": 0,
+     "max_tokens": 256,
+     "seed": 1,
+     "constrained": "json_object with PLAN_JSON_SCHEMA",
+     "retries": 1,
+     "fallback": "Standard matcher if installed, else the rules (design 11.3)"
+    }
    }
+  },
+  "request.llm.source_sha256": {
+   "owner": "request",
+   "value": "f4cf0b79b3bb0b3d8464cdf50aa63a0d3ce6368ecf4bb263e2067ca3f8028f46"
   },
   "request.matcher": {
    "owner": "request",
@@ -558,7 +574,7 @@
   },
   "request.rules.source_sha256": {
    "owner": "request",
-   "value": "4677c28398ffe23cc78a9e2918a31715223f65a74f3903c6541e2491da65ddca"
+   "value": "1b31a863e58741ca72f18451a4f5d5483b6ea2b457db92f05ef1607c5aac6917"
   },
   "request.water_mask": {
    "owner": "request",

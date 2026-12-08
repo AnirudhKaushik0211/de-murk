@@ -156,3 +156,10 @@ dialog { max-width: min(36rem, 94vw); border: 2px solid var(--accent); border-ra
 dialog::backdrop { background: rgba(18, 34, 43, 0.45); }
 #depth-row, #subject-row { margin-top: 0.5rem; }
 #subject-name { min-height: 2.25rem; border: 1px solid var(--muted); border-radius: 0.3rem; padding: 0.2rem 0.4rem; font: inherit; }
+
+/* M9: Wide level, generative mode (visually distinct: hatched border and banner, design 5 step 6, AC-23) */
+.area-generative { order: 5; }
+.area-generative:not([hidden]) { border: 3px solid transparent; border-image: repeating-linear-gradient(45deg, var(--accent) 0 8px, transparent 8px 16px) 3; }
+.gen-body { margin-top: 0.5rem; }
+.gen-banner { font-weight: 700; background: var(--error-bg); color: var(--error-ink); padding: 0.3rem 0.5rem; border-radius: 0.3rem; }
+.wide-note { font-weight: 600; }

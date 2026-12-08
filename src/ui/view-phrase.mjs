@@ -10,7 +10,8 @@ export function initPhrase(app) {
   const $ = app.$;
   let heldPlan = null; // a plan that is waiting for the user's answer to a question
   const chips = []; // {phrase, ops, maskId, li}
-  $('phrase-note').textContent = 'Matches simple phrases with fixed rules, for example "less green", "a bit more contrast" or "brighter water". Other wording is not understood, and nothing can be removed or added to the photo.';
+  app.phraseNoteLite = 'Matches simple phrases with fixed rules, for example "less green", "a bit more contrast" or "brighter water". Other wording is not understood, and nothing can be removed or added to the photo.';
+  $('phrase-note').textContent = app.phraseNoteLite;
   function enable() {
     for (const id of ['phrase', 'phrase-apply']) $(id).disabled = !app.hasImage;
     for (const b of document.querySelectorAll('.example')) b.disabled = !app.hasImage;
@@ -23,7 +24,7 @@ export function initPhrase(app) {
     if (res) {
       for (const a of res.applied) line(host, `Applied: ${a}`, 'done');
       for (const n of res.notes) line(host, n);
-      for (const c of res.commands) line(host, `Done: ${({ undo: 'undid the last change', redo: 'redid the change', show_original: 'showing the original', match_reference_prompt: 'choose a reference photo in the Reference match section' })[c.intent] || c.intent}`, 'done');
+      for (const c of res.commands) line(host, `Done: ${({ undo: 'undid the last change', redo: 'redid the change', show_original: 'showing the original', match_reference_prompt: 'choose a reference photo in the Reference match section', propose_removal: 'opened the generative mode; nothing is changed until you confirm a fill' })[c.intent] || c.intent}`, 'done');
       for (const c of res.chips) line(host, `Waiting for your choice: ${c.text}`);
     }
     if (parsed) {
@@ -99,7 +100,7 @@ export function initPhrase(app) {
     try {
       const needsAuto = plan.ops.some((o) => o.intent === 'auto_correct');
       const autoState = needsAuto ? await app.autoCorrectState() : null;
-      const res = applyPlan(app.history.state, plan, { autoState });
+      const res = applyPlan(app.history.state, plan, { autoState, removal: !!(app.generative && app.generative.available()) });
       if (res.invalid) { app.fail(new Error('That request could not be applied.')); return; }
       if (res.changed) app.setState(res.state);
       for (const c of res.commands) {
@@ -107,6 +108,7 @@ export function initPhrase(app) {
         else if (c.intent === 'redo') app.redo();
         else if (c.intent === 'show_original') { document.querySelector('input[name="view"][value="original"]').checked = true; app.redraw(); }
         else if (c.intent === 'match_reference_prompt') $('ref-file').focus();
+        else if (c.intent === 'propose_removal' && app.generative) await app.generative.open(text); // opens the separate generative mode; nothing is changed
       }
       for (const c of res.chips) {
         const std = app.standard;
@@ -135,8 +137,9 @@ export function initPhrase(app) {
     $('clarify').textContent = '';
     const ctx = { maskLabels: app.masks ? app.masks.labels() : [] };
     let r = null;
-    if (app.standard && app.standard.matcherOn()) { $('plan-view').textContent = 'Matching the wording on this device...'; r = await app.standard.match(text, ctx); }
-    const via = r ? 'matcher' : 'rules';
+    if (app.wide && app.wide.llmOn()) { $('plan-view').textContent = 'Reading the request with the language model on this device...'; r = await app.wide.parse(text, ctx); }
+    if (!r && app.standard && app.standard.matcherOn()) { $('plan-view').textContent = 'Matching the wording on this device...'; r = await app.standard.match(text, ctx); }
+    const via = r ? (r.trace && r.trace.via && !Array.isArray(r.trace) ? 'language-model' : 'matcher') : 'rules';
     if (!r) r = parseRequest(text, ctx);
     app.diagnostics.lastPhrase = { text, via, plan: r.ok ? r.plan : null };
     if (!r.ok) {

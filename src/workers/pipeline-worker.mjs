@@ -1,4 +1,4 @@
-﻿import './lockdown.mjs';
+import './lockdown.mjs';
 // Pipeline worker (design 6.1): decode, analyse, render previews, tiled export, masks, change report, looks and sets. All pixel work happens here,
 // off the main thread.
 // Protocol: request {id, type, payload}; response {id, ok:true, result} or {id, ok:false, error:{code, message, recoverable}}; progress {id, type:'progress', done, total}.
@@ -13,6 +13,7 @@ import { validateEditState, validateLook, cloneState } from '../core/schema.mjs'
 import { estimateWaterMask } from '../pipeline/masks.mjs';
 import { computeReport } from '../pipeline/report.mjs';
 import { createLook, targetFromResult, fitLook, setConsistency } from '../pipeline/looks.mjs';
+import { maskBounds, planWindow, windowImage, windowMask, blendWindow, provenanceAt, MAX_MASK_FRACTION } from '../pipeline/inpaint-geom.mjs';
 export const PREVIEW_SIDE = 1600;
 export const DRAG_SIDE = 800; // smaller preview used while a slider is being dragged (design 6.3 mitigation)
 export const SET_SIDE = 800; // photos of a set are analysed at this size; the encoded file is kept so a photo can be opened in the editor
@@ -21,7 +22,7 @@ const THUMB_SIDE = 160;
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
 const MAX_PIXELS = 64e6;
 const MAX_SIDE = 16384;
-let current = null; // {name, full, proxy, drag, analysis}
+let current = null; // {name, full, proxy, drag, analysis, gen?: {orig (the photo as opened), map (Uint8 W*H, 1 = generated), regions}}
 const masks = new Map(); // id -> {w, h, data, version}: copies of the page's masks, used for region renders
 let setItems = []; // {name, buffer, proxy, analysis}
 function sniff(bytes) {
@@ -137,8 +138,50 @@ function report({ state, name, maskIds }) {
   const p1 = renderImage(c.proxy, state, c.analysis, null, masks);
   const ms = (maskIds || []).map(({ id, label }) => { const m = masks.get(id); return m ? { label, data: m.data, w: m.w, h: m.h } : null; }).filter(Boolean);
   const t0 = performance.now();
-  const rep = computeReport({ p0: c.proxy, p1, provenance: p1.provenance, state, estimate: c.analysis.estimate, depth: c.analysis.depth || null, masks: ms, name: name || c.name, fullWidth: c.full.width, fullHeight: c.full.height });
+  const rep = computeReport({ p0: c.proxy, p1, provenance: genProvenance(c, p1), generated: c.gen ? c.gen.regions : [], state, estimate: c.analysis.estimate, depth: c.analysis.depth || null, masks: ms, name: name || c.name, fullWidth: c.full.width, fullHeight: c.full.height });
   return { result: { report: rep, ms: performance.now() - t0 } };
+}
+// ---- generative fill (M9, FR-41, design 10): the page asks for a square and its mask, the object-removal worker fills it, the page sends the answer back ----
+function genProvenance(c, p1) { return c.gen ? provenanceAt(c.gen.map, c.full.width, c.full.height, p1.width, p1.height) : p1.provenance; }
+function genState() {
+  const c = need();
+  if (!c.gen) return { generatedFraction: 0, regions: [] };
+  let n = 0;
+  for (let i = 0; i < c.gen.map.length; i++) n += c.gen.map[i];
+  return { generatedFraction: n / c.gen.map.length, regions: c.gen.regions };
+}
+function genPrepare({ maskId }) {
+  const c = need();
+  const m = masks.get(maskId);
+  if (!m) throw new UweError('E_MASK', 'The mask is not known to the worker.');
+  const b = maskBounds(m.data, m.w, m.h);
+  if (!b) throw new UweError('E_MASK_EMPTY', 'The mask is empty. Mark the object you want removed first.', true);
+  if (b.count / (m.w * m.h) > MAX_MASK_FRACTION) throw new UweError('E_MASK_TOO_LARGE', 'The marked area is more than a quarter of the photo. Mark a smaller area.', true);
+  const sx = c.full.width / m.w, sy = c.full.height / m.h;
+  const win = planWindow({ x0: Math.floor(b.x0 * sx), y0: Math.floor(b.y0 * sy), x1: Math.ceil(b.x1 * sx), y1: Math.ceil(b.y1 * sy) }, c.full.width, c.full.height);
+  const rgb = windowImage(c.full, win);
+  const mask = windowMask(m.data, m.w, m.h, c.full.width, c.full.height, win);
+  return { result: { win, rgb, mask, coverage: b.count / (m.w * m.h) }, transfer: [rgb.buffer, mask.buffer] };
+}
+function genApply({ maskId, win, rgb, mask }) {
+  const c = need();
+  if (!(rgb && rgb.length === 512 * 512 * 3 && mask && mask.length === 512 * 512)) throw new UweError('E_GENERATIVE', 'The fill has the wrong size.');
+  const W = c.full.width, H = c.full.height;
+  if (!c.gen) c.gen = { orig: { width: W, height: H, data: new Uint8ClampedArray(c.full.data) }, map: new Uint8Array(W * H), regions: [] };
+  const r = blendWindow(c.full, win, rgb, mask, c.gen.map);
+  c.gen.regions.push({ x: win.x, y: win.y, width: win.s, height: win.s, areaPercent: (r.newlyGenerated / (W * H)) * 100 });
+  c.proxy = downscale(c.full, PREVIEW_SIDE);
+  c.drag = downscale(c.proxy, DRAG_SIDE);
+  const st = genState();
+  const copy = c.proxy.data.slice();
+  const prov = provenanceAt(c.gen.map, W, H, c.proxy.width, c.proxy.height);
+  return { result: { ...st, changed: r.changed, newlyGenerated: r.newlyGenerated, proxyWidth: c.proxy.width, proxyHeight: c.proxy.height, buffer: copy.buffer, provenance: prov.buffer }, transfer: [copy.buffer, prov.buffer] };
+}
+function genReset() {
+  const c = need();
+  if (c.gen) { c.full = c.gen.orig; c.proxy = downscale(c.full, PREVIEW_SIDE); c.drag = downscale(c.proxy, DRAG_SIDE); c.gen = null; }
+  const copy = c.proxy.data.slice();
+  return { result: { generatedFraction: 0, regions: [], proxyWidth: c.proxy.width, proxyHeight: c.proxy.height, buffer: copy.buffer }, transfer: [copy.buffer] };
 }
 // ---- depth (M8, FR-33): the page sends the depth map the on-device model produced; the fit and the transmission maps are computed here with fixed arithmetic ----
 function setDepth({ width, height, buffer }) {
@@ -228,7 +271,7 @@ function setOpenFile({ index }) {
   if (!it) throw new UweError('E_STATE', 'That photo is not in the set.');
   return load({ buffer: it.buffer.slice(0), name: it.name });
 }
-const handlers = { setDepth, clearDepth, load, render, autocorrect, export: exportImage, release, setMask, dropMask, estimateWater, report, matchReference, lookFromImage, fitCurrent, setAdd, setClear, setApply, setOpenFile };
+const handlers = { genPrepare, genApply, genReset, genState: () => ({ result: genState() }), setDepth, clearDepth, load, render, autocorrect, export: exportImage, release, setMask, dropMask, estimateWater, report, matchReference, lookFromImage, fitCurrent, setAdd, setClear, setApply, setOpenFile };
 self.onmessage = async (ev) => {
   const { id, type, payload } = ev.data || {};
   const h = handlers[type];

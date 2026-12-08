@@ -10,6 +10,8 @@ import { initSet } from './view-set.mjs';
 import { initPhrase } from './view-phrase.mjs';
 import { initModels } from './view-models.mjs';
 import { initStandard } from './view-standard.mjs';
+import { initWide } from './view-wide.mjs';
+import { initGenerative } from './view-generative.mjs';
 
 const $ = (id) => document.getElementById(id);
 const GROUPS = { cast: 'Colour cast', light: 'Light', colour: 'Colour' };
@@ -65,6 +67,7 @@ let history = new History(identityState());
 let orig = null; // {width, height, name, full:{width,height}, imageData}
 let edited = null; // ImageData of the current edited preview
 let hadImage = false;
+let generated = null; // {fraction, regions, provenance (Uint8, preview size), width, height, version} while the photo holds generated pixels (M9)
 let busy = false;
 
 const canvas = $('preview');
@@ -88,6 +91,15 @@ const app = {
   redraw: () => draw(),
   undo: () => undo(), redo: () => redo(),
   autoCorrectState: async () => (await call('autocorrect', {})).state,
+  // M9 generative mode: the pipeline worker now holds a source with generated pixels. img: {width, height, buffer}; gen: {fraction, regions, provenance} or null to go back to the photo as opened.
+  get generated() { return generated; },
+  get generatedFraction() { return generated ? generated.fraction : 0; },
+  get holding() { return holding; },
+  setWorking(img, gen) {
+    orig.working = gen ? new ImageData(new Uint8ClampedArray(img.buffer), img.width, img.height) : null;
+    generated = gen ? { ...gen, width: img.width, height: img.height, version: (generated ? generated.version : 0) + 1 } : null;
+    requestRender(performance.now());
+  },
   openSetPhoto: (index, name, state) => openBuffer(null, name, { type: 'setOpenFile', payload: { index } }, state),
 };
 function say(msg) { $('status').textContent = msg; }
@@ -230,7 +242,8 @@ async function pump() {
       const drag = renderDrag;
       const state = history.state;
       if (isIdentity(state)) {
-        edited = new ImageData(new Uint8ClampedArray(orig.imageData.data), orig.imageData.width, orig.imageData.height);
+        const src = orig.working || orig.imageData; // the generative mode (Wide) replaces the working source; "original" stays the photo as opened
+        edited = new ImageData(new Uint8ClampedArray(src.data), src.width, src.height);
       } else {
         await app.prepare(state);
         const r = await call('render', { state, drag });
@@ -254,7 +267,8 @@ async function openBuffer(buffer, name, via = null, initialState = null) {
     if (!worker) startWorker();
     const r = via ? await call(via.type, via.payload) : await call('load', { buffer, name }, [buffer]);
     const px = new ImageData(new Uint8ClampedArray(r.buffer), r.proxyWidth, r.proxyHeight);
-    orig = { width: r.proxyWidth, height: r.proxyHeight, name, full: { width: r.width, height: r.height }, imageData: px };
+    orig = { width: r.proxyWidth, height: r.proxyHeight, name, full: { width: r.width, height: r.height }, imageData: px, working: null };
+    generated = null;
     edited = new ImageData(new Uint8ClampedArray(px.data), px.width, px.height);
     history = new History(identityState());
     if (initialState) history.set(initialState);
@@ -344,7 +358,7 @@ async function exportPhoto(ev) {
     const a = document.createElement('a');
     const url = URL.createObjectURL(blob);
     a.href = url;
-    a.download = `${base}-corrected.${format === 'png' ? 'png' : 'jpg'}`;
+    a.download = `${base}-corrected${generated ? '-generative' : ''}.${format === 'png' ? 'png' : 'jpg'}`; // AC-23: generated pixels are named in the file name
     document.body.append(a);
     a.click();
     a.remove();
@@ -424,4 +438,7 @@ initPhrase(app);
 // M8: optional Standard downloads. Nothing is requested from the models folder until the user consents in the Models panel.
 initModels(app).catch(() => {});
 initStandard(app);
+// M9: Wide. The language model for the phrase box and the generative object-removal mode; both appear only when their download is installed.
+initWide(app);
+initGenerative(app);
 say('Ready. Open a photo to begin.');

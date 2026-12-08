@@ -38,14 +38,17 @@ export function createManager(opts) {
   const baseOf = new Map();
   for (const m of manifest.models) for (const f of m.files) baseOf.set(f, m.base === 'app' ? appUrl : modelsUrl);
   const urlOf = (file) => new URL(file.path, baseOf.get(file) || modelsUrl).href;
+  // M9: a WebLLM file is stored straight into the Cache Storage name WebLLM reads (file.cache, one of manifest.cacheNames), under the URL WebLLM asks for, so the
+  // library finds it and never downloads it again (it fetches with Cache.add only on a miss). Every other file goes to manifest.cacheName.
+  const cacheOf = (file) => file.cache || manifest.cacheName;
   // the selected ids plus what they need (the runtime), in manifest order
   const expand = (ids) => { const want = new Set(ids); for (const id of ids) for (const n of (byId.get(id) && byId.get(id).needs) || []) want.add(n); return manifest.models.filter((m) => want.has(m.id)).map((m) => m.id); };
   const chunkBytes = manifest.chunkBytes;
   const state = { rangeSupported: null };
   const partKey = (file, i) => `${new URL('uwe-part/', modelsUrl).href}${encodeURIComponent(file.path)}/${i}`;
   async function fileInstalled(file) {
-    if (!(await cs().has(manifest.cacheName))) return false; // never create the cache just by looking
-    const cache = await cs().open(manifest.cacheName);
+    if (!(await cs().has(cacheOf(file)))) return false; // never create the cache just by looking
+    const cache = await cs().open(cacheOf(file));
     const hit = await cache.match(urlOf(file));
     if (!hit) return false;
     return hit.headers.get('x-uwe-sha256') === file.sha256 && Number(hit.headers.get('content-length')) === file.size;
@@ -217,7 +220,7 @@ export function createManager(opts) {
       await dropParts(file, segs.length);
       throw new UweError('E_INTEGRITY', 'A downloaded file failed its final check. Nothing was installed. Choose Download to try again.', false);
     }
-    const cache = await cs().open(manifest.cacheName);
+    const cache = await cs().open(cacheOf(file));
     await cache.put(urlOf(file), new Response(buf, { status: 200, headers: { 'content-type': contentType(file.path), 'content-length': String(file.size), 'x-uwe-sha256': file.sha256 } }));
     await dropParts(file, segs.length);
     ctx.onFileDone(file);

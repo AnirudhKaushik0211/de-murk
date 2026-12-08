@@ -38,6 +38,7 @@ const REGION_LABEL = { exposure: 'exposure', contrast: 'contrast', saturation: '
 const signedStr = (x, d = 2) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`;
 // Returns { state, changed, applied: [text], chips: [{phrase, ops: {opName: delta}, text}], commands: [{intent}], notes: [text] }.
 // ctx.autoState: the Auto-correct state, needed when the plan contains auto_correct (the caller gets it from the worker).
+// ctx.removal: the generative mode is installed (Wide); propose_removal then becomes a command that opens that mode and applies nothing.
 // Global operations are applied now. Region operations are returned as chips: each becomes a regions[] entry only after the user accepts its mask (design 11.4).
 export function applyPlan(state, plan, ctx = {}) {
   const v = validateEditPlan(plan);
@@ -62,7 +63,7 @@ export function applyPlan(state, plan, ctx = {}) {
         if (!ctx.autoState) { notes.push('Auto-correct needs an open photo.'); continue; }
         cur = cloneState(ctx.autoState); applied.push('Auto-correct: sliders set from the photo');
       } else if (op.intent === 'reset_all') { cur = identityState(); applied.push('Reset all: every adjustment returned to its default'); }
-      else if (op.intent === 'propose_removal') notes.push('cannot do that in Lite: removing objects is not available at this level.');
+      else if (op.intent === 'propose_removal') { if (ctx.removal) commands.push({ intent: op.intent }); else notes.push('cannot do that in Lite: removing objects is not available at this level.'); }
       else commands.push({ intent: op.intent });
       continue;
     }

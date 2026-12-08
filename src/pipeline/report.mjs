@@ -1,4 +1,4 @@
-﻿// Change report (design 19, FR-16, AC-11): what an edit did, measured on the analysis proxy and written in plain language.
+// Change report (design 19, FR-16, AC-11): what an edit did, measured on the analysis proxy and written in plain language.
 // Inputs are the original proxy P0, the edited proxy P1 (same size), the provenance map, the EditState, optional masks and the water-colour estimate.
 // Every number is computed here from pixels; the sentences are templates keyed by parameter. Nothing in this module changes pixels.
 import { SRGB_TO_LINEAR, linearToLab, ciede2000, hueDegrees } from '../core/colour.mjs';
@@ -145,8 +145,13 @@ export function parameterSentences(state, est, depth = null) {
   }
   return out;
 }
+// Statement used when the generative mode (Wide) made pixels: names every generated region with its area. generated: [{x, y, width, height, areaPercent}] in full-size pixels.
+export function generatedStatement(generated) {
+  const list = generated.map((g, i) => `region ${i + 1} (${g.width} by ${g.height} pixels at ${g.x}, ${g.y}; ${g.areaPercent.toFixed(1)} % of the photo)`).join('; ');
+  return `Some pixels were created by the object-removal model (generative mode), not taken from the photo: ${list || 'see the regions below'}. Every other pixel is the original pixel with colour and brightness adjusted by the parameters above. Generated pixels are plausible, not true, and are unsuitable for evidence or scientific use.`;
+}
 // Builds the report object (plain JSON-safe data).
-export function computeReport({ p0, p1, provenance = null, state, estimate = null, depth = null, masks = [], name = '', fullWidth = 0, fullHeight = 0 }) {
+export function computeReport({ p0, p1, provenance = null, state, estimate = null, depth = null, masks = [], name = '', fullWidth = 0, fullHeight = 0, generated = [] }) {
   const h0 = histograms(p0);
   const h1 = histograms(p1);
   const gen = provenance && provenance.length ? provenance.reduce((s, v) => s + (v ? 1 : 0), 0) / provenance.length : 0;
@@ -160,7 +165,7 @@ export function computeReport({ p0, p1, provenance = null, state, estimate = nul
     clipping: { before: h0.clip, after: h1.clip },
     colourDifference: diff,
     parameters: sentences,
-    provenance: { generatedFraction: gen, statement: gen === 0 ? FAITHFUL_TEXT : 'Some pixels were generated; see the region list.' },
+    provenance: { generatedFraction: gen, regions: generated, statement: gen === 0 ? FAITHFUL_TEXT : generatedStatement(generated) },
     structure: { ssim: structureSsim(p0, p1), note: 'Structure preserved (indicator, not a guarantee)' },
     estimate: estimate ? describeEstimate(estimate).summary : null,
     limits: ACCURACY_LIMITS,

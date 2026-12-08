@@ -50,6 +50,7 @@
       <button type="button" class="secondary example" data-phrase="brighter water" disabled>brighter water</button>
       <button type="button" class="secondary example" data-phrase="remove the boat" disabled>remove the boat</button>
     </div>
+    <div class="row" id="llm-row" hidden><label class="inline"><input id="use-llm" type="checkbox" checked> Read longer requests (Wide language model)</label></div>
     <div class="row" id="matcher-row" hidden><label class="inline"><input id="use-matcher" type="checkbox" checked> Understand loose wording (Standard matcher)</label></div>
     <div id="plan-view" class="plan-view" aria-live="polite"></div>
     <div id="clarify" class="clarify"></div>
@@ -80,6 +81,16 @@
       <h3>Standard: small on-device AI models (optional)</h3>
       <p class="small">Each part is a separate download. The models run in this browser tab on the processor. They only suggest: a model picks an edit from the fixed list, proposes a mask or estimates distance, and the fixed filters make every pixel change. Measured results so far: the depth model did not improve colour on the benchmark (see the notes under each part).</p>
       <ul id="model-rows" class="model-rows"></ul>
+    </div>
+
+    <div class="card" id="card-wide">
+      <h3>Wide: a language model and object removal (optional, large)</h3>
+      <p class="small">Two more separate downloads. The language model reads longer or looser requests and still only picks edits from the same fixed list. Object removal is a generative mode: it makes up new pixels, which are marked on the preview and in the report. Both run in this browser tab. The language model needs WebGPU.</p>
+      <p id="wide-status" class="small" aria-live="polite"></p>
+      <ul id="model-rows-wide" class="model-rows"></ul>
+    </div>
+    <div class="card" id="card-download">
+      <h3>Download</h3>
       <p id="model-total" class="small" aria-live="polite"></p>
       <div class="row">
         <button id="model-download" type="button" disabled>Download 0 MB</button>
@@ -88,10 +99,6 @@
       </div>
       <p id="model-progress" class="small" aria-live="polite"></p>
       <p id="model-data-note" class="muted small"></p>
-    </div>
-    <div class="card" id="card-wide">
-      <h3>Wide (not in this version)</h3>
-      <p class="small">A larger on-device language model and an object-removal mode are planned for a later version. Nothing is offered for download here.</p>
     </div>
     <dialog id="consent-dialog" aria-labelledby="consent-title">
       <h3 id="consent-title">Download</h3>
@@ -202,6 +209,33 @@
     <h3>Region edits in this photo</h3>
     <p class="muted small">Region edits are applied in this order, on top of the whole-photo result.</p>
     <ol id="region-list" class="region-list"></ol>
+  </section>
+  <section id="generative-panel" class="panel area-generative" aria-labelledby="h-generative" hidden>
+    <h2 id="h-generative">Object removal (generative mode)</h2>
+    <p class="small">Removing an object makes up new pixels where it was. They are plausible, not true, and are not suitable for evidence or scientific use. The generated area is hatched on the preview and listed in the change report, the exported file name ends in -generative, and Show original brings the photo back as it was opened. The model comes from Places2-trained LaMa; its training data allows non-commercial research and education use only.</p>
+    <div class="row"><button id="gen-enter" type="button" disabled>Open generative mode</button></div>
+    <div id="gen-body" class="gen-body" hidden>
+      <p class="gen-banner" role="note">Generative mode: new pixels are created.</p>
+      <div class="row">
+        <label for="gen-mask">Area to remove (a mask from Regions and masks)</label>
+        <select id="gen-mask" disabled></select>
+      </div>
+      <div class="row">
+        <button id="gen-run" type="button" disabled>Remove and fill...</button>
+        <button id="gen-cancel" type="button" class="secondary" hidden>Cancel</button>
+        <button id="gen-reset" type="button" class="secondary" disabled>Undo all generated fills</button>
+        <button id="gen-exit" type="button" class="secondary">Back to deterministic mode</button>
+      </div>
+      <p id="gen-info" class="small" aria-live="polite"></p>
+    </div>
+    <dialog id="gen-dialog" aria-labelledby="gen-dialog-title">
+      <h3 id="gen-dialog-title">Create new pixels?</h3>
+      <p id="gen-dialog-text" class="small"></p>
+      <div class="row">
+        <button id="gen-ok" type="button">Remove and fill</button>
+        <button id="gen-no" type="button" class="secondary">Cancel</button>
+      </div>
+    </dialog>
   </section>
   <section id="report-panel" class="panel area-report" aria-labelledby="h-report">
     <h2 id="h-report">Change report</h2>

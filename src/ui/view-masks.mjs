@@ -23,6 +23,18 @@ export function initMasks(app) {
   app.masks = {
     labels: () => (store ? store.list().map((m) => m.label) : []),
     byLabel: (l) => (store ? store.byLabel(l) : null),
+    // M9: the generative mode lists the masks and sends one to the worker (a mask there is the area to fill)
+    list: () => (store ? store.list().map((m) => ({ id: m.id, label: m.label, source: m.source })) : []),
+    get: (id) => (store ? store.get(id) : null),
+    selectedId: () => selectedId,
+    async sync(id) {
+      const m = store && store.get(id);
+      if (!m) throw new UweError('E_STATE', 'That mask is gone.');
+      const copy = m.data.slice();
+      await app.call('setMask', { id: m.id, w: m.w, h: m.h, version: m.version, buffer: copy.buffer }, [copy.buffer]);
+      synced.set(m.id, m.version);
+      return m;
+    },
     select(id) { selectedId = id; refresh(); app.redraw(); },
     async ensureWater() {
       const have = store && store.byLabel('water');
