@@ -6,16 +6,16 @@ The result is a **public static site**. There is no login, no server and no secr
 
 ## 1. Blocking items (do not publish until each is done)
 
-- [ ] **BLOCKING: read and decide on the Places2 / LaMa weight licence terms.** The object-removal weights (`Carve/LaMa-ONNX`, `lama_fp32.onnx`, 208.0 MB) are the LaMa model trained on the Places2 dataset. LaMa's code and weights are released under Apache-2.0, but the training data's terms of use say the data may be used only for non-commercial research and educational purposes and must not be distributed. Whether publishing the trained weights on a public site is compatible with that is **your decision, and this repository does not record that you accepted anything.** Sources to read:
+- [x] **BLOCKING: read and decide on the Places2 / LaMa weight licence terms.** The object-removal weights (`Carve/LaMa-ONNX`, `lama_fp32.onnx`, 208.0 MB) are the LaMa model trained on the Places2 dataset. LaMa's code and weights are released under Apache-2.0, but the training data's terms of use say the data may be used only for non-commercial research and educational purposes and must not be distributed. Whether publishing the trained weights on a public site is compatible with that is **your decision, and this repository does not record that you accepted anything.** Sources to read:
   - Places2 terms of use: http://places2.csail.mit.edu/download.html (archived copy: https://web.archive.org/web/2019/http://places2.csail.mit.edu/download.html; the quoted terms are in `docs/SPIKE-REPORT.md` section 8)
   - LaMa code and licence: https://github.com/advimman/lama (file `LICENSE`)
   - The ONNX conversion that the site would host: https://huggingface.co/Carve/LaMa-ONNX
   - The original weights: https://huggingface.co/smartywu/big-lama
   - If you decide not to host them: remove the `lama` entry from `MODELS` in `scripts/make-manifest.mjs`, run it, and rebuild. The page then shows no object-removal download and the generative panel never appears. Nothing else changes. (Also remove "object removal" sentences from the README and `docs/CLAIMS-LEDGER.md` row 10.)
-  - Record your decision here: `Decision: ______  Date: ______`
-- [ ] **BLOCKING: review the Regions (CLIPSeg) redistribution terms.** The base model card says Apache-2.0 and the code is MIT, but the training data (PhraseCut, built on Visual Genome) states no licence of its own and its terms were not read. Sources: https://huggingface.co/CIDAS/clipseg-rd64-refined, https://github.com/timojl/clipseg, https://github.com/ChenyunWu/PhraseCutDataset, https://homes.cs.washington.edu/~ranjay/visualgenome/. Same choice as above: host it or drop the `regions` entry. `Decision: ______  Date: ______`
-- [ ] Matcher (`Xenova/all-MiniLM-L6-v2`): Apache-2.0 on the card (https://huggingface.co/Xenova/all-MiniLM-L6-v2). Keep the licence notice that `scripts/split-models.mjs --out` writes into the models site README. `Confirmed: ______`
-- [ ] UIEB: confirm that a public README with aggregate numbers only meets the "academic purposes" wording of the dataset terms (https://li-chongyi.github.io/proj_benchmark.html). No UIEB image is in the repository (`scripts/precommit-scan.mjs`, `scripts/publish-scan.mjs`). This was open decision OD-05. `Decision: ______`
+  - Record your decision here: `Decision: host the LaMa weights (owner; non-commercial portfolio)  Date: 2026-12-08`
+- [x] **BLOCKING: review the Regions (CLIPSeg) redistribution terms.** The base model card says Apache-2.0 and the code is MIT, but the training data (PhraseCut, built on Visual Genome) states no licence of its own and its terms were not read. Sources: https://huggingface.co/CIDAS/clipseg-rd64-refined, https://github.com/timojl/clipseg, https://github.com/ChenyunWu/PhraseCutDataset, https://homes.cs.washington.edu/~ranjay/visualgenome/. Same choice as above: host it or drop the `regions` entry. `Decision: host Regions (CLIPSeg) (owner)  Date: 2026-12-08`
+- [x] Matcher (`Xenova/all-MiniLM-L6-v2`): Apache-2.0 on the card (https://huggingface.co/Xenova/all-MiniLM-L6-v2). Keep the licence notice that `scripts/split-models.mjs --out` writes into the models site README. `Confirmed: owner, 2026-12-08`
+- [x] UIEB: confirm that a public README with aggregate numbers only meets the "academic purposes" wording of the dataset terms (https://li-chongyi.github.io/proj_benchmark.html). No UIEB image is in the repository (`scripts/precommit-scan.mjs`, `scripts/publish-scan.mjs`). This was open decision OD-05. `Decision: publish aggregate numbers only (owner, 2026-12-08)`
 
 Weights hosted by the owner: **matcher, Regions (CLIPSeg) and object removal (LaMa) only.** The depth model and the language model are not hosted (owner decisions, `docs/DECISIONS.md` M10-01 and M10-02).
 
@@ -59,7 +59,7 @@ Required: every line `PASS` and the last line `anonymous fetch ok`. The script s
 - [ ] README: read the lead and the results section. It must say what the benchmark found (four nulls), with no accuracy or AI-superiority claim. `docs/CLAIMS-LEDGER.md` lists every public claim with its evidence.
 - [ ] Screenshots in `docs/screenshots/` are made from the synthetic sample only (`data/samples/ATTRIBUTION.md`). `docs/m0-montage.png` and `docs/m0-lama.png` use one NOAA public-domain photograph (Wikimedia Commons); delete them if you want only synthetic images.
 - [ ] The planning documents (`requirements.md`, `design.md`, `eval-plan.md` in the `.agents` folder) are not in the repository, and the README says so. Copy `eval-plan.md` into `docs/` if you want the pre-registration public; check it first for anything you do not want public.
-- [ ] `LICENSE` names "Anirudh Kaushik" as the copyright holder, and commits carry the AnirudhKaushik0211 noreply identity. Confirm both are what you want public.
+- [x] `LICENSE` names "Anirudh Kaushik" as the copyright holder, and commits carry the AnirudhKaushik0211 noreply identity. Confirm both are what you want public.
 - [ ] Personal accounts only for both repositories and for GitHub Pages.
 
 ## 7. Known limits you should be aware of (not blockers)
