@@ -22,6 +22,7 @@
     },
     "devDependencies": {
         "@huggingface/transformers": "3.8.1",
+        "@mlc-ai/web-llm": "0.2.89",
         "jpeg-js": "^0.4.4",
         "pngjs": "^7.0.0"
     }
