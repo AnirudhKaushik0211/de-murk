@@ -174,3 +174,154 @@ export function assertValid(state) {
   if (!r.ok) throw new UweError('E_SCHEMA', `invalid edit state: ${r.errors[0].path} ${r.errors[0].message}`, false);
   return state;
 }
+
+// ---- text normalisation, edit plans and looks (design 8.2, 8.3, 9.3; M4 to M6) ----
+// NFKC, control characters stripped, whitespace collapsed (design 8.3). Returns a string; non-strings become ''.
+export function normaliseText(s) {
+  if (typeof s !== 'string') return '';
+  return s.normalize('NFKC').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+export const REGION_OP_RANGES = Object.freeze({ ...REGION_OPS });
+export const REGION_OP_IDS = Object.freeze(Object.keys(REGION_OPS));
+export const MAX_REGIONS = 8;
+export const MAX_FEATHER = 64;
+// Closed intent catalogue (design 8.2): 22 ids. The table that gives each its parameter path is lang/plan.mjs (design 7.3).
+export const INTENTS = Object.freeze([
+  'saturation_up', 'saturation_down', 'contrast_up', 'contrast_down', 'brighter', 'darker', 'warmer', 'cooler', 'less_green', 'less_magenta', 'more_red', 'less_red',
+  'dehaze_up', 'dehaze_down', 'clearer_water', 'auto_correct', 'reset_all', 'undo', 'redo', 'show_original', 'match_reference_prompt', 'propose_removal',
+]);
+// Intents that have a region form (design 8.2).
+export const REGION_INTENTS = Object.freeze(['brighter', 'darker', 'contrast_up', 'contrast_down', 'saturation_up', 'saturation_down', 'warmer', 'cooler', 'less_green', 'less_magenta', 'more_red', 'less_red']);
+const REGION_PHRASE = /^[\p{L}\p{N} \-]{1,40}$/u;
+export const AMOUNT_WORDS = Object.freeze(['bit', 'normal', 'lot']);
+// Validates an EditPlan. Returns {ok:true, value} (text fields normalised) or {ok:false, errors}. Never throws; never clamps.
+export function validateEditPlan(x, { maxBytes = 0 } = {}) {
+  const errors = [];
+  const add = (path, rule, message) => errors.push({ path, rule, message });
+  try {
+    if (!isObj(x)) return { ok: false, errors: [{ path: '$', rule: 'type', message: 'must be an object' }] };
+    if (maxBytes && JSON.stringify(x).length > maxBytes) add('$', 'size', `must be at most ${maxBytes} bytes`);
+    checkKeys(x, ['v', 'ops', 'clarify', 'unsupported'], '$', errors);
+    if (x.v !== SCHEMA_VERSION) add('$.v', 'version', `must be ${SCHEMA_VERSION}`);
+    const value = { v: x.v, ops: [], clarify: null, unsupported: [] };
+    if (!Array.isArray(x.ops)) add('$.ops', 'type', 'must be an array');
+    else {
+      if (x.ops.length > 6) add('$.ops', 'length', 'at most 6 operations');
+      x.ops.slice(0, 6).forEach((o, i) => {
+        const p = `$.ops[${i}]`;
+        if (!isObj(o)) { add(p, 'type', 'must be an object'); return; }
+        for (const k of Object.keys(o)) if (!['intent', 'amount', 'target'].includes(k)) add(`${p}.${k}`, 'unknown-key', `unknown key ${k}`);
+        if (!INTENTS.includes(o.intent)) add(p + '.intent', 'unknown-intent', 'not in the intent catalogue');
+        const a = o.amount;
+        if (!(AMOUNT_WORDS.includes(a) || (num(a) && a >= 0 && a <= 1))) add(p + '.amount', 'range', 'must be bit, normal, lot or a number from 0 to 1');
+        let target = o.target;
+        if (target !== 'global') {
+          if (!isObj(target) || Object.keys(target).length !== 1 || typeof target.region !== 'string') add(p + '.target', 'type', 'must be "global" or {region}');
+          else {
+            const phrase = normaliseText(target.region);
+            if (!REGION_PHRASE.test(phrase)) add(p + '.target.region', 'format', 'region phrase must be 1 to 40 letters, digits, spaces or hyphens');
+            else if (!REGION_INTENTS.includes(o.intent) && o.intent !== 'clearer_water') add(p + '.target', 'region-not-allowed', 'this intent has no region form');
+            else target = { region: phrase };
+          }
+        }
+        value.ops.push({ intent: o.intent, amount: a, target });
+      });
+    }
+    if (x.clarify !== null) {
+      const c = x.clarify;
+      if (!isObj(c)) add('$.clarify', 'type', 'must be null or an object');
+      else {
+        for (const k of Object.keys(c)) if (!['question', 'options'].includes(k)) add(`$.clarify.${k}`, 'unknown-key', `unknown key ${k}`);
+        const q = normaliseText(c.question);
+        if (q.length < 1 || q.length > 120) add('$.clarify.question', 'length', 'must be 1 to 120 characters');
+        if (!Array.isArray(c.options) || c.options.length < 2 || c.options.length > 3) add('$.clarify.options', 'length', 'must be 2 or 3 options');
+        else c.options.forEach((o, i) => {
+          const p = `$.clarify.options[${i}]`;
+          if (!isObj(o)) { add(p, 'type', 'must be an object'); return; }
+          for (const k of Object.keys(o)) if (!['label', 'intent'].includes(k)) add(`${p}.${k}`, 'unknown-key', `unknown key ${k}`);
+          const l = normaliseText(o.label);
+          if (l.length < 1 || l.length > 40) add(p + '.label', 'length', 'must be 1 to 40 characters');
+          if (!INTENTS.includes(o.intent)) add(p + '.intent', 'unknown-intent', 'not in the intent catalogue');
+        });
+        if (!errors.length) value.clarify = { question: q, options: c.options.map((o) => ({ label: normaliseText(o.label), intent: o.intent })) };
+      }
+    }
+    if (!Array.isArray(x.unsupported)) add('$.unsupported', 'type', 'must be an array');
+    else {
+      if (x.unsupported.length > 6) add('$.unsupported', 'length', 'at most 6 entries');
+      x.unsupported.slice(0, 6).forEach((u, i) => {
+        const p = `$.unsupported[${i}]`;
+        if (!isObj(u)) { add(p, 'type', 'must be an object'); return; }
+        for (const k of Object.keys(u)) if (!['clause', 'reason'].includes(k)) add(`${p}.${k}`, 'unknown-key', `unknown key ${k}`);
+        const cl = normaliseText(u.clause);
+        const re = normaliseText(u.reason);
+        if (cl.length < 1 || cl.length > 80) add(p + '.clause', 'length', 'must be 1 to 80 characters');
+        if (re.length < 1 || re.length > 120) add(p + '.reason', 'length', 'must be 1 to 120 characters');
+        value.unsupported.push({ clause: cl, reason: re });
+      });
+    }
+    return errors.length ? { ok: false, errors } : { ok: true, value };
+  } catch (e) {
+    return { ok: false, errors: [{ path: '$', rule: 'internal', message: 'could not be checked' }] };
+  }
+}
+export const LOOK_MAX_BYTES = 64 * 1024;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/;
+// Validates a parsed look object (design 9.3). Rejects, never clamps. Returns {ok, value} or {ok:false, errors}.
+export function validateLook(x) {
+  const errors = [];
+  const add = (path, rule, message) => errors.push({ path, rule, message });
+  try {
+    if (!isObj(x)) return { ok: false, errors: [{ path: '$', rule: 'type', message: 'must be an object' }] };
+    checkKeys(x, ['format', 'v', 'name', 'created', 'mode', 'state', 'target'], '$', errors);
+    if (x.format !== 'uwlook') add('$.format', 'format', 'must be "uwlook"');
+    if (x.v !== 1) add('$.v', 'version', 'must be 1');
+    const name = normaliseText(x.name);
+    if (name.length < 1 || name.length > 60) add('$.name', 'length', 'must be 1 to 60 characters');
+    if (typeof x.created !== 'string' || !ISO_DATE.test(x.created) || Number.isNaN(Date.parse(x.created))) add('$.created', 'format', 'must be an ISO date');
+    if (x.mode !== 'absolute' && x.mode !== 'adaptive') add('$.mode', 'enum', 'must be "absolute" or "adaptive"');
+    const sv = validateEditState(x.state);
+    if (!sv.ok) for (const e of sv.errors) errors.push({ ...e, path: e.path.replace('$', '$.state') });
+    else {
+      if (x.state.regions.length) add('$.state.regions', 'not-allowed', 'looks do not store regions or masks');
+      if (x.state.use_depth) add('$.state.use_depth', 'not-allowed', 'depth is not available at this level');
+      if (x.mode === 'adaptive' && x.state.global.colour_match) add('$.state.global.colour_match', 'not-allowed', 'adaptive looks do not store a colour match');
+    }
+    const t = x.target;
+    if (t !== null) {
+      if (!isObj(t)) add('$.target', 'type', 'must be null or an object');
+      else {
+        checkKeys(t, ['lab_mean', 'lab_std', 'cast_hue', 'attenuation'], '$.target', errors);
+        const triple = (v, key, ranges) => {
+          if (!Array.isArray(v) || v.length !== 3) add(`$.target.${key}`, 'type', 'must be 3 numbers');
+          else v.forEach((n, i) => checkRange(n, ranges[i][0], ranges[i][1], `$.target.${key}[${i}]`, errors));
+        };
+        triple(t.lab_mean, 'lab_mean', [[0, 100], [-128, 128], [-128, 128]]);
+        triple(t.lab_std, 'lab_std', [[0, 100], [0, 128], [0, 128]]);
+        checkRange(t.cast_hue, 0, 360, '$.target.cast_hue', errors);
+        if (!isObj(t.attenuation)) add('$.target.attenuation', 'type', 'must be an object');
+        else {
+          checkKeys(t.attenuation, ['rg', 'bg'], '$.target.attenuation', errors);
+          checkRange(t.attenuation.rg, 0, 10, '$.target.attenuation.rg', errors);
+          checkRange(t.attenuation.bg, 0, 10, '$.target.attenuation.bg', errors);
+        }
+      }
+    }
+    if (x.mode === 'adaptive' && t === null) add('$.target', 'required', 'adaptive looks need target statistics');
+    return errors.length ? { ok: false, errors } : { ok: true, value: { ...x, name } };
+  } catch (e) {
+    return { ok: false, errors: [{ path: '$', rule: 'internal', message: 'could not be checked' }] };
+  }
+}
+// Reads look file text: size, JSON, then validateLook. Returns {ok, value} or {ok:false, errors} (design 17: E_LOOK, first 3 rule paths shown).
+export function parseLookText(text) {
+  if (typeof text !== 'string') return { ok: false, errors: [{ path: '$', rule: 'type', message: 'not text' }] };
+  if (text.length > LOOK_MAX_BYTES || new TextEncoder().encode(text).length > LOOK_MAX_BYTES) return { ok: false, errors: [{ path: '$', rule: 'size', message: 'larger than 64 KB' }] };
+  let obj;
+  try { obj = JSON.parse(text); } catch (e) { return { ok: false, errors: [{ path: '$', rule: 'json', message: 'not valid JSON' }] }; }
+  return validateLook(obj);
+}
+export function lookErrorMessage(errors) {
+  const first = errors.slice(0, 3).map((e) => `${e.path} ${e.message}`).join('; ');
+  return `This look file was not applied: ${first}.`;
+}

@@ -2,10 +2,11 @@
 //   red recovery, white balance, levels stretch, dehaze, exposure, (Lab) contrast and saturation.
 // buildPlan turns an EditState plus the analysis into plain numbers (gains, level limits, background light) so that a whole-image render and
 // a tiled render apply exactly the same numbers. renderRegion then runs the fused per-pixel pass over any rectangle of the image.
-import { SRGB_TO_LINEAR, labToLinear, encodeLinear, LAB_F_LUT, LAB_F_STEPS, LAB_WHITE } from '../core/colour.mjs';
+import { SRGB_TO_LINEAR, labToLinear, linearToLab, encodeLinear, LAB_F_LUT, LAB_F_STEPS, LAB_WHITE } from '../core/colour.mjs';
 import { percentileSorted } from '../core/stats.mjs';
 import { PIPELINE_CONSTANTS as K, assertValid } from '../core/schema.mjs';
 import { UweError } from '../core/errors.mjs';
+import { featherMask, sampleAt } from './masks.mjs';
 
 const [XN, , ZN] = LAB_WHITE;
 const invXN = 1 / XN;
@@ -91,10 +92,32 @@ function computeStage(g, analysis) {
 
 const redOne = (st, r, gg) => (st.red > 0 ? r + st.redGain * Math.max(0, 1 - r) * gg : st.red < 0 ? r * st.redScale : r);
 
-export function buildPlan(state, analysis) {
+// Feathered masks are remembered per mask entry, version and feather value, so dragging a region slider does not blur the mask again.
+const featherCache = new WeakMap();
+function featheredFor(entry, feather) {
+  const c = featherCache.get(entry);
+  if (c && c.version === entry.version && c.feather === feather && c.data === entry.data) return c.f;
+  const f = featherMask(entry.data, entry.w, entry.h, feather);
+  featherCache.set(entry, { version: entry.version, feather, data: entry.data, f });
+  return f;
+}
+// Plain numbers for one region's operations (design 7 step 9): the same formulas as the global steps 2, 3, 6 and 7, applied on top of the global result.
+function regionOpsPlan(ops, analysis) {
+  const o = { red: ops.red_recovery || 0, redGain: 0, redScale: 1, gain: null, exposure: 1, hasExposure: false, contrast: (ops.contrast || 0) * K.contrastStrength, saturation: ops.saturation || 0 };
+  if (o.red > 0) o.redGain = o.red * Math.max(0, analysis.means.g - analysis.means.r);
+  if (o.red < 0) o.redScale = 1 + K.redRecoveryNegativeGain * o.red;
+  const temp = ops.temp || 0, tint = ops.tint || 0;
+  if (temp !== 0 || tint !== 0) o.gain = labShiftMultipliers(tint * K.tintLabShift, temp * K.tempLabShift);
+  if ((ops.exposure || 0) !== 0) { o.hasExposure = true; o.exposure = Math.pow(2, ops.exposure); }
+  o.hasLab = o.contrast !== 0 || o.saturation !== 0;
+  o.noop = o.red === 0 && !o.gain && !o.hasExposure && !o.hasLab;
+  return o;
+}
+// masks: anything with get(id) returning {w, h, data (Uint8, 0..255), version} (a Map, or the MaskStore). Needed only when the state has regions.
+export function buildPlan(state, analysis, masks = null) {
   assertValid(state);
-  if (state.regions.length || state.use_depth || state.global.colour_match) {
-    throw new UweError('E_NOT_IMPLEMENTED', 'Regions, depth and colour matching are not part of the LITE core yet', false);
+  if (state.use_depth) {
+    throw new UweError('E_NOT_IMPLEMENTED', 'Depth-aided estimates are not part of the LITE level', false);
   }
   const g = state.global;
   const key = JSON.stringify([g.red_recovery, g.white_balance, g.levels]);
@@ -122,14 +145,74 @@ export function buildPlan(state, analysis) {
   // step 6: exposure
   if (g.exposure !== 0) { plan.hasExposure = true; plan.exposure = Math.pow(2, g.exposure); }
 
-  plan.hasLab = plan.contrast !== 0 || plan.saturation !== 0;
+  // step 7 (second part): colour match, a per-channel affine map in Lab blended by strength (design 9.2)
+  const cm = g.colour_match;
+  plan.cm = cm && cm.strength > 0 ? { s: cm.strength, sc: cm.lab_scale.slice(), sh: cm.lab_shift.slice() } : null;
+  plan.hasLab = plan.contrast !== 0 || plan.saturation !== 0 || plan.cm !== null;
   plan.identity = plan.red === 0 && !plan.wb && plan.levelStrength === 0 && plan.dehaze === 0 && !plan.hasExposure && !plan.hasLab;
+  // step 9: regions, in list order
+  plan.regions = [];
+  for (const r of state.regions) {
+    const entry = masks && masks.get ? masks.get(r.mask) : null;
+    if (!entry) throw new UweError('E_STATE', 'An edit refers to a mask that is not available.', true);
+    const ops = regionOpsPlan(r.ops, analysis);
+    if (!ops.noop) plan.regions.push({ mw: entry.w, mh: entry.h, f: featheredFor(entry, r.feather), ops });
+  }
   return plan;
 }
 
 // Renders the rectangle (x0, y0, w, h) of a W x H image. src and out are full-size RGBA buffers; only the rectangle is written.
 // Returns the number of channel values that had to be clamped: [below zero, above one].
 export function renderRegion(src0, out0, W, H, x0, y0, w, h, plan) {
+  const clipped = renderGlobal(src0, out0, W, H, x0, y0, w, h, plan);
+  if (plan.regions.length) {
+    const out = out0 instanceof Uint8Array ? out0 : new Uint8Array(out0.buffer, out0.byteOffset, out0.length);
+    for (const reg of plan.regions) applyRegion(out, W, H, x0, y0, w, h, reg);
+  }
+  return clipped;
+}
+const LAB_TMP = [0, 0, 0];
+const RGB_TMP = [0, 0, 0];
+// Region pass: out = (1 - m) * base + m * op(base) in linear light, where base is the already rendered global result.
+function applyRegion(out, W, H, x0, y0, w, h, reg) {
+  const o = reg.ops, f = reg.f, mw = reg.mw, mh = reg.mh;
+  const prot = K.saturationChromaProtect;
+  for (let y = y0; y < y0 + h; y++) {
+    let p = (y * W + x0) * 4;
+    for (let x = x0; x < x0 + w; x++, p += 4) {
+      const m = sampleAt(f, mw, mh, x, y, W, H);
+      if (m <= 0) continue;
+      const r0 = SRGB_TO_LINEAR[out[p]], g0 = SRGB_TO_LINEAR[out[p + 1]], b0 = SRGB_TO_LINEAR[out[p + 2]];
+      let r = r0, g = g0, b = b0;
+      if (o.red > 0) { const k = 1 - r; r += o.redGain * (k > 0 ? k : 0) * g; }
+      else if (o.red < 0) r *= o.redScale;
+      if (o.gain) { r *= o.gain[0]; g *= o.gain[1]; b *= o.gain[2]; }
+      if (o.hasExposure) { r *= o.exposure; g *= o.exposure; b *= o.exposure; }
+      if (o.hasLab) {
+        r = r < 0 ? 0 : r > 1 ? 1 : r; g = g < 0 ? 0 : g > 1 ? 1 : g; b = b < 0 ? 0 : b > 1 ? 1 : b;
+        linearToLab(r, g, b, LAB_TMP);
+        let L = LAB_TMP[0], A = LAB_TMP[1], Bb = LAB_TMP[2];
+        if (o.contrast !== 0) { const xx = L / 100; L = 100 * (xx + o.contrast * (xx * xx * (3 - 2 * xx) - xx)); }
+        if (o.saturation !== 0) {
+          const C = Math.sqrt(A * A + Bb * Bb);
+          let t = C / prot; t = t > 1 ? 1 : t;
+          const wC = t * t * (3 - 2 * t);
+          let uu = (L - 90) / 10; uu = uu < 0 ? 0 : uu > 1 ? 1 : uu;
+          const wH = 1 - uu * uu * (3 - 2 * uu);
+          let fct = 1 + o.saturation * wC * wH; if (fct < 0) fct = 0;
+          A *= fct; Bb *= fct;
+        }
+        labToLinear(L, A, Bb, RGB_TMP);
+        r = RGB_TMP[0]; g = RGB_TMP[1]; b = RGB_TMP[2];
+      }
+      if (m < 1) { r = r0 + m * (r - r0); g = g0 + m * (g - g0); b = b0 + m * (b - b0); }
+      out[p] = encodeLinear(r);
+      out[p + 1] = encodeLinear(g);
+      out[p + 2] = encodeLinear(b);
+    }
+  }
+}
+function renderGlobal(src0, out0, W, H, x0, y0, w, h, plan) {
   // Plain Uint8Array views over the same bytes: stores into a Uint8ClampedArray pay for clamping and rounding on every write, and every value written here is already an integer 0..255.
   const src = src0 instanceof Uint8Array ? src0 : new Uint8Array(src0.buffer, src0.byteOffset, src0.length);
   const out = out0 instanceof Uint8Array ? out0 : new Uint8Array(out0.buffer, out0.byteOffset, out0.length);
@@ -147,6 +230,9 @@ export function renderRegion(src0, out0, W, H, x0, y0, w, h, plan) {
   const dh = plan.dehaze, B0 = plan.bg[0], B1 = plan.bg[1], B2 = plan.bg[2];
   const expOn = plan.hasExposure, expM = plan.exposure;
   const labOn = plan.hasLab, con = plan.contrast, sat = plan.saturation;
+  const cmOn = plan.cm !== null, cmS = cmOn ? plan.cm.s : 0;
+  const cmSc0 = cmOn ? plan.cm.sc[0] : 1, cmSc1 = cmOn ? plan.cm.sc[1] : 1, cmSc2 = cmOn ? plan.cm.sc[2] : 1;
+  const cmSh0 = cmOn ? plan.cm.sh[0] : 0, cmSh1 = cmOn ? plan.cm.sh[1] : 0, cmSh2 = cmOn ? plan.cm.sh[2] : 0;
   const tmin = K.dehazeMinTransmission;
   const prot = K.saturationChromaProtect;
   let clipLow = 0, clipHigh = 0;
@@ -218,6 +304,11 @@ export function renderRegion(src0, out0, W, H, x0, y0, w, h, plan) {
           const wH = 1 - uu * uu * (3 - 2 * uu);
           let fct = 1 + sat * wC * wH; if (fct < 0) fct = 0;
           A *= fct; Bb *= fct;
+        }
+        if (cmOn) {
+          L += cmS * (L * cmSc0 + cmSh0 - L);
+          A += cmS * (A * cmSc1 + cmSh1 - A);
+          Bb += cmS * (Bb * cmSc2 + cmSh2 - Bb);
         }
         // Lab -> XYZ -> linear sRGB
         const fy2 = (L + 16) / 116;

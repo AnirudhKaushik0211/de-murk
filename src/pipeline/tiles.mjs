@@ -1,4 +1,4 @@
-// Tile planner and tiled full-resolution renderer (design 6.5). Global parameters come from the plan, which is built once, and the transmission map is
+﻿// Tile planner and tiled full-resolution renderer (design 6.5). Global parameters come from the plan, which is built once, and the transmission map is
 // sampled by image position, so a tile never depends on its neighbours and the tiled result equals the whole-image result exactly (no halo is needed
 // while the guided filter is not in the pipeline; see docs/DECISIONS.md B1-04).
 import { buildPlan, renderRegion } from './ops.mjs';
@@ -14,7 +14,8 @@ export function planTiles(width, height, tileSize = TILE_SIZE) {
 }
 
 // onTile(done, total) is called after each tile; a worker uses it to report progress and to yield.
-export function renderTiled(img, state, analysis, { tileSize = TILE_SIZE, onTile, plan = buildPlan(state, analysis) } = {}) {
+export function renderTiled(img, state, analysis, { tileSize = TILE_SIZE, onTile, plan = null, masks = null } = {}) {
+  plan = plan || buildPlan(state, analysis, masks);
   const { width: W, height: H, data } = img;
   const out = new Uint8ClampedArray(W * H * 4);
   const tiles = planTiles(W, H, tileSize);

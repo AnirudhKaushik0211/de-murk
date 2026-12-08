@@ -187,3 +187,45 @@ export function describeEstimate(e) {
     method: e.method,
   };
 }
+
+// ---- Lab statistics and reference matching (design 9.2, FR-19) ----
+// Per-channel mean and standard deviation of L*, a*, b* over the values between the 2nd and 98th percentile of each channel. img is {width, height, data}.
+export function labStats(img, { lo = 0.02, hi = 0.98, maxSamples = 120000 } = {}) {
+  const n = img.width * img.height;
+  const stride = Math.max(1, Math.ceil(n / maxSamples));
+  const cnt = Math.ceil(n / stride);
+  const ch = [new Float64Array(cnt), new Float64Array(cnt), new Float64Array(cnt)];
+  const lab = [0, 0, 0];
+  let k = 0;
+  for (let i = 0; i < n; i += stride, k++) {
+    const p = i * 4;
+    linearToLab(SRGB_TO_LINEAR[img.data[p]], SRGB_TO_LINEAR[img.data[p + 1]], SRGB_TO_LINEAR[img.data[p + 2]], lab);
+    ch[0][k] = lab[0]; ch[1][k] = lab[1]; ch[2][k] = lab[2];
+  }
+  const mean = [0, 0, 0], std = [0, 0, 0];
+  for (let c = 0; c < 3; c++) {
+    const v = ch[c].subarray(0, k).slice().sort();
+    const a = Math.floor(lo * (k - 1)), b = Math.ceil(hi * (k - 1));
+    let s = 0, m = 0;
+    for (let i = a; i <= b; i++) { s += v[i]; m++; }
+    const mu = s / m;
+    let q = 0;
+    for (let i = a; i <= b; i++) q += (v[i] - mu) ** 2;
+    mean[c] = mu; std[c] = Math.sqrt(q / m);
+  }
+  return { mean, std };
+}
+const round4 = (x) => Math.round(x * 10000) / 10000;
+const clampTo = (x, a, b) => Math.min(b, Math.max(a, x));
+// colour_match parameters that move the image statistics to the reference statistics (design 9.2). scale = clamp(std_ref / std_img, 0.5, 2),
+// shift = mean_ref - scale * mean_img (clamped to the schema ranges). Strength 0.8 by default so the result is visible and adjustable.
+export function colourMatchFromStats(img, ref, strength = 0.8) {
+  const SH = [[-50, 50], [-60, 60], [-60, 60]];
+  const lab_scale = [0, 0, 0], lab_shift = [0, 0, 0];
+  for (let c = 0; c < 3; c++) {
+    const s = img.std[c] > 1e-3 ? clampTo(ref.std[c] / img.std[c], 0.5, 2) : 1;
+    lab_scale[c] = round4(s);
+    lab_shift[c] = round4(clampTo(ref.mean[c] - s * img.mean[c], SH[c][0], SH[c][1]));
+  }
+  return { strength, lab_scale, lab_shift };
+}
