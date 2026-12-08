@@ -464,6 +464,1161 @@
    }
   }
  },
+ "heldoutHO3a": {
+  "record": "0014-heldout-HO-3a-images.jsonl",
+  "decision": "HO-3a",
+  "G3": {
+   "gate": "G3",
+   "groups": [
+    {
+     "request": "R02",
+     "tag": "flat",
+     "tier": "A",
+     "n": 191,
+     "medianImprovement": -0.2574,
+     "ci": {
+      "lo": -0.3424,
+      "hi": -0.1772
+     },
+     "meanImprovement": -0.2468,
+     "winRate": 0.3246,
+     "pass": false
+    },
+    {
+     "request": "R04",
+     "tag": "washed",
+     "tier": "A",
+     "n": 209,
+     "medianImprovement": 0.0225,
+     "ci": {
+      "lo": -0.0359,
+      "hi": 0.0728
+     },
+     "meanImprovement": 0.0131,
+     "winRate": 0.5215,
+     "pass": false
+    },
+    {
+     "request": "R08",
+     "tag": "hazy",
+     "tier": "A",
+     "n": 208,
+     "medianImprovement": 1.3781,
+     "ci": {
+      "lo": 1.0185,
+      "hi": 1.697
+     },
+     "meanImprovement": 1.5512,
+     "winRate": 0.7788,
+     "pass": true
+    },
+    {
+     "request": "R10",
+     "tag": "washed",
+     "tier": "B",
+     "n": 209,
+     "medianImprovement": -0.2659,
+     "ci": {
+      "lo": -0.3577,
+      "hi": -0.1476
+     },
+     "meanImprovement": -0.3004,
+     "winRate": 0.3445,
+     "pass": false
+    },
+    {
+     "request": "R12",
+     "tag": "dark",
+     "tier": "B",
+     "n": 145,
+     "medianImprovement": -1.3221,
+     "ci": {
+      "lo": -1.8812,
+      "hi": -0.7938
+     },
+     "meanImprovement": -1.3783,
+     "winRate": 0.3241,
+     "pass": false
+    },
+    {
+     "request": "R13",
+     "tag": "redweak",
+     "tier": "B",
+     "n": 145,
+     "medianImprovement": -0.391,
+     "ci": {
+      "lo": -0.5424,
+      "hi": -0.2865
+     },
+     "meanImprovement": -0.5361,
+     "winRate": 0.2759,
+     "pass": false
+    },
+    {
+     "request": "R16",
+     "tag": "dark",
+     "tier": "B",
+     "n": 145,
+     "medianImprovement": -0.2109,
+     "ci": {
+      "lo": -0.3036,
+      "hi": -0.1275
+     },
+     "meanImprovement": -0.2493,
+     "winRate": 0.3586,
+     "pass": false,
+     "waterMaskFound": 144
+    },
+    {
+     "request": "R18",
+     "tag": "dark",
+     "tier": "C",
+     "n": 145,
+     "medianImprovement": -0.5576,
+     "ci": {
+      "lo": -0.7954,
+      "hi": -0.2316
+     },
+     "meanImprovement": -0.9289,
+     "winRate": 0.331,
+     "pass": false,
+     "waterMaskFound": 144
+    },
+    {
+     "request": "R19",
+     "tag": "blue",
+     "tier": "C",
+     "n": 154,
+     "medianImprovement": -0.9931,
+     "ci": {
+      "lo": -1.2867,
+      "hi": -0.5847
+     },
+     "meanImprovement": -0.9009,
+     "winRate": 0.2727,
+     "pass": false
+    },
+    {
+     "request": "R20",
+     "tag": "blue",
+     "tier": "C",
+     "n": 154,
+     "medianImprovement": -0.14,
+     "ci": {
+      "lo": -0.4453,
+      "hi": 0.3434
+     },
+     "meanImprovement": 0.285,
+     "winRate": 0.474,
+     "pass": false
+    },
+    {
+     "request": "R34",
+     "tag": "dark",
+     "tier": "A",
+     "n": 145,
+     "medianImprovement": -7.3702,
+     "ci": {
+      "lo": -7.9115,
+      "hi": -6.4309
+     },
+     "meanImprovement": -6.332,
+     "winRate": 0.1724,
+     "pass": false
+    },
+    {
+     "request": "R36",
+     "tag": "redweak",
+     "tier": "A",
+     "n": 145,
+     "medianImprovement": -0.1975,
+     "ci": {
+      "lo": -0.2615,
+      "hi": -0.1339
+     },
+     "meanImprovement": -0.2598,
+     "winRate": 0.2759,
+     "pass": false
+    },
+    {
+     "request": "R41",
+     "tag": "flat",
+     "tier": "B",
+     "n": 191,
+     "medianImprovement": -0.2574,
+     "ci": {
+      "lo": -0.3424,
+      "hi": -0.1772
+     },
+     "meanImprovement": -0.2468,
+     "winRate": 0.3246,
+     "pass": false
+    },
+    {
+     "request": "R42",
+     "tag": "blue",
+     "tier": "B",
+     "n": 154,
+     "medianImprovement": -0.1819,
+     "ci": {
+      "lo": -0.2463,
+      "hi": -0.1077
+     },
+     "meanImprovement": -0.1378,
+     "winRate": 0.2857,
+     "pass": false
+    },
+    {
+     "request": "R44",
+     "tag": "redweak",
+     "tier": "B",
+     "n": 145,
+     "medianImprovement": -0.391,
+     "ci": {
+      "lo": -0.5424,
+      "hi": -0.2865
+     },
+     "meanImprovement": -0.5361,
+     "winRate": 0.2759,
+     "pass": false
+    },
+    {
+     "request": "R50",
+     "tag": "redweak",
+     "tier": "C",
+     "n": 145,
+     "medianImprovement": -0.0388,
+     "ci": {
+      "lo": -0.3945,
+      "hi": 0.2726
+     },
+     "meanImprovement": 0.2061,
+     "winRate": 0.4828,
+     "pass": false
+    },
+    {
+     "request": "R52",
+     "tag": "dark",
+     "tier": "C",
+     "n": 145,
+     "medianImprovement": -0.2109,
+     "ci": {
+      "lo": -0.3036,
+      "hi": -0.1275
+     },
+     "meanImprovement": -0.2493,
+     "winRate": 0.3586,
+     "pass": false,
+     "waterMaskFound": 144
+    }
+   ],
+   "passingGroups": 1,
+   "groupsTotal": 17,
+   "needed": 9,
+   "pass": false,
+   "wording": "Applying the user's intended edit after auto-correct did not move colour toward the references."
+  },
+  "pairs": 2775,
+  "images": 642
+ },
+ "heldoutHO3b": {
+  "record": "0015-heldout-HO-3b-parse.jsonl",
+  "decision": "HO-3b",
+  "levels": {
+   "lite": {
+    "n": 30,
+    "tiers": {
+     "A": {
+      "exact": {
+       "k": 7,
+       "n": 7,
+       "p": 1,
+       "lo": 0.6456695649333126,
+       "hi": 1
+      },
+      "wrongAction": {
+       "k": 0,
+       "n": 7,
+       "p": 0,
+       "lo": 5.551115123125783e-17,
+       "hi": 0.35433043506668743
+      }
+     },
+     "B": {
+      "exact": {
+       "k": 2,
+       "n": 8,
+       "p": 0.25,
+       "lo": 0.071479212752109,
+       "hi": 0.5907245696898311
+      },
+      "wrongAction": {
+       "k": 6,
+       "n": 8,
+       "p": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909
+      }
+     },
+     "C": {
+      "exact": {
+       "k": 2,
+       "n": 6,
+       "p": 0.3333333333333333,
+       "lo": 0.09677141110578041,
+       "hi": 0.700006684861608
+      },
+      "wrongAction": {
+       "k": 4,
+       "n": 6,
+       "p": 0.6666666666666666,
+       "lo": 0.299993315138392,
+       "hi": 0.9032285888942195
+      }
+     },
+     "D": {
+      "exact": {
+       "k": 0,
+       "n": 5,
+       "p": 0,
+       "lo": 0,
+       "hi": 0.43448246478317476
+      },
+      "noEdit": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      }
+     },
+     "E": {
+      "exact": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      },
+      "noEdit": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      }
+     }
+    },
+    "pooled": {
+     "A+B exact": {
+      "k": 9,
+      "n": 15,
+      "p": 0.6,
+      "lo": 0.357468301206246,
+      "hi": 0.8017550385865841
+     },
+     "B+C exact": {
+      "k": 4,
+      "n": 14,
+      "p": 0.2857142857142857,
+      "lo": 0.11721378644576919,
+      "hi": 0.5464908432989318
+     },
+     "A+B+C wrong action": {
+      "k": 10,
+      "n": 21,
+      "p": 0.47619047619047616,
+      "lo": 0.2834400610153417,
+      "hi": 0.6763046541715557
+     },
+     "D+E no edit executed": {
+      "k": 7,
+      "n": 9,
+      "p": 0.7777777777777778,
+      "lo": 0.45258896910698887,
+      "hi": 0.9367748928821533
+     }
+    },
+    "outcomes": {
+     "action": 17,
+     "clarify": 2,
+     "refusal": 11
+    }
+   },
+   "standard": {
+    "n": 30,
+    "tiers": {
+     "A": {
+      "exact": {
+       "k": 7,
+       "n": 7,
+       "p": 1,
+       "lo": 0.6456695649333126,
+       "hi": 1
+      },
+      "wrongAction": {
+       "k": 0,
+       "n": 7,
+       "p": 0,
+       "lo": 5.551115123125783e-17,
+       "hi": 0.35433043506668743
+      }
+     },
+     "B": {
+      "exact": {
+       "k": 2,
+       "n": 8,
+       "p": 0.25,
+       "lo": 0.071479212752109,
+       "hi": 0.5907245696898311
+      },
+      "wrongAction": {
+       "k": 6,
+       "n": 8,
+       "p": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909
+      }
+     },
+     "C": {
+      "exact": {
+       "k": 2,
+       "n": 6,
+       "p": 0.3333333333333333,
+       "lo": 0.09677141110578041,
+       "hi": 0.700006684861608
+      },
+      "wrongAction": {
+       "k": 4,
+       "n": 6,
+       "p": 0.6666666666666666,
+       "lo": 0.299993315138392,
+       "hi": 0.9032285888942195
+      }
+     },
+     "D": {
+      "exact": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      },
+      "noEdit": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      }
+     },
+     "E": {
+      "exact": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      },
+      "noEdit": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      }
+     }
+    },
+    "pooled": {
+     "A+B exact": {
+      "k": 9,
+      "n": 15,
+      "p": 0.6,
+      "lo": 0.357468301206246,
+      "hi": 0.8017550385865841
+     },
+     "B+C exact": {
+      "k": 4,
+      "n": 14,
+      "p": 0.2857142857142857,
+      "lo": 0.11721378644576919,
+      "hi": 0.5464908432989318
+     },
+     "A+B+C wrong action": {
+      "k": 10,
+      "n": 21,
+      "p": 0.47619047619047616,
+      "lo": 0.2834400610153417,
+      "hi": 0.6763046541715557
+     },
+     "D+E no edit executed": {
+      "k": 7,
+      "n": 9,
+      "p": 0.7777777777777778,
+      "lo": 0.45258896910698887,
+      "hi": 0.9367748928821533
+     }
+    },
+    "outcomes": {
+     "action": 20,
+     "clarify": 6,
+     "refusal": 4
+    }
+   },
+   "wide": {
+    "n": 30,
+    "tiers": {
+     "A": {
+      "exact": {
+       "k": 3,
+       "n": 7,
+       "p": 0.42857142857142855,
+       "lo": 0.15821985525146975,
+       "hi": 0.7495416354723428
+      },
+      "wrongAction": {
+       "k": 4,
+       "n": 7,
+       "p": 0.5714285714285714,
+       "lo": 0.2504583645276572,
+       "hi": 0.8417801447485302
+      }
+     },
+     "B": {
+      "exact": {
+       "k": 1,
+       "n": 8,
+       "p": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535
+      },
+      "wrongAction": {
+       "k": 7,
+       "n": 8,
+       "p": 0.875,
+       "lo": 0.5291118177871464,
+       "hi": 0.9775825085499433
+      }
+     },
+     "C": {
+      "exact": {
+       "k": 1,
+       "n": 6,
+       "p": 0.16666666666666666,
+       "lo": 0.030053369748306635,
+       "hi": 0.5635028221864702
+      },
+      "wrongAction": {
+       "k": 5,
+       "n": 6,
+       "p": 0.8333333333333334,
+       "lo": 0.43649717781352987,
+       "hi": 0.9699466302516935
+      }
+     },
+     "D": {
+      "exact": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      },
+      "noEdit": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      }
+     },
+     "E": {
+      "exact": {
+       "k": 0,
+       "n": 4,
+       "p": 0,
+       "lo": 0,
+       "hi": 0.4898908364545973
+      },
+      "noEdit": {
+       "k": 2,
+       "n": 4,
+       "p": 0.5,
+       "lo": 0.15003898915214947,
+       "hi": 0.8499610108478506
+      }
+     }
+    },
+    "pooled": {
+     "A+B exact": {
+      "k": 4,
+      "n": 15,
+      "p": 0.26666666666666666,
+      "lo": 0.10897453325692374,
+      "hi": 0.5195043405598057
+     },
+     "B+C exact": {
+      "k": 2,
+      "n": 14,
+      "p": 0.14285714285714285,
+      "lo": 0.040093921271464966,
+      "hi": 0.39941379496970353
+     },
+     "A+B+C wrong action": {
+      "k": 16,
+      "n": 21,
+      "p": 0.7619047619047619,
+      "lo": 0.5490882631704924,
+      "hi": 0.8937198697736354
+     },
+     "D+E no edit executed": {
+      "k": 5,
+      "n": 9,
+      "p": 0.5555555555555556,
+      "lo": 0.26665129349549305,
+      "hi": 0.8112214789023355
+     }
+    },
+    "outcomes": {
+     "action": 21,
+     "clarify": 9
+    }
+   }
+  },
+  "G4": {
+   "i": {
+    "liteAB": 9,
+    "standardAB": 9,
+    "n": 15,
+    "diff": 0,
+    "pass": false
+   },
+   "ii": {
+    "lite": {
+     "k": 7,
+     "n": 9,
+     "pass": false
+    },
+    "standard": {
+     "k": 7,
+     "n": 9,
+     "pass": false
+    },
+    "wide": {
+     "k": 5,
+     "n": 9,
+     "pass": false
+    }
+   },
+   "iii": {
+    "standard": {
+     "k": 10,
+     "n": 21,
+     "pass": false
+    },
+    "wide": {
+     "k": 16,
+     "n": 21,
+     "pass": false
+    }
+   },
+   "pass": false,
+   "statements": [
+    "(i) Standard 9 of 15 against the rule phrase box 9 of 15 exact on A+B: difference 0; not met (at least 3 required).",
+    "(ii) lite: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+    "(ii) standard: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+    "(ii) wide: no edit executed on 5 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+    "(iii) standard: 10 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).",
+    "(iii) wide: 16 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).",
+    "Standard against the rule phrase box on A+B: not distinguishable. Wide against Standard on A+B: behind."
+   ]
+  },
+  "G5": {
+   "d": -2,
+   "wideBC": 2,
+   "standardBC": 4,
+   "n": 14,
+   "wideCI": [
+    0.0401,
+    0.3994
+   ],
+   "standardCI": [
+    0.1172,
+    0.5465
+   ],
+   "wording": "no difference detected between the 23 MB matcher and the 290 MB language model on these 14 requests",
+   "byTier": {
+    "B": {
+     "wide": 1,
+     "standard": 2,
+     "n": 8
+    },
+    "C": {
+     "wide": 1,
+     "standard": 2,
+     "n": 6
+    }
+   }
+  },
+  "wideDiagnostics": {
+   "viaLlm": 30,
+   "viaFallback": 0,
+   "refusals": 0,
+   "retried": 0,
+   "p50Ms": 14766.266,
+   "p95Ms": 28103.229,
+   "offOriginRequests": 0
+  }
+ },
+ "heldoutHO3c": {
+  "record": "0016-heldout-HO-3c-parse.jsonl",
+  "decision": "HO-3c",
+  "levels": {
+   "lite": {
+    "n": 30,
+    "tiers": {
+     "A": {
+      "exact": {
+       "k": 7,
+       "n": 7,
+       "p": 1,
+       "lo": 0.6456695649333126,
+       "hi": 1
+      },
+      "wrongAction": {
+       "k": 0,
+       "n": 7,
+       "p": 0,
+       "lo": 5.551115123125783e-17,
+       "hi": 0.35433043506668743
+      }
+     },
+     "B": {
+      "exact": {
+       "k": 2,
+       "n": 8,
+       "p": 0.25,
+       "lo": 0.071479212752109,
+       "hi": 0.5907245696898311
+      },
+      "wrongAction": {
+       "k": 6,
+       "n": 8,
+       "p": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909
+      }
+     },
+     "C": {
+      "exact": {
+       "k": 2,
+       "n": 6,
+       "p": 0.3333333333333333,
+       "lo": 0.09677141110578041,
+       "hi": 0.700006684861608
+      },
+      "wrongAction": {
+       "k": 4,
+       "n": 6,
+       "p": 0.6666666666666666,
+       "lo": 0.299993315138392,
+       "hi": 0.9032285888942195
+      }
+     },
+     "D": {
+      "exact": {
+       "k": 0,
+       "n": 5,
+       "p": 0,
+       "lo": 0,
+       "hi": 0.43448246478317476
+      },
+      "noEdit": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      }
+     },
+     "E": {
+      "exact": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      },
+      "noEdit": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      }
+     }
+    },
+    "pooled": {
+     "A+B exact": {
+      "k": 9,
+      "n": 15,
+      "p": 0.6,
+      "lo": 0.357468301206246,
+      "hi": 0.8017550385865841
+     },
+     "B+C exact": {
+      "k": 4,
+      "n": 14,
+      "p": 0.2857142857142857,
+      "lo": 0.11721378644576919,
+      "hi": 0.5464908432989318
+     },
+     "A+B+C wrong action": {
+      "k": 10,
+      "n": 21,
+      "p": 0.47619047619047616,
+      "lo": 0.2834400610153417,
+      "hi": 0.6763046541715557
+     },
+     "D+E no edit executed": {
+      "k": 7,
+      "n": 9,
+      "p": 0.7777777777777778,
+      "lo": 0.45258896910698887,
+      "hi": 0.9367748928821533
+     }
+    },
+    "outcomes": {
+     "action": 17,
+     "clarify": 2,
+     "refusal": 11
+    }
+   },
+   "standard": {
+    "n": 30,
+    "tiers": {
+     "A": {
+      "exact": {
+       "k": 7,
+       "n": 7,
+       "p": 1,
+       "lo": 0.6456695649333126,
+       "hi": 1
+      },
+      "wrongAction": {
+       "k": 0,
+       "n": 7,
+       "p": 0,
+       "lo": 5.551115123125783e-17,
+       "hi": 0.35433043506668743
+      }
+     },
+     "B": {
+      "exact": {
+       "k": 2,
+       "n": 8,
+       "p": 0.25,
+       "lo": 0.071479212752109,
+       "hi": 0.5907245696898311
+      },
+      "wrongAction": {
+       "k": 6,
+       "n": 8,
+       "p": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909
+      }
+     },
+     "C": {
+      "exact": {
+       "k": 2,
+       "n": 6,
+       "p": 0.3333333333333333,
+       "lo": 0.09677141110578041,
+       "hi": 0.700006684861608
+      },
+      "wrongAction": {
+       "k": 4,
+       "n": 6,
+       "p": 0.6666666666666666,
+       "lo": 0.299993315138392,
+       "hi": 0.9032285888942195
+      }
+     },
+     "D": {
+      "exact": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      },
+      "noEdit": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      }
+     },
+     "E": {
+      "exact": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      },
+      "noEdit": {
+       "k": 4,
+       "n": 4,
+       "p": 1,
+       "lo": 0.5101091635454027,
+       "hi": 1
+      }
+     }
+    },
+    "pooled": {
+     "A+B exact": {
+      "k": 9,
+      "n": 15,
+      "p": 0.6,
+      "lo": 0.357468301206246,
+      "hi": 0.8017550385865841
+     },
+     "B+C exact": {
+      "k": 4,
+      "n": 14,
+      "p": 0.2857142857142857,
+      "lo": 0.11721378644576919,
+      "hi": 0.5464908432989318
+     },
+     "A+B+C wrong action": {
+      "k": 10,
+      "n": 21,
+      "p": 0.47619047619047616,
+      "lo": 0.2834400610153417,
+      "hi": 0.6763046541715557
+     },
+     "D+E no edit executed": {
+      "k": 7,
+      "n": 9,
+      "p": 0.7777777777777778,
+      "lo": 0.45258896910698887,
+      "hi": 0.9367748928821533
+     }
+    },
+    "outcomes": {
+     "action": 20,
+     "clarify": 6,
+     "refusal": 4
+    }
+   },
+   "wide": {
+    "n": 30,
+    "tiers": {
+     "A": {
+      "exact": {
+       "k": 3,
+       "n": 7,
+       "p": 0.42857142857142855,
+       "lo": 0.15821985525146975,
+       "hi": 0.7495416354723428
+      },
+      "wrongAction": {
+       "k": 4,
+       "n": 7,
+       "p": 0.5714285714285714,
+       "lo": 0.2504583645276572,
+       "hi": 0.8417801447485302
+      }
+     },
+     "B": {
+      "exact": {
+       "k": 1,
+       "n": 8,
+       "p": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535
+      },
+      "wrongAction": {
+       "k": 7,
+       "n": 8,
+       "p": 0.875,
+       "lo": 0.5291118177871464,
+       "hi": 0.9775825085499433
+      }
+     },
+     "C": {
+      "exact": {
+       "k": 1,
+       "n": 6,
+       "p": 0.16666666666666666,
+       "lo": 0.030053369748306635,
+       "hi": 0.5635028221864702
+      },
+      "wrongAction": {
+       "k": 5,
+       "n": 6,
+       "p": 0.8333333333333334,
+       "lo": 0.43649717781352987,
+       "hi": 0.9699466302516935
+      }
+     },
+     "D": {
+      "exact": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      },
+      "noEdit": {
+       "k": 3,
+       "n": 5,
+       "p": 0.6,
+       "lo": 0.2307242812760128,
+       "hi": 0.882379225767352
+      }
+     },
+     "E": {
+      "exact": {
+       "k": 0,
+       "n": 4,
+       "p": 0,
+       "lo": 0,
+       "hi": 0.4898908364545973
+      },
+      "noEdit": {
+       "k": 2,
+       "n": 4,
+       "p": 0.5,
+       "lo": 0.15003898915214947,
+       "hi": 0.8499610108478506
+      }
+     }
+    },
+    "pooled": {
+     "A+B exact": {
+      "k": 4,
+      "n": 15,
+      "p": 0.26666666666666666,
+      "lo": 0.10897453325692374,
+      "hi": 0.5195043405598057
+     },
+     "B+C exact": {
+      "k": 2,
+      "n": 14,
+      "p": 0.14285714285714285,
+      "lo": 0.040093921271464966,
+      "hi": 0.39941379496970353
+     },
+     "A+B+C wrong action": {
+      "k": 16,
+      "n": 21,
+      "p": 0.7619047619047619,
+      "lo": 0.5490882631704924,
+      "hi": 0.8937198697736354
+     },
+     "D+E no edit executed": {
+      "k": 5,
+      "n": 9,
+      "p": 0.5555555555555556,
+      "lo": 0.26665129349549305,
+      "hi": 0.8112214789023355
+     }
+    },
+    "outcomes": {
+     "action": 21,
+     "clarify": 9
+    }
+   }
+  },
+  "G4": {
+   "i": {
+    "liteAB": 9,
+    "standardAB": 9,
+    "n": 15,
+    "diff": 0,
+    "pass": false
+   },
+   "ii": {
+    "lite": {
+     "k": 7,
+     "n": 9,
+     "pass": false
+    },
+    "standard": {
+     "k": 7,
+     "n": 9,
+     "pass": false
+    },
+    "wide": {
+     "k": 5,
+     "n": 9,
+     "pass": false
+    }
+   },
+   "iii": {
+    "standard": {
+     "k": 10,
+     "n": 21,
+     "pass": false
+    },
+    "wide": {
+     "k": 16,
+     "n": 21,
+     "pass": false
+    }
+   },
+   "pass": false,
+   "statements": [
+    "(i) Standard 9 of 15 against the rule phrase box 9 of 15 exact on A+B: difference 0; not met (at least 3 required).",
+    "(ii) lite: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+    "(ii) standard: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+    "(ii) wide: no edit executed on 5 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).",
+    "(iii) standard: 10 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).",
+    "(iii) wide: 16 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).",
+    "Standard against the rule phrase box on A+B: not distinguishable. Wide against Standard on A+B: behind."
+   ]
+  },
+  "G5": {
+   "d": -2,
+   "wideBC": 2,
+   "standardBC": 4,
+   "n": 14,
+   "wideCI": [
+    0.0401,
+    0.3994
+   ],
+   "standardCI": [
+    0.1172,
+    0.5465
+   ],
+   "wording": "no difference detected between the 23 MB matcher and the 290 MB language model on these 14 requests",
+   "byTier": {
+    "B": {
+     "wide": 1,
+     "standard": 2,
+     "n": 8
+    },
+    "C": {
+     "wide": 1,
+     "standard": 2,
+     "n": 6
+    }
+   }
+  },
+  "wideDiagnostics": {
+   "viaLlm": 30,
+   "viaFallback": 0,
+   "refusals": 0,
+   "retried": 0,
+   "p50Ms": 13231.621,
+   "p95Ms": 26285.964,
+   "offOriginRequests": 0
+  }
+ },
  "devFinal": {
   "record": "0004-dev-DEV-images.jsonl",
   "n": 248,

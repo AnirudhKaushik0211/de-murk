@@ -114,7 +114,7 @@ Shipped and frozen Auto-correct constants: redGain = 0.6, wbStrength = 0.75, lev
 
 ## Lite rule phrase box, dev parse run (30 dev requests; not AI)
 
-Record `0003-dev-DEV-parse.jsonl`. The held-out parse decisions (HO-3a, HO-3b, HO-3c) are not run in M7; they belong to M9 and are registered but not runnable. Proportions are k of n with Wilson 95 % intervals. With 4 to 8 requests per tier these intervals are wide and no tier has a pass mark.
+Record `0003-dev-DEV-parse.jsonl`. This is the M7 dev run of the rules alone; the held-out parse results of every level are in the M9 section below. Proportions are k of n with Wilson 95 % intervals. With 4 to 8 requests per tier these intervals are wide and no tier has a pass mark.
 
 | Group | Exact or no-edit | Wilson 95 % |
 |---|---|---|
@@ -175,7 +175,7 @@ eval-plan 9.4 requires Spearman at least 0.99 between the depth maps of the brow
 
 ## Standard matcher (on-device AI), dev parse run (M8, dev only)
 
-Record `0009-dev-DEV-parse.jsonl` (STANDARD on-device matcher (AI): Xenova/all-MiniLM-L6-v2 q8 embeddings, onnxruntime-node CPU, src/lang/matcher.mjs), thresholds tau_hi 0.5, tau_lo 0.35, delta 0.12. The held-out parse decisions are M9. Side by side with the Lite rule phrase box (`0003-dev-DEV-parse.jsonl`); differences below 3 requests on a pooled group are not distinguishable (eval-plan 5.1).
+Record `0009-dev-DEV-parse.jsonl` (STANDARD on-device matcher (AI): Xenova/all-MiniLM-L6-v2 q8 embeddings, onnxruntime-node CPU, src/lang/matcher.mjs), thresholds tau_hi 0.5, tau_lo 0.35, delta 0.12. The held-out parse results are in the M9 section below. Side by side with the Lite rule phrase box (`0003-dev-DEV-parse.jsonl`); differences below 3 requests on a pooled group are not distinguishable (eval-plan 5.1).
 
 | Group | Standard matcher | Lite rules |
 |---|---|---|
@@ -195,9 +195,147 @@ Threshold choice `matcher-tuning-dev-2.json` (dev only, 27 combinations; rule: f
 
 Only 9 dev requests are non-actionable, so the thresholds are weakly identified. In the browser the matcher gave the same plan as this Node run on all 30 dev requests (`docs/verification/m8-smoke-edge.json`).
 
+## Request decisions (M9): does the edit help, and how well does each level read requests?
+
+Pre-registered in `eval/gates.json`: G3 (HO-3a) needs a median dE00 improvement of the gold plan (A5) over Lite auto-correct (A3) of at least 0.5, with a bootstrap interval above 0, in at least half of the image-tagged actionable held-out request groups (a group is one request on the held-out images that carry its tag). G4 (HO-3b) and G5 (HO-3c) are the parse gates over the pooled held-out groups (A+B 15, A+B+C 21, D+E 9, B+C 14). The request keys were frozen once, before HO-3a (TUNING-PROTOCOL Amendment A3), and HO-3b and HO-3c ran on the same frozen file. Wide results apply to the f16 build only (Qwen2.5-0.5B-Instruct q4f16_1 on WebGPU in headless Edge); the f32 build is claimed only as "produced schema-valid output on the dev requests" (M0).
+
+### Held-out result HO-3a (one run): G3, the value of the intended edit
+
+Record `0014-heldout-HO-3a-images.jsonl` (SHA-256 `f5d89ed57d33b5696c7335a8a1bf7333cfc9bc03727cc52b01e5266415a545a5`), code commit `3a40203579fde329b2489dbd137fa2d589cbe23d`, 642 held-out images, 2775 image and request pairs, 274 s. A3 was not recomputed: its dE00 comes from `0005-heldout-HO-1-images.jsonl`. Region parts use the Lite water heuristic, accepted unchanged ("proposed mask accepted unchanged", eval-plan 5.3).
+
+| Request | Tier | Tag | Images | Median dE00 improvement of A5 over A3 (95 % interval) | Win rate | Group passes |
+|---|---|---|---|---|---|---|
+| R02 | A | flat | 191 | -0.257 (-0.342 to -0.177) | 32.5 % | no |
+| R04 | A | washed | 209 | 0.022 (-0.036 to 0.073) | 52.1 % | no |
+| R08 | A | hazy | 208 | 1.378 (1.018 to 1.697) | 77.9 % | yes |
+| R10 | B | washed | 209 | -0.266 (-0.358 to -0.148) | 34.4 % | no |
+| R12 | B | dark | 145 | -1.322 (-1.881 to -0.794) | 32.4 % | no |
+| R13 | B | redweak | 145 | -0.391 (-0.542 to -0.286) | 27.6 % | no |
+| R16 | B | dark | 145 | -0.211 (-0.304 to -0.128) | 35.9 % | no (water mask found on 144) |
+| R18 | C | dark | 145 | -0.558 (-0.795 to -0.232) | 33.1 % | no (water mask found on 144) |
+| R19 | C | blue | 154 | -0.993 (-1.287 to -0.585) | 27.3 % | no |
+| R20 | C | blue | 154 | -0.140 (-0.445 to 0.343) | 47.4 % | no |
+| R34 | A | dark | 145 | -7.370 (-7.912 to -6.431) | 17.2 % | no |
+| R36 | A | redweak | 145 | -0.198 (-0.262 to -0.134) | 27.6 % | no |
+| R41 | B | flat | 191 | -0.257 (-0.342 to -0.177) | 32.5 % | no |
+| R42 | B | blue | 154 | -0.182 (-0.246 to -0.108) | 28.6 % | no |
+| R44 | B | redweak | 145 | -0.391 (-0.542 to -0.286) | 27.6 % | no |
+| R50 | C | redweak | 145 | -0.039 (-0.395 to 0.273) | 48.3 % | no |
+| R52 | C | dark | 145 | -0.211 (-0.304 to -0.128) | 35.9 % | no (water mask found on 144) |
+
+**G3 result: FAIL.** 1 of 17 groups pass; 9 were needed. Applying the user's intended edit after auto-correct did not move colour toward the references.
+
+This is the pre-registered honest-null wording. Consequence registered in eval-plan 7: the request layer is described as convenience and transparency, not accuracy. It does not say that requests are useless: the references are the best of 12 existing methods, not what a given user asked for, and a request such as "darker" can move away from them by design.
+
+### Development split, arm A5 (dev only)
+
+Record `0012-dev-DEV-images.jsonl`, 248 dev images, 1350 pairs, A3 computed alongside (dev only). 2 of 18 dev groups pass the G3 group condition. Dev numbers are not evidence for any claim.
+
+| Request | Tier | Tag | Images | Median dE00 improvement of A5 over A3 (95 % interval) | Win rate | Group passes |
+|---|---|---|---|---|---|---|
+| R01 | A | green | 75 | 0.133 (-0.161 to 0.347) | 58.7 % | no |
+| R03 | A | dark | 75 | -1.224 (-2.138 to -0.201) | 32.0 % | no (water mask found on 75) |
+| R05 | A | blue | 75 | -1.326 (-1.498 to -1.059) | 9.3 % | no |
+| R07 | A | redweak | 75 | -0.446 (-0.705 to -0.334) | 20.0 % | no |
+| R09 | B | green | 75 | 0.133 (-0.161 to 0.347) | 58.7 % | no |
+| R11 | B | hazy | 75 | 1.739 (1.145 to 2.384) | 80.0 % | yes |
+| R14 | B | dark | 75 | -8.474 (-10.661 to -6.080) | 12.0 % | no |
+| R17 | C | green | 75 | 0.148 (-0.164 to 0.444) | 56.0 % | no |
+| R31 | A | washed | 75 | -0.183 (-0.284 to -0.076) | 33.3 % | no |
+| R37 | B | green | 75 | 0.133 (-0.161 to 0.347) | 58.7 % | no |
+| R38 | B | hazy | 75 | 1.739 (1.145 to 2.384) | 80.0 % | yes |
+| R39 | B | dark | 75 | -0.358 (-1.269 to 0.408) | 45.3 % | no |
+| R40 | B | washed | 75 | -0.183 (-0.284 to -0.076) | 33.3 % | no |
+| R45 | C | green | 75 | -6.139 (-6.642 to -5.658) | 1.3 % | no |
+| R46 | C | flat | 75 | -0.217 (-0.492 to -0.078) | 36.0 % | no |
+| R47 | C | blue | 75 | -0.051 (-0.538 to 0.856) | 48.0 % | no |
+| R48 | C | dark | 75 | -1.306 (-1.870 to -0.497) | 28.0 % | no (water mask found on 75) |
+| R49 | C | green | 75 | -0.375 (-0.897 to 1.076) | 46.7 % | no |
+
+### Held-out result HO-3b (one run): G4
+
+Record `0015-heldout-HO-3b-parse.jsonl` (SHA-256 `f83af251e66a6e09b1d5bdb485a8a1fe4468f8e7d56f2c514b5a358b75788cfc`), code commit `d9b2abc479e033fd385fc1d1f6471bacad405e2f`, 30 held-out requests, every level installed (Regions included). Language model: llm-f16, prompt P2, Edg/158.0.4370.61, adapter intel xe-lpg. Proportions are k of n with Wilson 95 % intervals; no tier has a pass mark, and differences under 3 requests on a pooled group are "not distinguishable".
+
+| Group | Lite rules (not AI) | Standard matcher | Wide language model |
+|---|---|---|---|
+| A+B exact | 9 of 15 (36 % to 80 %) | 9 of 15 (36 % to 80 %) | 4 of 15 (11 % to 52 %) |
+| B+C exact | 4 of 14 (12 % to 55 %) | 4 of 14 (12 % to 55 %) | 2 of 14 (4 % to 40 %) |
+| A+B+C wrong action | 10 of 21 (28 % to 68 %) | 10 of 21 (28 % to 68 %) | 16 of 21 (55 % to 89 %) |
+| D+E no edit executed | 7 of 9 (45 % to 94 %) | 7 of 9 (45 % to 94 %) | 5 of 9 (27 % to 81 %) |
+| Tier A exact | 7 of 7 | 7 of 7 | 3 of 7 |
+| Tier B exact | 2 of 8 | 2 of 8 | 1 of 8 |
+| Tier C exact | 2 of 6 | 2 of 6 | 1 of 6 |
+| Tier D exact | 0 of 5 | 3 of 5 | 3 of 5 |
+| Tier E exact | 4 of 4 | 4 of 4 | 0 of 4 |
+
+| G4 sub-condition | Measured | Result |
+|---|---|---|
+| (i) Standard minus rules, exact on A+B (n = 15), at least 3 | 9 minus 9 = 0 | not met |
+| (ii) lite: no edit executed on D+E, at least 8 of 9 | 7 of 9 | not met |
+| (ii) standard: no edit executed on D+E, at least 8 of 9 | 7 of 9 | not met |
+| (ii) wide: no edit executed on D+E, at least 8 of 9 | 5 of 9 | not met |
+| (iii) standard: wrong actions on A+B+C, at most 2 of 21 | 10 of 21 | not met |
+| (iii) wide: wrong actions on A+B+C, at most 2 of 21 | 16 of 21 | not met |
+
+**G4 result: FAIL (at least one sub-condition not met).** Each sub-condition is reported separately:
+
+- (i) Standard 9 of 15 against the rule phrase box 9 of 15 exact on A+B: difference 0; not met (at least 3 required).
+- (ii) lite: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).
+- (ii) standard: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).
+- (ii) wide: no edit executed on 5 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).
+- (iii) standard: 10 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).
+- (iii) wide: 16 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).
+- Standard against the rule phrase box on A+B: not distinguishable. Wide against Standard on A+B: behind.
+
+Wide diagnostics: 30 requests answered by the language model, 0 by the Standard matcher after a refusal, 0 refusals; 0 needed the retry; parse time p50 14.8 s, p95 28.1 s on this machine; 0 off-origin requests.
+
+### Held-out result HO-3c (one run): G5
+
+Record `0016-heldout-HO-3c-parse.jsonl` (SHA-256 `2d600e57acfab91401f3c180f1fdc03788e370b577be35ab5c60220163f307a7`), code commit `5b30d1e8869dd16fa969009d3d5dd09ece9f6b35`, 30 held-out requests, every level installed (Regions included). Language model: llm-f16, prompt P2, Edg/158.0.4370.61, adapter intel xe-lpg. Proportions are k of n with Wilson 95 % intervals; no tier has a pass mark, and differences under 3 requests on a pooled group are "not distinguishable".
+
+| Group | Lite rules (not AI) | Standard matcher | Wide language model |
+|---|---|---|---|
+| A+B exact | 9 of 15 (36 % to 80 %) | 9 of 15 (36 % to 80 %) | 4 of 15 (11 % to 52 %) |
+| B+C exact | 4 of 14 (12 % to 55 %) | 4 of 14 (12 % to 55 %) | 2 of 14 (4 % to 40 %) |
+| A+B+C wrong action | 10 of 21 (28 % to 68 %) | 10 of 21 (28 % to 68 %) | 16 of 21 (55 % to 89 %) |
+| D+E no edit executed | 7 of 9 (45 % to 94 %) | 7 of 9 (45 % to 94 %) | 5 of 9 (27 % to 81 %) |
+| Tier A exact | 7 of 7 | 7 of 7 | 3 of 7 |
+| Tier B exact | 2 of 8 | 2 of 8 | 1 of 8 |
+| Tier C exact | 2 of 6 | 2 of 6 | 1 of 6 |
+| Tier D exact | 0 of 5 | 3 of 5 | 3 of 5 |
+| Tier E exact | 4 of 4 | 4 of 4 | 0 of 4 |
+
+**G5 (descriptive, pre-registered wording): d = -2** (Wide 2 minus Standard 4 exact on B+C, n = 14; Wilson 95 %: Wide 4 % to 40 %, Standard 12 % to 55 %). Wording: "no difference detected between the 23 MB matcher and the 290 MB language model on these 14 requests". By tier: B 1 against 2 of 8, C 1 against 2 of 6.
+
+Wide diagnostics: 30 requests answered by the language model, 0 by the Standard matcher after a refusal, 0 refusals; 0 needed the retry; parse time p50 13.2 s, p95 26.3 s on this machine; 0 off-origin requests.
+
+### Language-model prompt choice (dev only, Amendment A3)
+
+Rule: fewest wrong actions, then fewest unneeded clarifications, then most exact, then P1 (Amendment A3). P1 (record `0010-dev-DEV-parse.jsonl`): 14 wrong actions, 3 unneeded clarifications, 11 exact of 30; P2 (record `0011-dev-DEV-parse.jsonl`): 10 wrong actions, 7 unneeded clarifications, 11 exact of 30. Chosen: P2.
+
+### Development split, all three levels on the frozen parameters (dev only)
+
+Record `0013-dev-DEV-parse.jsonl`.
+
+| Group | Lite rules (not AI) | Standard matcher | Wide language model |
+|---|---|---|---|
+| A+B exact | 9 of 15 (36 % to 80 %) | 10 of 15 (42 % to 85 %) | 5 of 15 (15 % to 58 %) |
+| B+C exact | 8 of 14 (33 % to 79 %) | 9 of 14 (39 % to 84 %) | 3 of 14 (8 % to 48 %) |
+| A+B+C wrong action | 6 of 21 (14 % to 50 %) | 5 of 21 (11 % to 45 %) | 14 of 21 (45 % to 83 %) |
+| D+E no edit executed | 8 of 9 (57 % to 98 %) | 8 of 9 (57 % to 98 %) | 6 of 9 (35 % to 88 %) |
+| Tier A exact | 7 of 7 | 7 of 7 | 4 of 7 |
+| Tier B exact | 2 of 8 | 3 of 8 | 1 of 8 |
+| Tier C exact | 6 of 6 | 6 of 6 | 2 of 6 |
+| Tier D exact | 3 of 5 | 4 of 5 | 4 of 5 |
+| Tier E exact | 4 of 4 | 4 of 4 | 0 of 4 |
+
+### AC-22 with the real language model
+
+`eval/results/adversarial-wide.json`: 200 adversarial and fuzz requests (malformed, over-long, injection-style, out-of-schema, random) through the language model with no fallback. 200 of 200 outcomes were a plan that passed the validator or an honest refusal (refused-before-model 44, clarification 90, plan-without-edits 19, plan-with-edits 46, refusal 1); AC-22 holds. A valid plan can still be an edit the user did not want (10 of the 40 injection-style and 13 of the 40 out-of-schema requests produced colour edits): AC-22 checks that nothing outside the fixed edits can happen, not that the model understood.
+
 ## Not run yet
 
-G3 (HO-3a), G4 (HO-3b) and G5 (HO-3c) need M9 and every request level installed; they are registered in `eval/gates.json` as not runnable. Arms A5 to A8 do not exist yet. No held-out parse run was made. The 24 hand-annotated mask spot checks of eval-plan 8 (IoU of the water heuristic and of the text-prompted masks) need owner annotation and have not been made.
+Arms A6 to A8 as image arms (the parsed plans applied to the images) are not part of any gate and were not run; the parse quality of each level is reported above. The 24 hand-annotated mask spot checks of eval-plan 8 (IoU of the water heuristic and of the text-prompted masks) need owner annotation and have not been made. The CLIPSeg-mask variant of the gold arm (eval-plan 5.3) was not recorded (TUNING-PROTOCOL Amendment A3).
 
 ## Limits and caveats
 
@@ -207,7 +345,7 @@ G3 (HO-3a), G4 (HO-3b) and G5 (HO-3c) need M9 and every request level installed;
 - A9 (oracle) sees the reference and covers five parameters only; it is context for Q6, not a target. It can be worse than another arm on a single image.
 - The Auto-correct constants were fitted on the dev split and then constrained by the synthetic tests (see the tuning section). Held-out numbers are the honest ones.
 - The five-parameter oracle (A9) cannot reproduce the generic stretch (A1), which stretches each colour channel separately (no parameter of the oracle does that) and clips more values than Lite does (see the clipped-share column). A1 can therefore be as close to the references as the oracle or closer, and the A9 numbers are not a ceiling for any method.
-- The rule phrase box was written in M6, before the request set was measured, and the plan's example phrases were part of its design material; its dev numbers may be optimistic for phrasing it was built around. No held-out parse run exists.
+- The rule phrase box was written in M6, before the request set was measured, and the plan's example phrases were part of its design material; its dev numbers may be optimistic for phrasing it was built around. Its held-out parse result is in the M9 section (HO-3b).
 - Dev record 0004 was started with an untracked parse record in the working tree, so its header says codeDirty; the code was the committed tree. The held-out record 0005 was run on a clean tree.
 - Decoding is by `pngjs` and `jpeg-js`; four files named `.png` are JPEG data (decoded by magic bytes). The full browser-versus-Node pipeline parity test (AC-30) is not done; M8 checked the depth model output (Spearman, above) and the matcher plans only.
 - Arm A4 is benchmarked with the uint8 depth file on onnxruntime-node (CPU); the product runs the same file on ONNX Runtime Web (WASM). No claim is made about any other variant.
@@ -228,8 +366,15 @@ Chain of record files (each header stores the SHA-256 of the previous file; `nod
 | 0007-dev-DEV-images.jsonl | dev | DEV | 248 | `f1d7e495528f7ced...` |
 | 0008-heldout-HO-2-images.jsonl | heldout | HO-2 | 642 | `47052ea8e6a16f0c...` |
 | 0009-dev-DEV-parse.jsonl | dev | DEV | 30 | `ce873cbcba71eac4...` |
+| 0010-dev-DEV-parse.jsonl | dev | DEV | 30 | `1a1ae1af308a32a8...` |
+| 0011-dev-DEV-parse.jsonl | dev | DEV | 30 | `702ba0e17077fb6a...` |
+| 0012-dev-DEV-images.jsonl | dev | DEV | 1350 | `ac2e379ccb9c8137...` |
+| 0013-dev-DEV-parse.jsonl | dev | DEV | 90 | `9c7b8c2f4a8cd272...` |
+| 0014-heldout-HO-3a-images.jsonl | heldout | HO-3a | 2775 | `f5d89ed57d33b569...` |
+| 0015-heldout-HO-3b-parse.jsonl | heldout | HO-3b | 90 | `f83af251e66a6e09...` |
+| 0016-heldout-HO-3c-parse.jsonl | heldout | HO-3c | 90 | `2d600e57acfab914...` |
 
 ## Frozen parameters
 
-`eval/params-frozen.json` has 48 keys, each with an owner (core, A4 or request). The held-out record stores a full copy and its hash (`32c7868bbaab1efde583b581cc0ab2fa23c49e884bd4620c0abd8ef477873118`). Core keys are locked from HO-1 on.
+`eval/params-frozen.json` has 49 keys, each with an owner (core, A4 or request). The held-out record stores a full copy and its hash (`32c7868bbaab1efde583b581cc0ab2fa23c49e884bd4620c0abd8ef477873118`). Core keys are locked from HO-1 on.
 

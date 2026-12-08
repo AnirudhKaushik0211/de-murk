@@ -69,7 +69,30 @@ No-reference scores (G7, descriptive): UCIQE and UIQM put the no-change image ab
 
 Monocular depth did not improve colour correction on underwater images.
 
-What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part, and nothing yet about how well the on-device matcher parses requests (no held-out parse run). Full tables, tuning history and records: `docs/EVAL-REPORT.md` and `eval/records/`.
+**Gate G3 (value of the intended edit): fail.** Applying each request's expected edit after Lite auto-correct (the gold plan, no request layer) improved median dE00 by at least 0.5 with an interval above 0 in 1 of 17 held-out request groups (9 needed).
+
+Applying the user's intended edit after auto-correct did not move colour toward the references.
+
+**Gate G4 (parse quality on 30 held-out requests): fail.**
+
+| Pooled group | Rule phrase box (not AI) | Standard matcher (23 MB) | Wide language model (290 MB) |
+|---|---|---|---|
+| A+B exact | 9 of 15 | 9 of 15 | 4 of 15 |
+| B+C exact | 4 of 14 | 4 of 14 | 2 of 14 |
+| A+B+C wrong action | 10 of 21 | 10 of 21 | 16 of 21 |
+| D+E no edit executed | 7 of 9 | 7 of 9 | 5 of 9 |
+
+- (i) Standard 9 of 15 against the rule phrase box 9 of 15 exact on A+B: difference 0; not met (at least 3 required).
+- (ii) lite: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).
+- (ii) standard: no edit executed on 7 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).
+- (ii) wide: no edit executed on 5 of 9 non-actionable requests (D+E); not met (at least 8 of 9 required).
+- (iii) standard: 10 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).
+- (iii) wide: 16 wrong actions of 21 actionable requests (A+B+C); not met (at most 2 allowed).
+- Standard against the rule phrase box on A+B: not distinguishable. Wide against Standard on A+B: behind.
+
+**G5 (matcher versus language model on the 14 loose and compound held-out requests, descriptive): d = -2.** No difference detected between the 23 MB matcher and the 290 MB language model on these 14 requests (Wide 2 of 14, Standard 4 of 14). Wide results apply to the 16-bit build only.
+
+What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part, and a request set of 60 written requests (30 held out), so the parse intervals are wide. Full tables, tuning history and records: `docs/EVAL-REPORT.md` and `eval/records/`.
 <!-- eval-results:end -->
 ## Licence
 
