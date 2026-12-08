@@ -1,4 +1,4 @@
-﻿// Change report (design 19, FR-16, AC-11): what an edit did, measured on the analysis proxy and written in plain language.
+// Change report (design 19, FR-16, AC-11): what an edit did, measured on the analysis proxy and written in plain language.
 // Inputs are the original proxy P0, the edited proxy P1 (same size), the provenance map, the EditState, optional masks and the water-colour estimate.
 // Every number is computed here from pixels; the sentences are templates keyed by parameter. Nothing in this module changes pixels.
 import { SRGB_TO_LINEAR, linearToLab, ciede2000, hueDegrees } from '../core/colour.mjs';
@@ -125,7 +125,7 @@ function sentenceFor(p, v, est) {
     default: return null;
   }
 }
-export function parameterSentences(state, est) {
+export function parameterSentences(state, est, depth = null) {
   const out = [];
   const id = identityState();
   for (const p of PARAMS) {
@@ -139,17 +139,20 @@ export function parameterSentences(state, est) {
     const ops = Object.entries(r.ops).filter(([, v]) => v !== 0).map(([k, v]) => `${k.replace('_', ' ')} ${signed(v)}`);
     out.push({ id: `region-${i + 1}`, label: `Region ${i + 1}`, value: null, sentence: `Region ${i + 1} (mask "${r.mask}", feather ${r.feather} px): ${ops.length ? ops.join(', ') : 'no operations'}. It is applied on top of the whole-photo result, in list order.` });
   });
-  if (state.use_depth) out.push({ id: 'use_depth', label: 'Depth', value: true, sentence: 'Depth-aided estimate was used.' });
+  if (state.use_depth) {
+    const used = !!(depth && depth.used);
+    out.push({ id: 'use_depth', label: 'Depth', value: used, sentence: used ? 'Depth-aided estimate was used: the haze removal followed the distance of each part of the scene, with a separate fade per colour channel.' : `Depth was switched on but not used${depth && depth.reason ? ': ' + depth.reason : ''}. The estimate without depth was used.` });
+  }
   return out;
 }
 // Builds the report object (plain JSON-safe data).
-export function computeReport({ p0, p1, provenance = null, state, estimate = null, masks = [], name = '', fullWidth = 0, fullHeight = 0 }) {
+export function computeReport({ p0, p1, provenance = null, state, estimate = null, depth = null, masks = [], name = '', fullWidth = 0, fullHeight = 0 }) {
   const h0 = histograms(p0);
   const h1 = histograms(p1);
   const gen = provenance && provenance.length ? provenance.reduce((s, v) => s + (v ? 1 : 0), 0) / provenance.length : 0;
   const used = masks.filter((m) => m && m.data);
   const diff = colourDifference(p0, p1, used);
-  const sentences = parameterSentences(state, estimate);
+  const sentences = parameterSentences(state, estimate, depth);
   return {
     v: 1,
     image: { name, width: fullWidth || p0.width, height: fullHeight || p0.height, analysedWidth: p0.width, analysedHeight: p0.height },

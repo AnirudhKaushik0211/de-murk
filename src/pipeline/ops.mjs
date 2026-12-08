@@ -116,15 +116,12 @@ function regionOpsPlan(ops, analysis) {
 // masks: anything with get(id) returning {w, h, data (Uint8, 0..255), version} (a Map, or the MaskStore). Needed only when the state has regions.
 export function buildPlan(state, analysis, masks = null) {
   assertValid(state);
-  if (state.use_depth) {
-    throw new UweError('E_NOT_IMPLEMENTED', 'Depth-aided estimates are not part of the LITE level', false);
-  }
   const g = state.global;
   const key = JSON.stringify([g.red_recovery, g.white_balance, g.levels]);
   if (stageCache.analysis !== analysis || stageCache.key !== key) stageCache = { analysis, key, stage: computeStage(g, analysis) };
   const plan = {
     ...stageCache.stage,
-    dehaze: 0, bg: [0, 0, 0], tmap: analysis.tmap,
+    dehaze: 0, bg: [0, 0, 0], tmap: analysis.tmap, tmapRgb: null, depthUsed: false,
     exposure: 1, hasExposure: false,
     contrast: g.contrast * K.contrastStrength, saturation: g.saturation,
     identity: false,
@@ -142,6 +139,12 @@ export function buildPlan(state, analysis, masks = null) {
     plan.bg = bgv;
   }
 
+  // step 5 with depth (design 7.2, FR-33): when the switch is on and the fit of analysis.depth passed its guard, the dehaze uses one transmission map per channel,
+  // t_c(x) = exp(-beta_c (z(x) + z0_c)), instead of the single dark-channel map. Otherwise the Lite estimate is used, exactly as without the switch.
+  if (state.use_depth && analysis.depth && analysis.depth.used && analysis.depth.t) {
+    plan.tmapRgb = { width: analysis.depth.width, height: analysis.depth.height, data: analysis.depth.t };
+    plan.depthUsed = true;
+  }
   // step 6: exposure
   if (g.exposure !== 0) { plan.hasExposure = true; plan.exposure = Math.pow(2, g.exposure); }
 
@@ -238,9 +241,11 @@ function renderGlobal(src0, out0, W, H, x0, y0, w, h, plan) {
   let clipLow = 0, clipHigh = 0;
 
   // bilinear lookup tables for the transmission map (position-based, so tiling does not change the result)
+  const rgbT = dh > 0 && plan.tmapRgb ? plan.tmapRgb : null;
   let tw = 0, th = 0, td = null, cx0, cx1, cfx;
   if (dh > 0) {
-    tw = plan.tmap.width; th = plan.tmap.height; td = plan.tmap.data;
+    const tm = rgbT || plan.tmap;
+    tw = tm.width; th = tm.height; td = tm.data;
     cx0 = new Int32Array(w); cx1 = new Int32Array(w); cfx = new Float32Array(w);
     for (let i = 0; i < w; i++) {
       const fx = Math.min(tw - 1, Math.max(0, ((x0 + i + 0.5) / W) * tw - 0.5));
@@ -270,14 +275,27 @@ function renderGlobal(src0, out0, W, H, x0, y0, w, h, plan) {
       }
       if (dh > 0) {
         const a = cx0[i], c = cx1[i], f = cfx[i];
-        const t0 = td[ry0 * tw + a] * (1 - f) + td[ry0 * tw + c] * f;
-        const t1 = td[ry1 * tw + a] * (1 - f) + td[ry1 * tw + c] * f;
-        let t = t0 * (1 - rfy) + t1 * rfy;
-        if (t < tmin) t = tmin;
-        const inv = 1 / t;
-        r += dh * ((r - B0) * inv + B0 - r);
-        g += dh * ((g - B1) * inv + B1 - g);
-        b += dh * ((b - B2) * inv + B2 - b);
+        if (rgbT) {
+          // per-channel transmission planes (red, green, blue), bilinear like the single map
+          const plane = tw * th;
+          const o00 = ry0 * tw + a, o01 = ry0 * tw + c, o10 = ry1 * tw + a, o11 = ry1 * tw + c;
+          let tr = (td[o00] * (1 - f) + td[o01] * f) * (1 - rfy) + (td[o10] * (1 - f) + td[o11] * f) * rfy;
+          let tg = (td[plane + o00] * (1 - f) + td[plane + o01] * f) * (1 - rfy) + (td[plane + o10] * (1 - f) + td[plane + o11] * f) * rfy;
+          let tb = (td[2 * plane + o00] * (1 - f) + td[2 * plane + o01] * f) * (1 - rfy) + (td[2 * plane + o10] * (1 - f) + td[2 * plane + o11] * f) * rfy;
+          if (tr < tmin) tr = tmin; if (tg < tmin) tg = tmin; if (tb < tmin) tb = tmin;
+          r += dh * ((r - B0) / tr + B0 - r);
+          g += dh * ((g - B1) / tg + B1 - g);
+          b += dh * ((b - B2) / tb + B2 - b);
+        } else {
+          const t0 = td[ry0 * tw + a] * (1 - f) + td[ry0 * tw + c] * f;
+          const t1 = td[ry1 * tw + a] * (1 - f) + td[ry1 * tw + c] * f;
+          let t = t0 * (1 - rfy) + t1 * rfy;
+          if (t < tmin) t = tmin;
+          const inv = 1 / t;
+          r += dh * ((r - B0) * inv + B0 - r);
+          g += dh * ((g - B1) * inv + B1 - g);
+          b += dh * ((b - B2) * inv + B2 - b);
+        }
       }
       if (expOn) { r *= expM; g *= expM; b *= expM; }
       if (labOn) {

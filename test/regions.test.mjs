@@ -72,9 +72,12 @@ test('a region that names a missing mask is refused with a clear error, not rend
   assert.throws(() => buildPlan(withRegion('nope', { exposure: 0.5 }), an, new Map()), (e) => e.code === 'E_STATE');
   assert.throws(() => buildPlan(withRegion('nope', { exposure: 0.5 }), an), (e) => e.code === 'E_STATE');
 });
-test('use_depth is still not implemented at this level', () => {
+test('use_depth without a depth fit falls back to the Lite estimate (M8 implements the depth path; test/depth.test.mjs covers the fit)', () => {
   const s = identityState(); s.use_depth = true;
-  assert.throws(() => buildPlan(s, an), (e) => e.code === 'E_NOT_IMPLEMENTED');
+  const p = buildPlan(s, an);
+  assert.equal(p.depthUsed, false);
+  assert.equal(p.tmapRgb, null);
+  assert.equal(hash(renderImage(img, s, an)), hash(img));
 });
 test('colour match: moves colours, strength 0 is the identity, and it needs no mask', () => {
   const s = identityState();

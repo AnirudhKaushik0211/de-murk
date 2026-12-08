@@ -1,11 +1,12 @@
-﻿import './lockdown.mjs';
+import './lockdown.mjs';
 // Pipeline worker (design 6.1): decode, analyse, render previews, tiled export, masks, change report, looks and sets. All pixel work happens here,
 // off the main thread.
 // Protocol: request {id, type, payload}; response {id, ok:true, result} or {id, ok:false, error:{code, message, recoverable}}; progress {id, type:'progress', done, total}.
 // The lockdown message {type:'uwe-blocked'} can also arrive on this channel and is handled by the page.
 import { UweError } from '../core/errors.mjs';
 import { downscale, flattenAlphaOnWhite } from '../pipeline/proxy.mjs';
-import { analyse, autoCorrectState, labStats, colourMatchFromStats } from '../pipeline/analyse.mjs';
+import { analyse, autoCorrectState, labStats, colourMatchFromStats, ANALYSIS_SIDE } from '../pipeline/analyse.mjs';
+import { depthEstimate, describeDepth } from '../pipeline/depth.mjs';
 import { renderImage } from '../pipeline/render.mjs';
 import { renderTiled, TILE_SIZE } from '../pipeline/tiles.mjs';
 import { validateEditState, validateLook, cloneState } from '../core/schema.mjs';
@@ -136,9 +137,20 @@ function report({ state, name, maskIds }) {
   const p1 = renderImage(c.proxy, state, c.analysis, null, masks);
   const ms = (maskIds || []).map(({ id, label }) => { const m = masks.get(id); return m ? { label, data: m.data, w: m.w, h: m.h } : null; }).filter(Boolean);
   const t0 = performance.now();
-  const rep = computeReport({ p0: c.proxy, p1, provenance: p1.provenance, state, estimate: c.analysis.estimate, masks: ms, name: name || c.name, fullWidth: c.full.width, fullHeight: c.full.height });
+  const rep = computeReport({ p0: c.proxy, p1, provenance: p1.provenance, state, estimate: c.analysis.estimate, depth: c.analysis.depth || null, masks: ms, name: name || c.name, fullWidth: c.full.width, fullHeight: c.full.height });
   return { result: { report: rep, ms: performance.now() - t0 } };
 }
+// ---- depth (M8, FR-33): the page sends the depth map the on-device model produced; the fit and the transmission maps are computed here with fixed arithmetic ----
+function setDepth({ width, height, buffer }) {
+  const c = need();
+  if (!(width > 1 && height > 1) || !buffer || buffer.byteLength !== width * height * 4) throw new UweError('E_DEPTH', 'The depth map does not have the stated size.');
+  const t0 = performance.now();
+  const fit = depthEstimate(downscale(c.proxy, ANALYSIS_SIDE), { width, height, data: new Float32Array(buffer) }, c.analysis.background);
+  c.analysis.depth = fit;
+  const d = describeDepth(fit);
+  return { result: { used: fit.used, reason: fit.reason, beta: fit.beta || null, k: fit.k || null, z0: fit.z0 || null, r2: fit.r2 === undefined ? null : fit.r2, patches: fit.patches || 0, text: d.text, ms: performance.now() - t0 } };
+}
+function clearDepth() { const c = need(); delete c.analysis.depth; return { result: {} }; }
 // ---- reference matching (M5) ----
 async function matchReference({ buffer, state, strength }) {
   const c = need();
@@ -215,7 +227,7 @@ function setOpenFile({ index }) {
   if (!it) throw new UweError('E_STATE', 'That photo is not in the set.');
   return load({ buffer: it.buffer.slice(0), name: it.name });
 }
-const handlers = { load, render, autocorrect, export: exportImage, release, setMask, dropMask, estimateWater, report, matchReference, lookFromImage, fitCurrent, setAdd, setClear, setApply, setOpenFile };
+const handlers = { setDepth, clearDepth, load, render, autocorrect, export: exportImage, release, setMask, dropMask, estimateWater, report, matchReference, lookFromImage, fitCurrent, setAdd, setClear, setApply, setOpenFile };
 self.onmessage = async (ev) => {
   const { id, type, payload } = ev.data || {};
   const h = handlers[type];
