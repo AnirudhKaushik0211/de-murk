@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 spike/models/
 spike/vendor/
 spike/data/
@@ -28,3 +28,7 @@ eval/**/*.rar
 eval/**/*.zip
 eval/**/*.7z
 .datasets/
+
+# Model weights stay out of git (M8). They are served from this local folder in development; hosting them is a later owner decision.
+models/*
+!models/README.md

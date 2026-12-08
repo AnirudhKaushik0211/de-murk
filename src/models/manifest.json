@@ -1,0 +1,148 @@
+{
+ "v": 1,
+ "unit": "MB means 10^6 bytes",
+ "modelsBase": "models/",
+ "cacheName": "uwe-models-v1",
+ "partCachePrefix": "uwe-part-",
+ "chunkBytes": 8000000,
+ "maxPartBytes": 64000000,
+ "cacheNames": [
+  "webllm/config",
+  "webllm/wasm",
+  "webllm/model"
+ ],
+ "note": "cacheNames are the Cache Storage names that WebLLM 0.2.89 creates (spike report M0 item 2). They are listed for the removal rule only; no WebLLM model is part of this build.",
+ "models": [
+  {
+   "id": "matcher",
+   "level": "standard",
+   "order": 1,
+   "name": "Request matcher",
+   "repo": "Xenova/all-MiniLM-L6-v2",
+   "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+   "variant": "onnx/model_quantized.onnx (8-bit)",
+   "backend": "wasm",
+   "licence": "Apache-2.0",
+   "source": "huggingface.co/Xenova/all-MiniLM-L6-v2",
+   "enables": "Understands loose wording such as \"it looks too sickly green\" and maps it to the fixed list of edits. It asks you when it is not sure. It never edits pixels.",
+   "time": "about 30 ms per phrase after it has loaded (about 2 s to load)",
+   "memory": "about 0.3 GB of memory while it runs (measured peak 305 MB)",
+   "files": [
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/config.json",
+     "size": 650,
+     "sha256": "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7"
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/special_tokens_map.json",
+     "size": 125,
+     "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/tokenizer.json",
+     "size": 711661,
+     "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/tokenizer_config.json",
+     "size": 366,
+     "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+    },
+    {
+     "path": "Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx",
+     "size": 22972370,
+     "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+    }
+   ]
+  },
+  {
+   "id": "depth",
+   "level": "standard",
+   "order": 2,
+   "name": "Depth for the water estimate",
+   "repo": "onnx-community/depth-anything-v2-small",
+   "revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
+   "variant": "onnx/model_uint8.onnx",
+   "backend": "wasm",
+   "licence": "Apache-2.0",
+   "source": "huggingface.co/onnx-community/depth-anything-v2-small",
+   "enables": "Estimates how far each part of the photo is from the camera, to refine the per-photo water-colour estimate. It is a toggle and the change report says whether it was used.",
+   "time": "about 3 s per photo on a mid-range laptop CPU",
+   "memory": "about 0.6 GB of memory while it runs (measured peak 562 MB)",
+   "files": [
+    {
+     "path": "onnx-community/depth-anything-v2-small/config.json",
+     "size": 38,
+     "sha256": "3aee5b9bc4f711ee885c2526d871f0c8c6c8c4b26b8e04253d0167f6a83264f5"
+    },
+    {
+     "path": "onnx-community/depth-anything-v2-small/preprocessor_config.json",
+     "size": 461,
+     "sha256": "03576db3c13dd0471fdf5f5e1428befcb95de063fe699879150b293dc9e0a2c6"
+    },
+    {
+     "path": "onnx-community/depth-anything-v2-small/onnx/model_uint8.onnx",
+     "size": 27258801,
+     "sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d"
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "level": "standard",
+   "order": 3,
+   "name": "Regions by name",
+   "repo": "Xenova/clipseg-rd64-refined",
+   "revision": "924dc94f85f58739f353f94258b33bc47eae4862",
+   "variant": "onnx/model_uint8.onnx",
+   "backend": "wasm",
+   "licence": "Apache-2.0 (base model CIDAS/clipseg-rd64-refined; the Xenova card states none)",
+   "source": "huggingface.co/Xenova/clipseg-rd64-refined",
+   "enables": "Proposes a rough mask for a named subject such as \"the diver\" or \"coral\". You see it as an overlay, edit it, and only then apply a region edit to it.",
+   "time": "slow: about 2 s per named subject after about 5 s of loading, on a mid-range laptop CPU",
+   "memory": "large: about 1 GB of memory while it runs (measured peak 975 MB)",
+   "files": [
+    {
+     "path": "Xenova/clipseg-rd64-refined/config.json",
+     "size": 794,
+     "sha256": "17e418f04a7728ce054371b7536c11965a71f2af147ed9beed6b8e11eaefa7b9"
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/merges.txt",
+     "size": 524619,
+     "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/preprocessor_config.json",
+     "size": 378,
+     "sha256": "f0ae4c1dd6bffbbfbb9aa2f461489dd72b41f6906743a8bfd258532f09c0332c"
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/special_tokens_map.json",
+     "size": 472,
+     "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/tokenizer.json",
+     "size": 2224080,
+     "sha256": "342739d4a4b111d4b1bda83a96f5c518e1b162cc597252ac89ded17681791d31"
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/tokenizer_config.json",
+     "size": 775,
+     "sha256": "d64e766f161ee704a0f5c90419b4d4181239d675e8176d94efdb1c64bbcb0055"
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/vocab.json",
+     "size": 862328,
+     "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+    },
+    {
+     "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx",
+     "size": 138145412,
+     "sha256": "ddbb836e96a8ad6f17035001a9d44e75fc03523a131c9b129dea74226854d4c5"
+    }
+   ]
+  }
+ ]
+}

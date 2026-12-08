@@ -1,1 +1,8 @@
-{ "sources": [] }
+{
+ "sources": [
+  { "name": "transformers.js (browser build)", "package": "@huggingface/transformers", "version": "3.8.1", "from": "dist/transformers.min.js", "to": "transformers/transformers.min.js" },
+  { "name": "onnxruntime-web loader (bundled in transformers.js 3.8.1)", "package": "@huggingface/transformers", "version": "3.8.1", "from": "dist/ort-wasm-simd-threaded.jsep.mjs", "to": "transformers/ort-wasm-simd-threaded.jsep.mjs" },
+  { "name": "onnxruntime-web wasm (bundled in transformers.js 3.8.1)", "package": "@huggingface/transformers", "version": "3.8.1", "from": "dist/ort-wasm-simd-threaded.jsep.wasm", "to": "transformers/ort-wasm-simd-threaded.jsep.wasm" },
+  { "name": "transformers.js licence (Apache-2.0)", "package": "@huggingface/transformers", "version": "3.8.1", "from": "LICENSE", "to": "transformers/LICENSE" }
+ ]
+}

@@ -12,6 +12,9 @@ export const HOST = '127.0.0.1';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, '..');
 const TOP = new Set(['index.html', 'sw.js', 'css', 'src', 'vendor', 'data', 'build-manifest.json']);
+// Model weights come from a local folder (default <repo>/models, git-ignored) and are served at /models/ whatever the root is.
+// Hosting them (a second Pages repository) is a later owner decision.
+export const MODELS_DIR = path.join(REPO, 'models');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png',
@@ -19,11 +22,12 @@ const TYPES = {
 };
 const HEADERS = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cross-origin-resource-policy': 'same-origin' };
 
-export function createServer({ root = REPO, port = 0, fixtures = false } = {}) {
+// range: false answers every request with the whole body (tests the no-Range resume path). log: an array that receives { path, status, range } per request (tests only).
+export function createServer({ root = REPO, port = 0, fixtures = false, models = MODELS_DIR, range: rangeOn = true, log = null } = {}) {
   const rootAbs = path.resolve(root);
   const fixturesDir = path.join(REPO, 'test', 'fixtures');
   const server = http.createServer((req, res) => {
-    const send = (status, headers, body) => { res.writeHead(status, { ...HEADERS, ...headers }); res.end(body); };
+    const send = (status, headers, body) => { if (log) log.push({ path: req.url, status, range: req.headers.range || null }); res.writeHead(status, { ...HEADERS, ...headers }); res.end(body); };
     const text = (status, msg) => send(status, { 'content-type': 'text/plain; charset=utf-8' }, msg);
     if (req.method !== 'GET' && req.method !== 'HEAD') return text(405, 'method not allowed');
     const host = String(req.headers.host || '');
@@ -35,6 +39,7 @@ export function createServer({ root = REPO, port = 0, fixtures = false } = {}) {
     let base = rootAbs;
     let rel = pathname.replace(/^\/+/, '');
     if (fixtures && rel.startsWith('__fixtures/')) { base = fixturesDir; rel = rel.slice('__fixtures/'.length); }
+    else if (rel.startsWith('models/') && models) { base = path.resolve(models); rel = rel.slice('models/'.length); }
     else if (!TOP.has(rel.split('/')[0])) return text(404, 'not found');
     const parts = rel.split('/');
     if (parts.some((p) => p.startsWith('.'))) return text(404, 'not found');
@@ -47,7 +52,8 @@ export function createServer({ root = REPO, port = 0, fixtures = false } = {}) {
     let start = 0;
     let end = st.size - 1;
     let status = 200;
-    const range = req.headers.range;
+    const range = rangeOn ? req.headers.range : undefined;
+    if (!rangeOn) delete headers['accept-ranges'];
     if (range && !range.includes(',')) {
       const m = /^bytes=(\d*)-(\d*)$/.exec(range);
       if (m && (m[1] !== '' || m[2] !== '')) {
@@ -59,6 +65,7 @@ export function createServer({ root = REPO, port = 0, fixtures = false } = {}) {
       }
     }
     headers['content-length'] = String(st.size === 0 ? 0 : end - start + 1);
+    if (log) log.push({ path: req.url, status, range: req.headers.range || null });
     res.writeHead(status, { ...HEADERS, ...headers });
     if (req.method === 'HEAD' || st.size === 0) return res.end();
     fs.createReadStream(full, { start, end }).pipe(res);
