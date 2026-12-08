@@ -15,11 +15,18 @@ import { PSNR_CAP } from '../metrics/psnr.mjs';
 import { SSIM } from '../metrics/ssim.mjs';
 import { UCIQE_COEFFS } from '../metrics/uciqe.mjs';
 import { UIQM_COEFFS, BLOCK, PLIP_GAMMA } from '../metrics/uiqm.mjs';
+import { DEPTH_TRANSFORM } from '../../src/pipeline/depth.mjs';
+import { MATCHER_GRID, MATCHER_THRESHOLDS } from '../../src/lang/matcher.mjs';
+import crypto from 'node:crypto';
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => fs.readFileSync(path.join(REPO_ROOT, rel));
 export const hashOfFiles = (rels) => sha256(rels.map((r) => `${r}\n${sha256(read(r))}\n`).join(''));
 export const METRIC_FILES = ['eval/metrics/common.mjs', 'eval/metrics/ciede.mjs', 'eval/metrics/psnr.mjs', 'eval/metrics/ssim.mjs', 'eval/metrics/uciqe.mjs', 'eval/metrics/uiqm.mjs', 'eval/metrics/index.mjs', 'src/core/colour.mjs'];
 export const RULE_FILES = ['src/lang/lexicon.mjs', 'src/lang/rules.mjs', 'src/lang/plan.mjs'];
+// A4: the depth input tensor, the transform and the depth-aided render step. request: the matcher code and its shipped exemplar copy.
+export const DEPTH_FILES = ['src/ai/preprocess.mjs', 'src/pipeline/depth.mjs', 'eval/lib/depth-node.mjs'];
+export const MATCHER_FILES = ['src/lang/matcher.mjs', 'src/lang/exemplars.json'];
+const modelSha = (repo, file) => { const p = path.join(REPO_ROOT, 'models', ...repo.split('/'), ...file.split('/')); return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex') : null; };
 export function buildFrozen() {
   const keys = {};
   const put = (owner, name, value) => { keys[`${owner}.${name}`] = { owner, value }; };
@@ -43,9 +50,11 @@ export function buildFrozen() {
   put('core', 'tags.definition', { tags: TAGS, quantile: TAG_QUANTILE });
   const tagsPath = path.join(REPO_ROOT, 'eval/tags.json');
   put('core', 'tags.thresholds', fs.existsSync(tagsPath) ? JSON.parse(fs.readFileSync(tagsPath, 'utf8')).thresholds : null);
-  // A4: depth (arm A4, M8). Values that do not exist yet are null and are set in M8 before HO-2.
-  put('A4', 'depth.model', { repo: 'onnx-community/depth-anything-v2-small', file: 'onnx/model_uint8.onnx', sha256: null });
-  put('A4', 'depth.transform', { percentileLo: 0.02, percentileHi: 0.98, unusableRange: 1e-6, patch: 16, rClamp: 0.98, huberDeltaMad: 1.35, pooledR2Min: 0.2, tMin: 0.2 });
+  // A4: depth (arm A4, M8), set in M8 before HO-2 and locked by it.
+  put('A4', 'depth.model', { repo: 'onnx-community/depth-anything-v2-small', file: 'onnx/model_uint8.onnx', sha256: modelSha('onnx-community/depth-anything-v2-small', 'onnx/model_uint8.onnx') });
+  put('A4', 'depth.transform', { ...DEPTH_TRANSFORM });
+  put('A4', 'depth.runtime', { library: '@huggingface/transformers 3.8.1', provider: 'onnxruntime-node CPU', dtype: 'uint8', input: 'src/ai/preprocess.mjs depthInput (longer side 518, multiple of 14, area resample, ImageNet normalisation)' });
+  put('A4', 'depth.source_sha256', hashOfFiles(DEPTH_FILES));
   // request: arms A5 to A8 (M9). Matcher thresholds, prompt and model hashes do not exist yet and are set before HO-3a.
   put('request', 'intent_table', INTENT_TABLE);
   put('request', 'fractions', FRACTIONS);
@@ -53,7 +62,8 @@ export function buildFrozen() {
   put('request', 'water_mask', { hueTolerance: 35, minChroma: 3 });
   put('request', 'requests.sha256', sha256(read('eval/requests.json')));
   put('request', 'exemplars.sha256', sha256(read('eval/exemplars.json')));
-  put('request', 'matcher', { tau_hi: null, tau_lo: null, delta: null, grid: null, model: null });
+  put('request', 'matcher', { ...MATCHER_THRESHOLDS, grid: MATCHER_GRID, model: { repo: 'Xenova/all-MiniLM-L6-v2', file: 'onnx/model_quantized.onnx', sha256: modelSha('Xenova/all-MiniLM-L6-v2', 'onnx/model_quantized.onnx') } });
+  put('request', 'matcher.source_sha256', hashOfFiles(MATCHER_FILES));
   put('request', 'llm', { model: null, prompt_sha256: null, schema_sha256: null, sampling: null });
   return { v: 1, note: 'Frozen parameters of eval-plan sections 3 and 7. Every key has an owner (core, A4 or request); core keys are locked by HO-1, A4 keys by HO-2, request keys by the first of HO-3a/b/c. null means "not defined yet; set by the owner decision before its run".', keys };
 }

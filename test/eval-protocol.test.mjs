@@ -277,7 +277,7 @@ test('guard: REFUSAL when a core key differs from the previous held-out record (
   const g = clone(gatesFile()); g.decisions.find((d) => d.id === 'HO-2').runnable = true; // pretend M8 made HO-2 runnable
   assert.throws(() => assertMayStart(opts(dir, changed, { decision: 'HO-2', gates: g })), (e) => e.code === 'LOCKED_KEY_CHANGED');
   const devDir = sandbox();
-  assert.throws(() => assertMayStart(opts(devDir.dir, devDir.frozen, { decision: 'HO-2' })), (e) => e.code === 'DECISION_NOT_RUNNABLE');
+  assert.throws(() => assertMayStart(opts(devDir.dir, devDir.frozen, { decision: 'HO-3a' })), (e) => e.code === 'DECISION_NOT_RUNNABLE');
   assert.throws(() => assertMayStart(opts(devDir.dir, devDir.frozen, { decision: 'HO-9' })), (e) => e.code === 'DECISION_NOT_REGISTERED');
   assert.throws(() => assertMayStart(opts(devDir.dir, devDir.frozen, { decision: 'HO-3b', kind: 'images' })), (e) => e.code === 'DECISION_KIND');
 });
@@ -294,9 +294,12 @@ test('guard: the dev split needs no held-out checks; an unknown split is refused
   assert.doesNotThrow(() => assertMayStart({ split: 'dev', decision: 'DEV', kind: 'images', recordsDir: dir, gates: gatesFile(), frozen }));
   assert.throws(() => assertMayStart({ split: 'test', decision: 'x', kind: 'images', recordsDir: dir, gates: gatesFile(), frozen }), (e) => e.code === 'SPLIT');
 });
-test('guard: the real gates.json registers HO-1 as the only runnable decision in M7 and HO-3a/b/c as not runnable', () => {
+test('guard: the real gates.json registers HO-1 (M7) and HO-2 (M8) as the runnable decisions and HO-3a/b/c as not runnable (M9)', () => {
   const g = gatesFile();
-  assert.deepEqual(g.decisions.filter((d) => d.runnable).map((d) => d.id), ['HO-1']);
+  assert.deepEqual(g.decisions.filter((d) => d.runnable).map((d) => d.id), ['HO-1', 'HO-2']);
+  assert.deepEqual(g.decisions.find((d) => d.id === 'HO-2').reads, { decision: 'HO-1', arms: ['A3'] });
+  assert.deepEqual(g.gates.find((x) => x.id === 'G2').pass, { firstArm: 'A4', secondArm: 'A3', medianDe00ImprovementAtLeast: 0.3, bootstrapIntervalExcludesZero: true, shareWorseByMoreThan3De00AtMost: 0.05 });
+  assert.equal(g.gates.find((x) => x.id === 'G2').nullWording, 'Monocular depth did not improve colour correction on underwater images.');
   for (const id of ['HO-3a', 'HO-3b', 'HO-3c']) assert.equal(g.decisions.find((d) => d.id === id).runnable, false);
   assert.equal(g.gates.find((x) => x.id === 'G1').pass.medianDe00ImprovementAtLeast, 1.0);
   assert.equal(g.gates.find((x) => x.id === 'G1').pass.winRateAtLeast, 0.55);

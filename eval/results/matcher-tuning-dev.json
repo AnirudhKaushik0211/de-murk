@@ -1,0 +1,338 @@
+{
+ "split": "dev",
+ "n": 30,
+ "rule": "fewest wrong actions, then fewest unneeded clarifications, then most exact, then closest to the provisional values (TUNING-PROTOCOL Amendment A2)",
+ "grid": {
+  "tau_hi": [
+   0.5,
+   0.55,
+   0.6
+  ],
+  "tau_lo": [
+   0.3,
+   0.35,
+   0.4
+  ],
+  "delta": [
+   0.04,
+   0.08,
+   0.12
+  ]
+ },
+ "model": {
+  "repo": "Xenova/all-MiniLM-L6-v2",
+  "file": "onnx/model_quantized.onnx",
+  "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+  "runtime": "onnxruntime-node CPU via transformers.js 3.8.1"
+ },
+ "chosen": {
+  "tau_hi": 0.5,
+  "tau_lo": 0.35,
+  "delta": 0.12
+ },
+ "chosenCounts": {
+  "wrongActions": 2,
+  "unneededClarifications": 4,
+  "exact": 24
+ },
+ "results": [
+  {
+   "order": 0,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.3,
+    "delta": 0.04
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 1,
+   "exact": 25
+  },
+  {
+   "order": 1,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.3,
+    "delta": 0.08
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 2,
+   "exact": 24
+  },
+  {
+   "order": 2,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.3,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 4,
+   "exact": 24
+  },
+  {
+   "order": 3,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.35,
+    "delta": 0.04
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 1,
+   "exact": 25
+  },
+  {
+   "order": 4,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.35,
+    "delta": 0.08
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 2,
+   "exact": 24
+  },
+  {
+   "order": 5,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.35,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 4,
+   "exact": 24
+  },
+  {
+   "order": 6,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.4,
+    "delta": 0.04
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 1,
+   "exact": 24
+  },
+  {
+   "order": 7,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.4,
+    "delta": 0.08
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 2,
+   "exact": 23
+  },
+  {
+   "order": 8,
+   "thresholds": {
+    "tau_hi": 0.5,
+    "tau_lo": 0.4,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 4,
+   "exact": 23
+  },
+  {
+   "order": 9,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.3,
+    "delta": 0.04
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 3,
+   "exact": 23
+  },
+  {
+   "order": 10,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.3,
+    "delta": 0.08
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 3,
+   "exact": 23
+  },
+  {
+   "order": 11,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.3,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 5,
+   "exact": 23
+  },
+  {
+   "order": 12,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.35,
+    "delta": 0.04
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 3,
+   "exact": 23
+  },
+  {
+   "order": 13,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.35,
+    "delta": 0.08
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 3,
+   "exact": 23
+  },
+  {
+   "order": 14,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.35,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 5,
+   "exact": 23
+  },
+  {
+   "order": 15,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.4,
+    "delta": 0.04
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 3,
+   "exact": 22
+  },
+  {
+   "order": 16,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.4,
+    "delta": 0.08
+   },
+   "wrongActions": 4,
+   "unneededClarifications": 3,
+   "exact": 22
+  },
+  {
+   "order": 17,
+   "thresholds": {
+    "tau_hi": 0.55,
+    "tau_lo": 0.4,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 5,
+   "exact": 22
+  },
+  {
+   "order": 18,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.3,
+    "delta": 0.04
+   },
+   "wrongActions": 3,
+   "unneededClarifications": 4,
+   "exact": 23
+  },
+  {
+   "order": 19,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.3,
+    "delta": 0.08
+   },
+   "wrongActions": 3,
+   "unneededClarifications": 4,
+   "exact": 23
+  },
+  {
+   "order": 20,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.3,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 5,
+   "exact": 23
+  },
+  {
+   "order": 21,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.35,
+    "delta": 0.04
+   },
+   "wrongActions": 3,
+   "unneededClarifications": 4,
+   "exact": 23
+  },
+  {
+   "order": 22,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.35,
+    "delta": 0.08
+   },
+   "wrongActions": 3,
+   "unneededClarifications": 4,
+   "exact": 23
+  },
+  {
+   "order": 23,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.35,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 5,
+   "exact": 23
+  },
+  {
+   "order": 24,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.4,
+    "delta": 0.04
+   },
+   "wrongActions": 3,
+   "unneededClarifications": 4,
+   "exact": 22
+  },
+  {
+   "order": 25,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.4,
+    "delta": 0.08
+   },
+   "wrongActions": 3,
+   "unneededClarifications": 4,
+   "exact": 22
+  },
+  {
+   "order": 26,
+   "thresholds": {
+    "tau_hi": 0.6,
+    "tau_lo": 0.4,
+    "delta": 0.12
+   },
+   "wrongActions": 2,
+   "unneededClarifications": 5,
+   "exact": 22
+  }
+ ],
+ "when": "2026-12-08T08:49:09.505Z"
+}

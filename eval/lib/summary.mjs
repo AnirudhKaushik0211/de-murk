@@ -14,7 +14,8 @@ export function summarise(rows, challengeRows, gates, { arms }) {
     s.arms[a].de00.medianCi = bootstrapMedianCI(col(rows, a, 'de00'));
     s.arms[a].psnrIdenticalImages = rows.filter((r) => r.arms[a].psnr_identical === 1).length;
   }
-  // G1
+  // G1 (when its arms are in the run; HO-2 runs have only A3, read from HO-1, and A4)
+  if (arms.includes('A3') && arms.includes('A1')) {
   const g1def = gates.gates.find((g) => g.id === 'G1').pass;
   const ps = pairedSummary(col(rows, g1def.firstArm, 'de00'), col(rows, g1def.secondArm, 'de00'));
   const psnrDiff = rows.map((r) => r.arms[g1def.firstArm].psnr - r.arms[g1def.secondArm].psnr);
@@ -28,6 +29,7 @@ export function summarise(rows, challengeRows, gates, { arms }) {
   const g1 = gates.gates.find((g) => g.id === 'G1');
   s.G1 = { ...ps, medianPsnrDifference: medPsnr, conditions: conds, pass: Object.values(conds).every(Boolean), wording: Object.values(conds).every(Boolean) ? 'Lite (A3) met every pre-registered G1 condition against the generic auto-enhance (A1) on the held-out images.' : g1.nullWording };
   s.G1.wilcoxon = { n: ps.wilcoxon.n, wPlus: ps.wilcoxon.wPlus, wMinus: ps.wilcoxon.wMinus, p: ps.wilcoxon.p, method: ps.wilcoxon.method };
+  }
   // more paired comparisons, descriptive
   s.paired = {};
   for (const [a, b] of [['A3', 'A0'], ['A1', 'A0'], ['A3', 'A2'], ['A9', 'A3']]) if (arms.includes(a) && arms.includes(b)) {
@@ -39,8 +41,11 @@ export function summarise(rows, challengeRows, gates, { arms }) {
     const m = (a) => s.arms[a].de00;
     s.G6 = { fractionClosedByMeans: (m('A0').mean - m('A3').mean) / (m('A0').mean - m('A9').mean), fractionClosedByMedians: (m('A0').median - m('A3').median) / (m('A0').median - m('A9').median), deMeanA0: m('A0').mean, deMeanA3: m('A3').mean, deMeanA9: m('A9').mean, note: 'A9 sees the reference and is an upper bound only inside its five-parameter subset; it can be worse than another arm on an image.' };
   }
+  // G2 (HO-2, design 7.2): A4 versus A3
+  if (arms.includes('A3') && arms.includes('A4')) s.G2 = depthGate(rows, gates);
   // G7
   const four = ['A0', 'A1', 'A2', 'A3'];
+  if (four.every((a) => arms.includes(a))) {
   const ref = four.map((a) => -s.arms[a].de00.mean);
   const uc = four.map((a) => s.arms[a].uciqe.mean), ui = four.map((a) => s.arms[a].uiqm.mean);
   s.G7 = {
@@ -52,9 +57,26 @@ export function summarise(rows, challengeRows, gates, { arms }) {
       either: rows.filter((r) => r.arms.A0.uciqe > r.arms.A3.uciqe || r.arms.A0.uiqm > r.arms.A3.uiqm).length / n,
     },
   };
+  }
   if (challengeRows && challengeRows.length) {
     s.challenge = { n: challengeRows.length, arms: {} };
     for (const a of Object.keys(challengeRows[0].arms)) s.challenge.arms[a] = Object.fromEntries(['uciqe', 'uiqm', 'clip'].map((m) => [m, { mean: mean(challengeRows.map((r) => r.arms[a][m])), median: medianOf(challengeRows.map((r) => r.arms[a][m])) }]));
   }
   return s;
+}
+// G2: median dE00 improvement of A4 over A3 at least 0.3, bootstrap interval excludes 0, at most 5 % of images worse by more than 3 dE00 (eval-plan 7).
+export function depthGate(rows, gates) {
+  const g = gates.gates.find((x) => x.id === 'G2');
+  const def = g.pass;
+  const ps = pairedSummary(col(rows, def.firstArm, 'de00'), col(rows, def.secondArm, 'de00'));
+  const worse3 = rows.filter((r) => r.arms[def.firstArm].de00 - r.arms[def.secondArm].de00 > 3).length / rows.length;
+  const used = rows.filter((r) => r.depth && r.depth.used).length;
+  const conditions = { medianImprovement: ps.medianImprovement >= def.medianDe00ImprovementAtLeast, intervalExcludesZero: ps.ci.lo > 0, shareWorseBy3: worse3 <= def.shareWorseByMoreThan3De00AtMost };
+  const pass = Object.values(conditions).every(Boolean);
+  return {
+    n: ps.n, medianImprovement: ps.medianImprovement, meanImprovement: ps.meanImprovement, ci: ps.ci, winRate: ps.winRate, ties: ps.ties, shareWorseByMoreThan3: worse3,
+    depthUsed: { k: used, n: rows.length, share: used / rows.length }, conditions, pass,
+    wording: pass ? 'Depth (A4) met every pre-registered G2 condition against Lite auto-correct (A3) on these images.' : g.nullWording,
+    wilcoxon: { n: ps.wilcoxon.n, wPlus: ps.wilcoxon.wPlus, wMinus: ps.wilcoxon.wMinus, p: ps.wilcoxon.p, method: ps.wilcoxon.method },
+  };
 }

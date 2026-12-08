@@ -72,6 +72,16 @@ export function a3RowsFromHeldoutRecord(dir, decision = 'HO-1') {
   if (!rec) throw new Error(`no held-out record for ${decision}`);
   return readLines(rec.file).filter((l) => l.type === 'row' && !l.set).map((l) => ({ id: l.id, ...l.arms.A3 }));
 }
+// Rows of one arm from a decision's held-out record, keyed by image id, for the image rows and the challenge rows. The record must be complete (footer).
+export function armRowsFromHeldoutRecord(dir, decision, arm) {
+  const rec = listRecords(dir).find((r) => r.split === 'heldout' && r.decision === decision && r.kind === 'images');
+  if (!rec) throw new Error(`no held-out record for ${decision}`);
+  const lines = readLines(rec.file);
+  if (lines[lines.length - 1].type !== 'footer') throw new Error(`${rec.name} is incomplete (no footer)`);
+  const rows = new Map(), challenge = new Map();
+  for (const l of lines) if (l.type === 'row' && l.arms && l.arms[arm]) (l.set === 'challenge' ? challenge : rows).set(l.id, l.arms[arm]);
+  return { record: rec.name, sha256: sha256File(rec.file), rows, challenge };
+}
 export function previousHeldoutFrozen(dir) {
   const held = listRecords(dir).filter((r) => r.split === 'heldout');
   if (!held.length) return null;

@@ -13,7 +13,7 @@ import { INTENT_LABEL, DEGREE_BIT, DEGREE_LOT, WATER_WORDS } from './lexicon.mjs
 // Provisional values (design 11.2) and the pre-declared grid of 3 values each (eval-plan 5.1). The chosen values are frozen in eval/params-frozen.json.
 export const MATCHER_GRID = Object.freeze({ tau_hi: [0.5, 0.55, 0.6], tau_lo: [0.3, 0.35, 0.4], delta: [0.04, 0.08, 0.12] });
 // Chosen on the DEV requests only by the pre-declared rule (eval/results/matcher-tuning-dev.json, docs/DECISIONS.md M8-04).
-export const MATCHER_THRESHOLDS = Object.freeze({ tau_hi: 0.55, tau_lo: 0.35, delta: 0.08 });
+export const MATCHER_THRESHOLDS = Object.freeze({ tau_hi: 0.5, tau_lo: 0.35, delta: 0.12 });
 const PSEUDO = new Set(['clarify', 'refuse']);
 const MAX_OPS = 6;
 const NOT_STANDARD_REMOVAL = 'removing objects needs the generative mode of the Wide level, which is not part of this version.';
@@ -66,7 +66,9 @@ export function clauseTarget(words, { maskLabels = [], regions = false } = {}) {
   }
   return 'global';
 }
-const realTop = (scores, n) => scores.filter((s) => !PSEUDO.has(s.cls) && s.cls !== 'propose_removal').slice(0, n).map((s) => s.cls);
+// Clarification buttons offer edits, not commands (undo, redo, reset, show original, reference match, removal); Auto-correct is added for vague requests.
+const NOT_OFFERED = new Set(['propose_removal', 'undo', 'redo', 'reset_all', 'show_original', 'match_reference_prompt', 'auto_correct']);
+const realTop = (scores, n) => scores.filter((s) => !PSEUDO.has(s.cls) && !NOT_OFFERED.has(s.cls)).slice(0, n).map((s) => s.cls);
 function clarifyFor(scores, withAuto) {
   const ids = [];
   if (withAuto) ids.push('auto_correct');
@@ -87,7 +89,9 @@ export function decideClause(words, vec, index, th, ctx = {}) {
   const target = clauseTarget(words, ctx);
   const opFor = (intent) => ({ intent, amount, target: intent === 'clearer_water' || !REGION_INTENTS.includes(intent) ? 'global' : target });
   const done = (r, decision) => { trace.decision = decision; return { ...r, trace }; };
-  // the rule parser found exact lexicon phrases
+  // the rule parser explained the whole clause (exact lexicon phrases, and every other word is a degree, an amount or a known target): rules decide
+  if (ruleIntents.length && !rulePlan.unsupported.length && !rulePlan.clarify) return done({ kind: 'ops', ops: rulePlan.ops }, 'rules (whole clause explained)');
+  // the rule parser found exact lexicon phrases but not for every word
   if (ruleIntents.length) {
     if (PSEUDO.has(c1) || ruleIntents.includes(c1)) return done({ kind: 'ops', ops: rulePlan.ops }, 'rules (matcher agrees or names no edit)');
     if (accept && c1 !== 'propose_removal') return done({ kind: 'ops', ops: [opFor(c1)] }, 'matcher over rules (accept-level score)');
@@ -96,6 +100,9 @@ export function decideClause(words, vec, index, th, ctx = {}) {
     return done({ kind: 'ops', ops: rulePlan.ops }, 'rules');
   }
   const ruleReason = rulePlan && rulePlan.unsupported.length ? rulePlan.unsupported[0].reason.replace(/^cannot do that in Lite: /, '') : null;
+  // a closed refusal class of the rule parser (remove, add, protect, crop, ...) is a refusal unless the matcher is sure of an edit
+  const ruleRefusal = rule.ok && !ruleIntents.length && ruleReason && !/fixed phrases/.test(ruleReason) && !/no mask is named/.test(ruleReason);
+  if (ruleRefusal && !(accept && !PSEUDO.has(c1) && c1 !== 'propose_removal')) return done({ kind: 'unsupported', reason: /removing or hiding/.test(ruleReason) ? NOT_STANDARD_REMOVAL : ruleReason }, 'refuse: closed refusal class of the rules');
   if (accept) {
     if (c1 === 'refuse') return done({ kind: 'unsupported', reason: ruleReason && !/fixed phrases/.test(ruleReason) ? ruleReason : OUT_OF_SCOPE }, 'refuse (accept-level score)');
     if (c1 === 'propose_removal') return done({ kind: 'unsupported', reason: NOT_STANDARD_REMOVAL }, 'removal is not part of Standard');

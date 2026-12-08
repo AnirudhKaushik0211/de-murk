@@ -7,8 +7,21 @@
    "value": {
     "repo": "onnx-community/depth-anything-v2-small",
     "file": "onnx/model_uint8.onnx",
-    "sha256": null
+    "sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d"
    }
+  },
+  "A4.depth.runtime": {
+   "owner": "A4",
+   "value": {
+    "library": "@huggingface/transformers 3.8.1",
+    "provider": "onnxruntime-node CPU",
+    "dtype": "uint8",
+    "input": "src/ai/preprocess.mjs depthInput (longer side 518, multiple of 14, area resample, ImageNet normalisation)"
+   }
+  },
+  "A4.depth.source_sha256": {
+   "owner": "A4",
+   "value": "180c8d9891b47ca18832735ae0911354f0a55bfe73b8e4af63848964de9d1e66"
   },
   "A4.depth.transform": {
    "owner": "A4",
@@ -508,12 +521,36 @@
   "request.matcher": {
    "owner": "request",
    "value": {
-    "tau_hi": null,
-    "tau_lo": null,
-    "delta": null,
-    "grid": null,
-    "model": null
+    "tau_hi": 0.5,
+    "tau_lo": 0.35,
+    "delta": 0.12,
+    "grid": {
+     "tau_hi": [
+      0.5,
+      0.55,
+      0.6
+     ],
+     "tau_lo": [
+      0.3,
+      0.35,
+      0.4
+     ],
+     "delta": [
+      0.04,
+      0.08,
+      0.12
+     ]
+    },
+    "model": {
+     "repo": "Xenova/all-MiniLM-L6-v2",
+     "file": "onnx/model_quantized.onnx",
+     "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+    }
    }
+  },
+  "request.matcher.source_sha256": {
+   "owner": "request",
+   "value": "6b715aef012a58497b67ceb16c28ce33f6fd5650369dffe0af53fb6ac2a83686"
   },
   "request.requests.sha256": {
    "owner": "request",
