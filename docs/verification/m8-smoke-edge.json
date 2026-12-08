@@ -1,0 +1,498 @@
+{
+ "when": "2026-12-08T09:48:13.397Z",
+ "checks": [
+  {
+   "name": "build scan clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "server bound to 127.0.0.1",
+   "ok": true,
+   "detail": "http://127.0.0.1:50579"
+  },
+  {
+   "name": "service worker controls the page",
+   "ok": true
+  },
+  {
+   "name": "AC-31: with nothing installed, no \"AI\", \"chat\", \"model\" or \"language layer\" outside the Models panel",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "AC-31: the Lite card does not say AI; the word AI appears in the Standard card",
+   "ok": true,
+   "detail": {
+    "lite": "\n      Lite (in use)\n      0 MB. Image processing with fixed filters. Nothing to download. Everything on this page works"
+   }
+  },
+  {
+   "name": "Standard controls are hidden while nothing is installed",
+   "ok": true
+  },
+  {
+   "name": "the three Standard rows show exact sizes in MB (matcher 23.7, depth 27.3, regions 141.8), licence and purpose",
+   "ok": true,
+   "detail": [
+    " Request matcher: 23.7 MBUnderstands loose wording such as \"it looks too sickly ",
+    " Depth for the water estimate: 27.3 MBEstimates how far each part of the photo i",
+    " Regions by name: 141.8 MBProposes a rough mask for a named subject such as \"the"
+   ]
+  },
+  {
+   "name": "the regions row warns that it is slow and large",
+   "ok": true
+  },
+  {
+   "name": "the depth row states the measured null result",
+   "ok": true
+  },
+  {
+   "name": "download button is disabled with nothing selected",
+   "ok": true
+  },
+  {
+   "name": "selecting matcher and depth shows Download 73.5 MB (23.7 + 27.3 + the 22.5 MB runtime once)",
+   "ok": true,
+   "detail": "Selected: runtime 22.5 MB, Request matcher 23.7 MB, Depth for the water estimate 27.3 MB. To download now: 73.5 MB."
+  },
+  {
+   "name": "consent dialog: \"This downloads 73.5 MB from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data.\"",
+   "ok": true,
+   "detail": "This downloads 73.5 MB from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data."
+  },
+  {
+   "name": "consent dialog lists each part with size, purpose and licence, and focus starts on Cancel",
+   "ok": true,
+   "detail": [
+    "On-device runtime (needed once by any of the Standard downloads): 22.5 MB. Runs the downlo",
+    "Request matcher: 23.7 MB. Understands loose wording such as \"it looks too sickly green\" an",
+    "Depth for the water estimate: 27.3 MB. Estimates how far each part of the photo is from th"
+   ]
+  },
+  {
+   "name": "AC-18: no request for a model or the runtime before consent (server log), and Cancel downloads nothing",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Cancel stops the transfer and keeps the verified chunks",
+   "ok": true,
+   "detail": "Download cancelled. The checked chunks are kept, so Download continues where it stopped."
+  },
+  {
+   "name": "AC-18: after a reload the download resumes: verified chunks and finished files are not fetched again (at most the chunk in flight at Cancel)",
+   "ok": true,
+   "detail": {
+    "resumedChunks": 2,
+    "firstRanges": 12,
+    "secondRanges": 7,
+    "refetchedSame": 1
+   }
+  },
+  {
+   "name": "AC-18: refetched in the second attempt (at most the chunk that was in flight when Cancel was pressed)",
+   "ok": true,
+   "info": true,
+   "detail": [
+    "/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx bytes=16000000-22972369"
+   ]
+  },
+  {
+   "name": "matcher and depth show as downloaded; their controls appear",
+   "ok": true
+  },
+  {
+   "name": "matcher on \"it looks too sickly green\" (margin below delta: it asks, with Less green first)",
+   "ok": true,
+   "info": true,
+   "detail": {
+    "v": 1,
+    "ops": [],
+    "clarify": {
+     "question": "Did you mean one of these?",
+     "options": [
+      {
+       "label": "Less green",
+       "intent": "less_green"
+      },
+      {
+       "label": "Less red",
+       "intent": "less_red"
+      },
+      {
+       "label": "Less saturation",
+       "intent": "saturation_down"
+      }
+     ]
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "name": "FR-31: loose wording \"everything looks foggy\" goes through the matcher and becomes Less haze",
+   "ok": true,
+   "detail": {
+    "text": "everything looks foggy",
+    "via": "matcher",
+    "plan": {
+     "v": 1,
+     "ops": [
+      {
+       "intent": "dehaze_up",
+       "amount": "normal",
+       "target": "global"
+      }
+     ],
+     "clarify": null,
+     "unsupported": []
+    }
+   }
+  },
+  {
+   "name": "AC-19: a vague request (\"make it better\") asks with 2 or 3 buttons, offers Auto-correct, and changes nothing",
+   "ok": true,
+   "detail": {
+    "clar": [
+     "Auto-correct",
+     "Less dehaze",
+     "More red"
+    ],
+    "plan": {
+     "v": 1,
+     "ops": [],
+     "clarify": {
+      "question": "Did you mean one of these?",
+      "options": [
+       {
+        "label": "Auto-correct",
+        "intent": "auto_correct"
+       },
+       {
+        "label": "Less dehaze",
+        "intent": "dehaze_down"
+       },
+       {
+        "label": "More red",
+        "intent": "more_red"
+       }
+      ]
+     },
+     "unsupported": []
+    }
+   }
+  },
+  {
+   "name": "AC-19: an out-of-scope request is refused with a reason and changes nothing",
+   "ok": true,
+   "detail": {
+    "v": 1,
+    "ops": [],
+    "clarify": null,
+    "unsupported": [
+     {
+      "clause": "bake me a loaf of bread",
+      "reason": "that is not one of the edits this tool can make. It changes colour and light with fixed filters only."
+     }
+    ]
+   }
+  },
+  {
+   "name": "matcher parity: the browser (WASM) gives the same plan as the Node dev run (record 0009) on the 30 dev requests",
+   "ok": true,
+   "detail": {
+    "agree": 30,
+    "n": 30,
+    "differ": []
+   }
+  },
+  {
+   "name": "AC-21: the depth switch runs the depth model and the estimate says whether depth was used",
+   "ok": true,
+   "detail": "Depth was not used for this photo: the fit found no attenuation with distance in one colour channel. The estimate is the one without depth."
+  },
+  {
+   "name": "AC-21: the change report states whether depth was used",
+   "ok": true,
+   "detail": "Depth was switched on but not used: the fit found no attenuation with distance in one colour channel. The estimate without depth was used."
+  },
+  {
+   "name": "AC-21: switching depth off restores the estimate without depth exactly (same preview pixels)",
+   "ok": true
+  },
+  {
+   "name": "the regions add-on alone shows Download 141.8 MB (the runtime is already here)",
+   "ok": true
+  },
+  {
+   "name": "regions downloaded; the subject finder appears",
+   "ok": true
+  },
+  {
+   "name": "FR-32: naming a subject (\"colour chart\") proposes a text-prompted mask, shown as pending and editable",
+   "ok": true,
+   "detail": "Mask \"colour chart\": text-prompted. It covers 56 % of the photo. Waiting for you to accept it."
+  },
+  {
+   "name": "the proposed mask for \"colour chart\" on the synthetic chart is not empty",
+   "ok": true,
+   "detail": {
+    "label": "colour chart",
+    "ms": 3986,
+    "totalMs": 5303.699999988079,
+    "coverage": 0.5570520833333333,
+    "loadMs": 1085.6000000238419
+   }
+  },
+  {
+   "name": "AC-20: a request on the proposed mask waits as a chip and applies nothing before Accept",
+   "ok": true,
+   "detail": {
+    "plan": {
+     "v": 1,
+     "ops": [
+      {
+       "intent": "brighter",
+       "amount": "bit",
+       "target": {
+        "region": "colour chart"
+       }
+      }
+     ],
+     "clarify": null,
+     "unsupported": []
+    },
+    "chip1": "Brighter: exposure +0.30 EV, on colour chart. Mask: colour chart (proposed from the name, rough). Not applied yet.Accept maskEdit maskCancel"
+   }
+  },
+  {
+   "name": "AC-20: Accept mask adds the region edit (one region in the list)",
+   "ok": true
+  },
+  {
+   "name": "AC-20: \"brighter on the diver\" becomes a pending chip on a proposed mask; nothing is applied before Accept",
+   "ok": true,
+   "detail": {
+    "plan": {
+     "v": 1,
+     "ops": [
+      {
+       "intent": "brighter",
+       "amount": "normal",
+       "target": {
+        "region": "diver"
+       }
+      }
+     ],
+     "clarify": null,
+     "unsupported": []
+    },
+    "chip": "Brighter: exposure +0.60 EV, on diver. Mask: diver (proposed from the name, rough). Not applied yet.Accept maskEdit maskCancel"
+   }
+  },
+  {
+   "name": "Cancel on the chip discards it and changes nothing",
+   "ok": true
+  },
+  {
+   "name": "375 px: no horizontal scroll with the Models panel and the Standard controls",
+   "ok": true
+  },
+  {
+   "name": "offline after download: matcher, depth and regions ran on a new page with no request reaching the server for model files or the runtime",
+   "ok": true,
+   "detail": {
+    "hits": [],
+    "via": "matcher"
+   }
+  },
+  {
+   "name": "AC-04: the only Cache Storage names are uwe- names",
+   "ok": true,
+   "detail": [
+    "uwe-part-v1",
+    "uwe-models-v1"
+   ]
+  },
+  {
+   "name": "EXIF and GPS canaries are stripped from an export made with depth switched on",
+   "ok": true,
+   "detail": {
+    "bytes": 17830
+   }
+  },
+  {
+   "name": "zero off-origin requests during the whole M8 session (page and workers)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "service worker and worker lockdown blocked nothing; no CSP violations",
+   "ok": true,
+   "detail": {
+    "blocked": [],
+    "violations": []
+   }
+  },
+  {
+   "name": "AC-18: Remove downloaded models deletes the uwe- caches; every row is back to Not downloaded; the controls hide",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Lite still works after removal",
+   "ok": true
+  },
+  {
+   "name": "AC-35: matcher alone, renderer process peak 576.3 MB, NFR-02 ceiling 340 MB (M8 amendment from M0)",
+   "ok": false,
+   "detail": {
+    "rendererPeakMB": 576.3,
+    "rendererIdleMB": 50.3,
+    "ceilingMB": 340,
+    "workMs": 5946,
+    "gpuProcessPeakMB": 159.9
+   }
+  },
+  {
+   "name": "AC-35: depth alone, renderer process peak 694.6 MB, NFR-02 ceiling 620 MB (M8 amendment from M0)",
+   "ok": false,
+   "detail": {
+    "rendererPeakMB": 694.6,
+    "rendererIdleMB": 204.1,
+    "ceilingMB": 620,
+    "workMs": 18952,
+    "gpuProcessPeakMB": 160.6
+   }
+  },
+  {
+   "name": "AC-35: regions alone, renderer process peak 1156 MB, NFR-02 ceiling 1080 MB (M8 amendment from M0)",
+   "ok": false,
+   "detail": {
+    "rendererPeakMB": 1156,
+    "rendererIdleMB": 568.3,
+    "ceilingMB": 1080,
+    "workMs": 22959,
+    "gpuProcessPeakMB": 155
+   }
+  }
+ ],
+ "timings": {
+  "install": {
+   "ids": [
+    "matcher",
+    "depth"
+   ],
+   "ms": 1248.3999999761581,
+   "resumedChunks": 2,
+   "rangeSupported": true,
+   "wallMs": 1534
+  },
+  "matcherFirstRequestMs": 4549,
+  "matcherReadyMs": 4070.099999964237,
+  "matcherRequestMs": 554,
+  "depth": {
+   "used": false,
+   "reason": "the fit found no attenuation with distance in one colour channel",
+   "beta": null,
+   "k": null,
+   "z0": null,
+   "r2": null,
+   "patches": 0,
+   "text": "Depth was not used for this photo: the fit found no attenuation with distance in one colour channel. The estimate is the one without depth.",
+   "ms": 62.60000002384186,
+   "modelMs": 4477.5,
+   "totalMs": 5805.099999964237,
+   "inferMs": 5740.599999964237,
+   "width": 518,
+   "height": 350
+  },
+  "installRegions": {
+   "ids": [
+    "regions"
+   ],
+   "ms": 3947.399999976158,
+   "resumedChunks": 0,
+   "rangeSupported": true,
+   "wallMs": 3980
+  },
+  "segmentFirst": {
+   "label": "colour chart",
+   "ms": 3986,
+   "totalMs": 5303.699999988079,
+   "coverage": 0.5570520833333333,
+   "loadMs": 1085.6000000238419
+  },
+  "segmentSecond": {
+   "label": "diver",
+   "ms": 3865.600000023842,
+   "totalMs": 3955.600000023842,
+   "coverage": 0,
+   "loadMs": 0
+  }
+ },
+ "memory": {
+  "matcher": {
+   "rendererPeakMB": 714.6,
+   "rendererBeforeMB": 230.6,
+   "addedMB": 484,
+   "totalPrivatePeakMB": 1178,
+   "gpuProcessPeakMB": 206.5,
+   "samples": 15
+  },
+  "depth": {
+   "rendererPeakMB": 621.7,
+   "rendererBeforeMB": 603.4,
+   "addedMB": 18.3,
+   "totalPrivatePeakMB": 1013.1,
+   "gpuProcessPeakMB": 199.2,
+   "samples": 20
+  },
+  "regions": {
+   "rendererPeakMB": 2759.6,
+   "rendererBeforeMB": 1040.4,
+   "addedMB": 1719.2,
+   "totalPrivatePeakMB": 3207.3,
+   "gpuProcessPeakMB": 219.2,
+   "samples": 31
+  }
+ },
+ "device": {
+  "browser": "Edg/158.0.4370.61",
+  "os": "Windows_NT 10.0.26200",
+  "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+  "logicalCores": 14,
+  "memoryGB": 31
+ },
+ "matcherParity": {
+  "agree": 30,
+  "n": 30,
+  "differ": []
+ },
+ "isolated": {
+  "matcher": {
+   "rendererPeakMB": 576.3,
+   "rendererIdleMB": 50.3,
+   "ceilingMB": 340,
+   "workMs": 5946,
+   "gpuProcessPeakMB": 159.9
+  },
+  "depth": {
+   "rendererPeakMB": 694.6,
+   "rendererIdleMB": 204.1,
+   "ceilingMB": 620,
+   "workMs": 18952,
+   "gpuProcessPeakMB": 160.6
+  },
+  "regions": {
+   "rendererPeakMB": 1156,
+   "rendererIdleMB": 568.3,
+   "ceilingMB": 1080,
+   "workMs": 22959,
+   "gpuProcessPeakMB": 155
+  }
+ },
+ "totalSeconds": 169,
+ "serverRequests": 503
+}

@@ -330,6 +330,140 @@
    }
   }
  },
+ "heldoutHO2": {
+  "record": "0008-heldout-HO-2-images.jsonl",
+  "decision": "HO-2",
+  "n": 642,
+  "arms": {
+   "A3": {
+    "de00": {
+     "mean": 10.026712034267922,
+     "median": 9.239576,
+     "medianCi": {
+      "lo": 8.881356,
+      "hi": 9.769503
+     }
+    },
+    "psnr": {
+     "mean": 21.746598129283495,
+     "median": 21.3075275
+    },
+    "ssim": {
+     "mean": 0.9070643691588777,
+     "median": 0.9334555
+    },
+    "uciqe": {
+     "mean": 26.876746848909676,
+     "median": 27.0976285
+    },
+    "uiqm": {
+     "mean": 0.6101105093457951,
+     "median": 0.6277725000000001
+    },
+    "clip": {
+     "mean": 0.0075864517133956404,
+     "median": 0.0016155000000000002
+    },
+    "psnrIdenticalImages": 0
+   },
+   "A4": {
+    "de00": {
+     "mean": 10.022092063862933,
+     "median": 9.239576,
+     "medianCi": {
+      "lo": 8.881356,
+      "hi": 9.744569
+     }
+    },
+    "psnr": {
+     "mean": 21.751291501557635,
+     "median": 21.3075275
+    },
+    "ssim": {
+     "mean": 0.9071759875389397,
+     "median": 0.9334555
+    },
+    "uciqe": {
+     "mean": 26.883326635514038,
+     "median": 27.0976285
+    },
+    "uiqm": {
+     "mean": 0.610337926791278,
+     "median": 0.6277725000000001
+    },
+    "clip": {
+     "mean": 0.007654319314641745,
+     "median": 0.0016220000000000002
+    },
+    "psnrIdenticalImages": 0
+   }
+  },
+  "challenge": {
+   "n": 60,
+   "arms": {
+    "A3": {
+     "uciqe": {
+      "mean": 25.537346499999995,
+      "median": 25.684305000000002
+     },
+     "uiqm": {
+      "mean": 0.2812605666666667,
+      "median": 0.2514085
+     },
+     "clip": {
+      "mean": 0.0057407833333333325,
+      "median": 0.0006715
+     }
+    },
+    "A4": {
+     "uciqe": {
+      "mean": 25.575793949999998,
+      "median": 25.7025205
+     },
+     "uiqm": {
+      "mean": 0.2816648666666667,
+      "median": 0.2514085
+     },
+     "clip": {
+      "mean": 0.006003749999999999,
+      "median": 0.0006715
+     }
+    }
+   }
+  },
+  "paired": {},
+  "G2": {
+   "n": 642,
+   "medianImprovement": 0,
+   "meanImprovement": 0.00461997040498443,
+   "ci": {
+    "lo": 0,
+    "hi": 0
+   },
+   "winRate": 0.024922118380062305,
+   "ties": 622,
+   "shareWorseByMoreThan3": 0,
+   "depthUsed": {
+    "k": 20,
+    "n": 642,
+    "share": 0.03115264797507788
+   },
+   "conditions": {
+    "medianImprovement": false,
+    "intervalExcludesZero": false,
+    "shareWorseBy3": true
+   },
+   "pass": false,
+   "wording": "Monocular depth did not improve colour correction on underwater images.",
+   "wilcoxon": {
+    "n": 20,
+    "wPlus": 182,
+    "wMinus": 28,
+    "p": 0.002712249755859375,
+    "method": "exact"
+   }
+  }
+ },
  "devFinal": {
   "record": "0004-dev-DEV-images.jsonl",
   "n": 248,

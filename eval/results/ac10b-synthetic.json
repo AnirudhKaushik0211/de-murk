@@ -1,0 +1,19 @@
+{
+ "check": "AC-10b, depth transform on synthetic scenes with known attenuation",
+ "exact": {
+  "n": 200,
+  "within": 197,
+  "used": 200,
+  "tolerance": 0.1,
+  "required": 190
+ },
+ "simulated": {
+  "n": 200,
+  "within": 200,
+  "used": 200,
+  "tolerance": 0.25,
+  "required": 160
+ },
+ "when": "2026-12-08T09:56:35.584Z",
+ "pass": true
+}

@@ -63,7 +63,11 @@ Headroom (G6, descriptive): Lite closes 75.4 % of the gap between no change and 
 
 No-reference scores (G7, descriptive): UCIQE and UIQM put the no-change image above Lite on 7.3 % of images (either metric); Kendall tau-b with the dE00 ordering over four arms: UCIQE 0.67, UIQM 1.00.
 
-What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part, and nothing about the on-device model levels (not built yet). Full tables, tuning history and records: `docs/EVAL-REPORT.md` and `eval/records/`.
+**Gate G2 (on-device depth model, Standard level): fail.** Lite plus depth versus Lite: median dE00 improvement 0.00 (95 % interval 0.00 to 0.00), mean 0.005; depth was used on 3.1 % of 642 held-out images. Pre-registered pass: improvement at least 0.3, interval above 0, at most 5 % of images worse by more than 3.
+
+Monocular depth did not improve colour correction on underwater images.
+
+What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part, and nothing yet about how well the on-device matcher parses requests (no held-out parse run). Full tables, tuning history and records: `docs/EVAL-REPORT.md` and `eval/records/`.
 <!-- eval-results:end -->
 ## Licence
 

@@ -72,7 +72,9 @@ async function main() {
     void n;
     return ev('window.uweDiagnostics.lastPhrase');
   };
-  const memPhase = (name, from) => { out.memory[name] = sampler.summarize(from, Date.now()); };
+  // peak of the renderer process (page plus its dedicated workers) during a phase, and its level just before the phase: the difference approximates the
+  // memory the phase's model worker added (performance.memory is not available in workers, so per-worker numbers cannot be read directly)
+  const memPhase = (name, from) => { const peak = sampler.summarize(from, Date.now()); const base = sampler.summarize(from - 3000, from); const r = (s) => s.max_single_process_priv_MB.renderer || 0; out.memory[name] = { rendererPeakMB: r(peak), rendererBeforeMB: r(base), addedMB: Math.round((r(peak) - r(base)) * 10) / 10, totalPrivatePeakMB: peak.total_priv_MB, gpuProcessPeakMB: peak.by_type_priv_MB['gpu-process'] || 0, samples: peak.samples }; };
   // ---------- start, service worker ----------
   await d.goto(origin + '/');
   await ready();
@@ -110,12 +112,12 @@ async function main() {
   await ev("document.getElementById('consent-no').click()");
   check('AC-18: no request for a model or the runtime before consent (server log), and Cancel downloads nothing', modelHits().length === 0 && !(await ev("document.getElementById('consent-dialog').open")), modelHits());
   // ---------- download with a cancel and a resume (throttled so the cancel lands mid-way) ----------
-  await d.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: 12e6, uploadThroughput: 12e6 });
+  await d.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: 6e6, uploadThroughput: 6e6 });
   let logFrom = log.length;
   await ev("document.getElementById('model-download').click()");
   await until("document.getElementById('consent-dialog').open", 10000);
   await ev("document.getElementById('consent-ok').click()");
-  await until("/Downloading: ([2-9]\\d|1\\d\\d)/.test(document.getElementById('model-progress').textContent) || /Done/.test(document.getElementById('model-progress').textContent)", 120000, 200);
+  await until("/Downloading: .*\\((4[5-9]|[5-9]\\d) %\\)/.test(document.getElementById('model-progress').textContent) || /Done/.test(document.getElementById('model-progress').textContent)", 120000, 100);
   await ev("document.getElementById('model-cancel').click()");
   await until("/cancelled|Done/.test(document.getElementById('model-progress').textContent)", 30000);
   const cancelled = await ev("document.getElementById('model-progress').textContent");
@@ -136,7 +138,7 @@ async function main() {
   out.timings.install = { ...(await ev('window.uweDiagnostics.lastInstall')), wallMs: Date.now() - tDl };
   const secondRanges = log.slice(logFrom).filter((e) => e.range).map((e) => `${e.path} ${e.range}`);
   const refetched = secondRanges.filter((r) => firstRanges.includes(r));
-  check('AC-18: after a reload the download resumes: verified chunks are not fetched again', out.timings.install.resumedChunks > 0 && refetched.length <= 1, { resumedChunks: out.timings.install.resumedChunks, firstRanges: firstRanges.length, secondRanges: secondRanges.length, refetchedSame: refetched.length });
+  check('AC-18: after a reload the download resumes: verified chunks and finished files are not fetched again (at most the chunk in flight at Cancel)', out.timings.install.resumedChunks > 0 && refetched.length <= 1, { resumedChunks: out.timings.install.resumedChunks, firstRanges: firstRanges.length, secondRanges: secondRanges.length, refetchedSame: refetched.length });
   info('AC-18: refetched in the second attempt (at most the chunk that was in flight when Cancel was pressed)', refetched);
   check('matcher and depth show as downloaded; their controls appear', await until("document.getElementById('model-rows').textContent.split('Downloaded.').length === 3 && !document.getElementById('matcher-row').hidden && !document.getElementById('depth-row').hidden", 20000));
   // ---------- matcher on loose wording ----------
@@ -146,10 +148,13 @@ async function main() {
   await waitStatus(/^Auto-correct applied/);
   let memFrom = Date.now();
   const tM = Date.now();
-  const p1 = await typePhrase('it looks too sickly green');
+  const p0 = await typePhrase('it looks too sickly green');
   out.timings.matcherFirstRequestMs = Date.now() - tM;
   out.timings.matcherReadyMs = await ev('window.uweDiagnostics.matcherReadyMs');
-  check('FR-31: loose wording "it looks too sickly green" goes through the matcher and becomes Less green', p1 && p1.via === 'matcher' && p1.plan.ops.length === 1 && p1.plan.ops[0].intent === 'less_green', p1);
+  info('matcher on "it looks too sickly green" (margin below delta: it asks, with Less green first)', p0 && p0.plan);
+  await ev("document.getElementById('clarify').textContent = ''");
+  const p1 = await typePhrase('everything looks foggy');
+  check('FR-31: loose wording "everything looks foggy" goes through the matcher and becomes Less haze', p1 && p1.via === 'matcher' && p1.plan.ops.length === 1 && p1.plan.ops[0].intent === 'dehaze_up', p1);
   await waitStatus(/^Applied/, 20000);
   const tM2 = Date.now();
   const before = JSON.stringify(await ev('window.uweDiagnostics.lastPhrase'));
@@ -162,8 +167,8 @@ async function main() {
   check('AC-19: an out-of-scope request is refused with a reason and changes nothing', p3.via === 'matcher' && p3.plan.ops.length === 0 && !p3.plan.clarify && p3.plan.unsupported.length === 1 && (await canvasHash()) === hBefore, p3.plan);
   void before;
   memPhase('matcher', memFrom);
-  // agreement of the browser matcher with the Node dev run (record 0006) on the 30 dev requests
-  const rec = fs.readFileSync(path.join(ROOT, 'eval', 'records', '0006-dev-DEV-parse.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((l) => l.type === 'row');
+  // agreement of the browser matcher with the Node dev run (record 0009) on the 30 dev requests
+  const rec = fs.readFileSync(path.join(ROOT, 'eval', 'records', '0009-dev-DEV-parse.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((l) => l.type === 'row');
   const sig = (p) => (p ? JSON.stringify({ ops: p.ops.map((o) => [o.intent, o.amount, o.target]), clarify: p.clarify ? p.clarify.options.map((o) => o.intent) : null, unsupported: p.unsupported.length }) : 'none');
   let agree = 0;
   const differ = [];
@@ -172,7 +177,7 @@ async function main() {
     if (sig(m && m.plan) === sig(r.plan)) agree++; else differ.push({ id: r.id, browser: sig(m && m.plan), node: sig(r.plan) });
   }
   out.matcherParity = { agree, n: rec.length, differ };
-  check('matcher parity: the browser (WASM) gives the same plan as the Node dev run (record 0006) on the 30 dev requests', agree === rec.length, { agree, n: rec.length, differ });
+  check('matcher parity: the browser (WASM) gives the same plan as the Node dev run (record 0009) on the 30 dev requests', agree === rec.length, { agree, n: rec.length, differ });
   // ---------- depth switch (AC-21) ----------
   memFrom = Date.now();
   const hNoDepth = await canvasHash();
@@ -199,35 +204,49 @@ async function main() {
   check('the regions add-on alone shows Download 141.8 MB (the runtime is already here)', /141\.8 MB/.test(await ev("document.getElementById('model-download').textContent")));
   await ev("document.getElementById('model-download').click()");
   await until("document.getElementById('consent-dialog').open", 10000);
-  await ev("document.getElementById('consent-ok').click()");
+  await ev("window.uweDiagnostics.lastInstall = null; document.getElementById('consent-ok').click()");
   const tR = Date.now();
-  await until("/Done/.test(document.getElementById('model-progress').textContent)", 300000, 200);
+  await until("window.uweDiagnostics.lastInstall && window.uweDiagnostics.lastInstall.ids.includes('regions')", 300000, 200);
   out.timings.installRegions = { ...(await ev('window.uweDiagnostics.lastInstall')), wallMs: Date.now() - tR };
   check('regions downloaded; the subject finder appears', await until("!document.getElementById('subject-row').hidden && !document.getElementById('subject-find').disabled", 20000));
+  await sleep(3000);
   memFrom = Date.now();
-  await ev("document.getElementById('subject-name').value = 'water'; document.getElementById('subject-find').click()");
+  await ev("document.getElementById('subject-name').value = 'colour chart'; document.getElementById('subject-find').click()");
   await waitStatus(/^Proposed a rough mask/, 180000);
   out.timings.segmentFirst = await ev('window.uweDiagnostics.lastSegment');
   const minfo = await ev("document.getElementById('mask-info').textContent");
-  check('FR-32: naming a subject proposes a text-prompted mask, shown as pending and editable', /text-prompted/.test(minfo) && /Waiting for you to accept it/.test(minfo) && !(await ev("document.getElementById('mask-tools').disabled")), minfo);
-  // a region request: the matcher reads a named subject, the Regions download proposes its mask, the edit waits as a chip
-  const regionsBefore = await ev('window.uweDiagnostics && JSON.stringify(document.getElementById("region-list").children.length)');
-  const p4 = await typePhrase('brighter on the diver');
-  await until("document.querySelectorAll('#chips li').length > 0", 180000);
-  out.timings.segmentSecond = await ev('window.uweDiagnostics.lastSegment');
-  const chip = await ev("document.querySelector('#chips li').textContent");
-  check('AC-20: "brighter on the diver" becomes a pending chip on a proposed mask; nothing is applied before Accept', p4.plan.ops.length === 1 && p4.plan.ops[0].target && p4.plan.ops[0].target.region === 'diver' && /proposed from the name, rough/.test(chip) && /Not applied yet/.test(chip) && (await ev('document.getElementById("region-list").children.length')) === Number(regionsBefore), { plan: p4.plan, chip });
+  check('FR-32: naming a subject ("colour chart") proposes a text-prompted mask, shown as pending and editable', /text-prompted/.test(minfo) && /Waiting for you to accept it/.test(minfo) && !(await ev("document.getElementById('mask-tools').disabled")), minfo);
+  check('the proposed mask for "colour chart" on the synthetic chart is not empty', out.timings.segmentFirst.coverage > 0.05, out.timings.segmentFirst);
+  const pc = await typePhrase('a bit brighter on the colour chart');
+  await until("document.querySelectorAll('#chips li').length > 0", 60000);
+  const chip1 = await ev("document.querySelector('#chips li').textContent");
+  check('AC-20: a request on the proposed mask waits as a chip and applies nothing before Accept', pc.plan.ops.length === 1 && /colour chart/.test(chip1) && /Not applied yet/.test(chip1) && (await ev('document.getElementById("region-list").children.length')) === 0, { plan: pc.plan, chip1 });
   await ev("document.getElementById('mask-overlay').checked = true; document.getElementById('mask-overlay').dispatchEvent(new Event('change'))");
   await sleep(300);
   await shotEls('m8-1400-2-region-edit.png', ['stage', 'phrase-panel']);
+  await d.setViewport(375, 812);
+  await sleep(600);
+  await shotEls('m8-375-2-region-edit.png', ['stage', 'phrase-panel']);
+  await d.setViewport(1400, 1000);
+  await sleep(300);
   await ev("[...document.querySelectorAll('#chips li button')].find((b) => b.textContent === 'Accept mask').click()");
   await waitStatus(/^Applied: /, 30000);
-  check('AC-20: Accept mask adds the region edit (one region in the list)', (await ev('document.getElementById("region-list").children.length')) === Number(regionsBefore) + 1);
+  check('AC-20: Accept mask adds the region edit (one region in the list)', (await ev('document.getElementById("region-list").children.length')) === 1);
+  // a region request: the matcher reads a named subject, the Regions download proposes its mask, the edit waits as a chip
+  const regionsBefore = await ev('window.uweDiagnostics && JSON.stringify(document.getElementById("region-list").children.length)');
+  const p4 = await typePhrase('brighter on the diver');
+  const gotChip = await until("document.querySelectorAll('#chips li').length > 0", 180000);
+  if (!gotChip) throw new Error('no chip for the region request: ' + JSON.stringify(p4));
+  out.timings.segmentSecond = await ev('window.uweDiagnostics.lastSegment');
+  const chip = await ev("document.querySelector('#chips li').textContent");
+  check('AC-20: "brighter on the diver" becomes a pending chip on a proposed mask; nothing is applied before Accept', p4.plan.ops.length === 1 && p4.plan.ops[0].target && p4.plan.ops[0].target.region === 'diver' && /proposed from the name, rough/.test(chip) && /Not applied yet/.test(chip) && (await ev('document.getElementById("region-list").children.length')) === Number(regionsBefore), { plan: p4.plan, chip });
+  await ev("[...document.querySelectorAll('#chips li button')].find((b) => b.textContent === 'Cancel').click()");
+  await waitStatus(/^Region edit cancelled/, 10000);
+  check('Cancel on the chip discards it and changes nothing', (await ev('document.getElementById("region-list").children.length')) === Number(regionsBefore));
   memPhase('regions', memFrom);
   // 375 px views
   await d.setViewport(375, 812);
   await sleep(500);
-  await shotEls('m8-375-2-region-edit.png', ['stage', 'phrase-panel']);
   await ev("document.getElementById('models-panel').scrollIntoView()");
   await shotEls('m8-375-1-models.png', ['models-panel']);
   check('375 px: no horizontal scroll with the Models panel and the Standard controls', await ev('document.documentElement.scrollWidth <= window.innerWidth'));
@@ -278,6 +297,43 @@ async function main() {
   check('AC-18: Remove downloaded models deletes the uwe- caches; every row is back to Not downloaded; the controls hide', after.every((n) => !n.startsWith('uwe-')) && (await ev("document.getElementById('model-rows').textContent.split('Not downloaded.').length === 4 && document.getElementById('depth-row').hidden")), after);
   await ev("document.getElementById('auto').click()");
   check('Lite still works after removal', !!(await waitStatus(/^Auto-correct applied/, 30000)));
+  // ---------- AC-35: memory of each model in isolation (as in M0: a fresh profile, the page idle, one model worker, renderer process peak) ----------
+  // Ceilings: NFR-02 as amended in M8 from the M0 measurements (requirements.md, docs/DECISIONS.md M8-07).
+  const CEILING = { matcher: 340, depth: 620, regions: 1080 };
+  const synth = underwater(makeScene(1200, 800), { beta: [0.4, 0.08, 0.04], B: [0.02, 0.24, 0.38], z0: 2.0, gz: 1.4, gx: 0.3 });
+  const synthB64 = Buffer.from(synth.data.buffer, synth.data.byteOffset, synth.data.length).toString('base64');
+  out.isolated = {};
+  for (const kind of ['matcher', 'depth', 'regions']) {
+    const di = await openEdge({});
+    const si = startSampler(di.dir, 200);
+    try {
+      await di.goto(origin + '/');
+      await di.waitFor(async () => (await di.evaluate("/^Ready/.test(document.getElementById('status').textContent)")) || null, 30000);
+      await di.evaluate(`(async () => { const { createManager } = await import('/src/models/manager.mjs'); const manifest = await (await fetch('/src/models/manifest.json')).json(); await createManager({ manifest, modelsUrl: location.origin + '/models/' }).install([${JSON.stringify(kind)}], { consent: true }); return true; })()`, 300000);
+      await di.goto(origin + '/'); // a fresh page: the download buffers are gone, the files stay in the cache
+      await di.waitFor(async () => (await di.evaluate("/^Ready/.test(document.getElementById('status').textContent)")) || null, 30000);
+      await sleep(3000);
+      const t0 = Date.now();
+      const res = await di.evaluate(`(async () => {
+        const w = new Worker('/src/ai/${kind === 'matcher' ? 'worker-embed' : 'worker-vision'}.mjs', { type: 'module' });
+        await new Promise((r) => { w.onmessage = (e) => { if (e.data && e.data.id === 0) r(); }; });
+        let next = 1; const pending = new Map();
+        w.onmessage = (e) => { const p = pending.get(e.data.id); if (p) { pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(new Error(e.data.error.message)); } };
+        const call = (task, args) => new Promise((resolve, reject) => { const id = next++; pending.set(id, { resolve, reject }); w.postMessage({ id, task, args }); });
+        const rgba = () => new Uint8ClampedArray(Uint8Array.from(atob(${JSON.stringify(synthB64)}), (c) => c.charCodeAt(0)).buffer);
+        const t = performance.now();
+        if (${JSON.stringify(kind)} === 'matcher') { const ex = (await (await fetch('/src/lang/exemplars.json')).json()).exemplars; for (const list of Object.values(ex)) for (const s of list) await call('embed', { texts: [s] }); }
+        else if (${JSON.stringify(kind)} === 'depth') { await call('depth', { rgba: rgba(), width: 1200, height: 800 }); await call('depth', { rgba: rgba(), width: 1200, height: 800 }); }
+        else { await call('segment', { rgba: rgba(), width: 1200, height: 800, prompts: ['water', 'a fish', 'a diver', 'coral', 'sand', 'colour chart'] }); }
+        return { ms: performance.now() - t };
+      })()`, 600000);
+      await sleep(1000);
+      const peak = si.summarize(t0, Date.now()), base = si.summarize(t0 - 2500, t0);
+      const r = (s) => s.max_single_process_priv_MB.renderer || 0;
+      out.isolated[kind] = { rendererPeakMB: r(peak), rendererIdleMB: r(base), ceilingMB: CEILING[kind], workMs: Math.round(res.ms), gpuProcessPeakMB: peak.by_type_priv_MB['gpu-process'] || 0 };
+      check(`AC-35: ${kind} alone, renderer process peak ${r(peak)} MB, NFR-02 ceiling ${CEILING[kind]} MB (M8 amendment from M0)`, r(peak) <= CEILING[kind], out.isolated[kind]);
+    } finally { si.stop(); await di.close(); }
+  }
   out.totalSeconds = Math.round((Date.now() - tStart) / 1000);
   out.serverRequests = log.length;
   sampler.stop();

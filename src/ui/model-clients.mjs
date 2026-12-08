@@ -1,11 +1,13 @@
 // Clients for the Standard model workers (M8; design 11.2, 13.3, 17). Two workers at most: the small matcher worker and one vision worker that holds
-// either the depth model or the region model, never both (one heavy model at a time). A worker starts only when its files are installed.
+// either the depth model or the region model, never both (one heavy model at a time). A WebAssembly heap never shrinks, so switching between the two
+// ends the vision worker and starts a fresh one, which returns the first model's memory. A worker starts only when its files are installed.
 // On an out-of-memory error the worker is ended and that feature stays off for the rest of the session (E_OOM, design 13.3).
 import { UweError } from '../core/errors.mjs';
 const WORKERS = { embed: '../ai/worker-embed.mjs', vision: '../ai/worker-vision.mjs' };
 export function createModelClients({ diagnostics, onFeatureOff }) {
   const off = new Set(); // features switched off for the session: 'matcher', 'depth', 'regions'
   const slots = {};
+  let visionHolds = null; // 'depth' or 'regions'
   function start(kind) {
     const w = new Worker(new URL(WORKERS[kind], import.meta.url), { type: 'module' });
     const s = { w, next: 1, pending: new Map(), ready: null };
@@ -34,6 +36,7 @@ export function createModelClients({ diagnostics, onFeatureOff }) {
   function stop(kind) { const s = slots[kind]; if (s) { try { s.w.terminate(); } catch (e) { /* gone */ } delete slots[kind]; } }
   async function call(kind, feature, task, args, transfer = [], timeoutMs = 0) {
     if (off.has(feature)) throw new UweError('E_OFF', 'This feature is off for this session because the device ran out of memory.', false);
+    if (kind === 'vision') { if (visionHolds && visionHolds !== feature) stop('vision'); visionHolds = feature; }
     const s = slots[kind] || start(kind);
     await s.ready;
     try {

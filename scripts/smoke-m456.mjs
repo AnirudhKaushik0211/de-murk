@@ -331,7 +331,8 @@ export async function runM456(env) {
   c('(M5) a set photo opens in the editor with the look applied (undoable)', (await ev("document.getElementById('undo').disabled")) === false && Number(await val('p-red_recovery')) > 0, await status());
 
   // ---------- wording and network ----------
-  const words = await ev('document.body.innerText + " " + [...document.querySelectorAll("[aria-label],[title],[placeholder]")].map((e) => (e.getAttribute("aria-label") || "") + " " + (e.title || "") + " " + (e.getAttribute("placeholder") || "")).join(" ")');
+  // the Models panel (M8) may name models and say AI in its Standard and Wide cards (AC-31); it is left out here
+  const words = await ev('[...document.body.querySelectorAll("*")].filter((e) => !document.getElementById("models-panel").contains(e) && e.children.length === 0 && e.offsetParent !== null).map((e) => e.textContent).join(" ") + " " + [...document.querySelectorAll("[aria-label],[title],[placeholder]")].filter((e) => !document.getElementById("models-panel").contains(e)).map((e) => (e.getAttribute("aria-label") || "") + " " + (e.title || "") + " " + (e.getAttribute("placeholder") || "")).join(" ")');
   const badWords = words.match(/\b(ai|chat|models?|language layer)\b/gi);
   c('(M6) the phrase box and new panels never say "AI", "chat", "model" or "language layer"', !badWords, badWords);
   c('(M6) the phrase box says it uses fixed rules', /fixed rules/.test(await text('phrase-note')), await text('phrase-note'));

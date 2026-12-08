@@ -13,7 +13,7 @@
         "check": "node scripts/check-imports.mjs",
         "build": "node scripts/build.mjs",
         "serve": "node scripts/serve.mjs",
-        "smoke": "node scripts/smoke.mjs",
+        "smoke": "node scripts/smoke.mjs && node scripts/smoke-m8.mjs",
         "assets": "node scripts/fetch-assets.mjs && node scripts/verify-assets.mjs",
         "eval:dev": "node eval/run-images.mjs --split dev",
         "eval:parse-dev": "node eval/run-parse.mjs --split dev",

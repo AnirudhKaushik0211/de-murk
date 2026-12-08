@@ -3,81 +3,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { mulberry32, makeScene, randomCase, underwater } from '../scripts/lib/synth.mjs';
-import { encodeLinear } from '../src/core/colour.mjs';
+import { mulberry32, makeScene, underwater } from '../scripts/lib/synth.mjs';
 import { analyse } from '../src/pipeline/analyse.mjs';
 import { renderImage } from '../src/pipeline/render.mjs';
 import { renderTiled } from '../src/pipeline/tiles.mjs';
 import { buildPlan } from '../src/pipeline/ops.mjs';
 import { identityState, setParam } from '../src/core/schema.mjs';
 import { DEPTH_TRANSFORM, resizeMap, relativeDistance, huberFit, fitTransmission, depthEstimate, describeDepth } from '../src/pipeline/depth.mjs';
-const W = 256, H = 192;
+import { depthCase, ac10bExact, ac10bSimulated, W, H } from '../scripts/lib/depth-synth.mjs';
 const hash = (o) => crypto.createHash('sha256').update(Buffer.from(o.data.buffer, o.data.byteOffset, o.data.length)).digest('hex');
-// A scene whose patches all contain near-black pixels (so the darkest value of a patch is the veiling light), with a known relative distance field zn in 0..1.
-function depthCase(rng) {
-  const c = randomCase(rng);
-  const z0 = 0.5 + 1.5 * rng(); // metres at the nearest point
-  const Z = 3 + 5 * rng(); // metres spanned by the scene
-  const ax = rng() * 0.5, ay = 0.3 + 0.7 * rng(), ph = rng() * 6;
-  const zn = new Float32Array(W * H);
-  let lo = Infinity, hi = -Infinity;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const v = ax * (x / W) + ay * (y / H) + 0.15 * Math.sin(6 * (x / W) + ph) * Math.cos(5 * (y / H));
-    zn[y * W + x] = v; if (v < lo) lo = v; if (v > hi) hi = v;
-  }
-  for (let i = 0; i < zn.length; i++) zn[i] = (zn[i] - lo) / (hi - lo);
-  const img = { width: W, height: H, data: new Uint8ClampedArray(W * H * 4) };
-  for (let i = 0; i < W * H; i++) {
-    const zp = z0 + Z * zn[i];
-    for (let k = 0; k < 3; k++) {
-      const J = 0.9 * rng() * rng() ** 0.5 * (rng() < 0.02 ? 0 : 1);
-      const t = Math.exp(-c.beta[k] * zp);
-      img.data[4 * i + k] = encodeLinear(J * t + c.B[k] * (1 - t));
-    }
-    img.data[4 * i + 3] = 255;
-  }
-  return { c, img, zn, z0, Z };
-}
 test('AC-10b: given the true relative distance, the fitted beta_R / beta_G is within 10 % on at least 95 % of 200 cases', () => {
-  const rng = mulberry32(31000);
-  let ok = 0, usable = 0;
-  const errs = [];
-  for (let n = 0; n < 200; n++) {
-    const { c, img, zn } = depthCase(rng);
-    const fit = fitTransmission(img, zn, c.B);
-    if (!fit.used) { errs.push(1); continue; }
-    usable++;
-    const e = Math.abs(fit.beta[0] / fit.beta[1] / (c.beta[0] / c.beta[1]) - 1);
-    errs.push(e);
-    if (e <= 0.1) ok++;
-  }
-  console.log(`AC-10b exact depth: within 10 % ${ok}/200 (fit used ${usable}); median error ${errs.sort((a, b) => a - b)[100].toFixed(3)}`);
-  assert.ok(ok >= 190, `only ${ok} of 200 within 10 %`);
+  const r = ac10bExact();
+  console.log(`AC-10b exact depth: within 10 % ${r.within}/${r.n} (fit used ${r.used})`);
+  assert.ok(r.within >= r.required, `only ${r.within} of 200 within 10 %`);
 });
 test('AC-10b: given a simulated model output (inverse depth with random scale and shift, 2 % noise), the ratio is within 25 % on at least 80 % of 200 cases', () => {
-  const rng = mulberry32(32000);
-  let ok = 0, usable = 0;
-  const errs = [];
-  for (let n = 0; n < 200; n++) {
-    const { c, img, zn } = depthCase(rng);
-    const a = 0.5 + 1.5 * rng(), b = -0.3 + 0.6 * rng(), e0 = 0.1;
-    // inverse depth of the (normalised) distance, then noise of 2 % of its range
-    const raw = new Float32Array(zn.length);
-    let lo = Infinity, hi = -Infinity;
-    for (let i = 0; i < zn.length; i++) { raw[i] = a / (zn[i] + e0) + b; lo = Math.min(lo, raw[i]); hi = Math.max(hi, raw[i]); }
-    const noise = mulberry32(777 + n);
-    for (let i = 0; i < raw.length; i++) raw[i] += (noise() + noise() + noise() - 1.5) * 0.04 * (hi - lo);
-    const fit = depthEstimate(img, { width: W, height: H, data: raw }, c.B);
-    if (!fit.used) { errs.push(1); continue; }
-    usable++;
-    const e = Math.abs(fit.beta[0] / fit.beta[1] / (c.beta[0] / c.beta[1]) - 1);
-    errs.push(e);
-    if (e <= 0.25) ok++;
-  }
-  console.log(`AC-10b simulated model output: within 25 % ${ok}/200 (fit used ${usable}); median error ${errs.sort((a, b) => a - b)[100].toFixed(3)}`);
-  assert.ok(ok >= 160, `only ${ok} of 200 within 25 %`);
-});
-test('the guard rejects a depth map that has nothing to do with the photo, and a flat map, with a reason', () => {
+  const r = ac10bSimulated();
+  console.log(`AC-10b simulated model output: within 25 % ${r.within}/${r.n} (fit used ${r.used})`);
+  assert.ok(r.within >= r.required, `only ${r.within} of 200 within 25 %`);
+});test('the guard rejects a depth map that has nothing to do with the photo, and a flat map, with a reason', () => {
   const rng = mulberry32(33000);
   const { c, img } = depthCase(rng);
   const noise = mulberry32(5);

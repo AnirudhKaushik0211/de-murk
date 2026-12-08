@@ -44,6 +44,7 @@ export function createManager(opts) {
   const state = { rangeSupported: null };
   const partKey = (file, i) => `${new URL('uwe-part/', modelsUrl).href}${encodeURIComponent(file.path)}/${i}`;
   async function fileInstalled(file) {
+    if (!(await cs().has(manifest.cacheName))) return false; // never create the cache just by looking
     const cache = await cs().open(manifest.cacheName);
     const hit = await cache.match(urlOf(file));
     if (!hit) return false;

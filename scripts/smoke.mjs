@@ -110,9 +110,10 @@ async function main() {
   d.responses.length = 0;
 
   // page text and title
-  const text = await ev('document.body.innerText + " " + [...document.querySelectorAll("[aria-label],[title]")].map((e) => (e.getAttribute("aria-label") || "") + " " + (e.title || "")).join(" ")');
+  // M8: the Models panel may name models and say AI inside its Standard and Wide cards (AC-31); everything else stays free of those words
+  const text = await ev('[...document.body.querySelectorAll("*")].filter((e) => !document.getElementById("models-panel").contains(e) && e.children.length === 0 && e.offsetParent !== null).map((e) => e.textContent).join(" ") + " " + [...document.querySelectorAll("[aria-label],[title]")].filter((e) => !document.getElementById("models-panel").contains(e)).map((e) => (e.getAttribute("aria-label") || "") + " " + (e.title || "")).join(" ")');
   const bad = text.match(/\b(ai|chat|models?|language layer)\b/gi);
-  check('LITE wording: no "AI", "chat", "model" or "language layer" in visible text or labels', !bad, bad);
+  check('LITE wording: no "AI", "chat", "model" or "language layer" in visible text or labels outside the Models panel', !bad, bad);
   check('product name comes from the constant', (await ev("document.getElementById('product-name').textContent")) === 'Resurface');
   const unlabeled = await ev(`[...document.querySelectorAll('input,select,button,textarea')].filter((e) => !(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !(e.textContent || '').trim()).map((e) => e.id || e.name || e.tagName)`);
   check('every control has an accessible name', unlabeled.length === 0, unlabeled);
@@ -354,6 +355,7 @@ async function main() {
   }
   fs.rmSync(p12, { force: true });
 
+  check('Lite session: no request for a model file or the on-device runtime was made (nothing was downloaded without consent)', !d.requests.some((u) => u.startsWith(origin + '/models/') || u.startsWith(origin + '/vendor/transformers/')));
   fs.writeFileSync(path.join(VERIFY, `batch2-smoke-${tag}.json`), JSON.stringify(out, null, 1));
   const failed = results.filter((r) => !r.ok);
   console.log(`\n${results.length - failed.length} of ${results.length} browser checks passed`);

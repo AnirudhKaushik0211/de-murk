@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T07:47:17.663Z",
+ "when": "2026-12-08T09:57:12.569Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,14 +9,14 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:57981"
+   "detail": "http://127.0.0.1:65377"
   },
   {
    "name": "service worker controls the page after one reload",
    "ok": true
   },
   {
-   "name": "LITE wording: no \"AI\", \"chat\", \"model\" or \"language layer\" in visible text or labels",
+   "name": "LITE wording: no \"AI\", \"chat\", \"model\" or \"language layer\" in visible text or labels outside the Models panel",
    "ok": true,
    "detail": null
   },
@@ -50,7 +50,7 @@
   {
    "name": "(a) zero requests outside the page origin during the LITE session",
    "ok": true,
-   "detail": "72 requests, all same-origin"
+   "detail": "88 requests, all same-origin"
   },
   {
    "name": "(a) no failed same-origin requests",
@@ -184,7 +184,7 @@
   {
    "name": "JPEG with EXIF opens",
    "ok": true,
-   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 42 ms, analysis 189 ms."
+   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 23 ms, analysis 118 ms."
   },
   {
    "name": "(b) keyboard: Tab then Space on Auto-correct runs it",
@@ -197,7 +197,7 @@
    "detail": {
     "before": 0.3,
     "after": 0.35,
-    "tabs": 36
+    "tabs": 37
    }
   },
   {
@@ -285,7 +285,7 @@
   {
    "name": "(M4) keyboard: Tab reaches \"New empty mask\" from the top of the page",
    "ok": true,
-   "detail": "54 Tab presses"
+   "detail": "59 Tab presses"
   },
   {
    "name": "(M4) keyboard: Enter creates the mask named in the Name field",
@@ -627,7 +627,7 @@
   {
    "name": "(M5) a set photo opens in the editor with the look applied (undoable)",
    "ok": true,
-   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 7 ms, analysis 131 ms."
+   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 4 ms, analysis 64 ms."
   },
   {
    "name": "(M6) the phrase box and new panels never say \"AI\", \"chat\", \"model\" or \"language layer\"",
@@ -642,7 +642,7 @@
   {
    "name": "(a) M4 to M6 session: zero requests outside the page origin (masks, report, reference, look, set, phrase box)",
    "ok": true,
-   "detail": "71 requests, all same-origin"
+   "detail": "87 requests, all same-origin"
   },
   {
    "name": "(a) M4 to M6 session: service worker blocked nothing, no CSP violations, no lockdown blocks",
@@ -673,11 +673,11 @@
    "name": "(d) AC-34 / NFR-01: Auto-correct on a 12 MP image (open + analyse + correct + paint) under 5 s",
    "ok": true,
    "detail": {
-    "openMs": 909,
-    "decodeMs": 337,
-    "analyseMs": 415,
-    "clickToPaintMs": 364,
-    "endToEndMs": 1273,
+    "openMs": 917,
+    "decodeMs": 287,
+    "analyseMs": 464,
+    "clickToPaintMs": 421,
+    "endToEndMs": 1339,
     "limitMs": 5000
    }
   },
@@ -686,25 +686,25 @@
    "ok": true,
    "detail": {
     "n": 100,
-    "p50": 93.1,
-    "p95": 101.1,
-    "max": 115.4,
-    "workerMsP50": 90.5,
-    "workerMsP95": 109.9,
+    "p50": 62.3,
+    "p95": 86.2,
+    "max": 97.2,
+    "workerMsP50": 46.9,
+    "workerMsP95": 67.3,
     "size": "666 x 500"
    }
   },
   {
-   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 410.1 ms, limit 150 ms, over",
+   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 235.9 ms, limit 150 ms, over",
    "ok": true,
    "info": true,
    "detail": {
     "n": 100,
-    "p50": 355.3,
-    "p95": 410.1,
-    "max": 449.6,
-    "workerMsP50": 353.9,
-    "workerMsP95": 409.3,
+    "p50": 190.1,
+    "p95": 235.9,
+    "max": 295.8,
+    "workerMsP50": 189.9,
+    "workerMsP95": 239.2,
     "size": "1333 x 1000"
    }
   },
@@ -715,9 +715,9 @@
     "width": 4000,
     "height": 3000,
     "bytes": 1857855,
-    "renderMs": 3304.800000011921,
-    "encodeMs": 445.10000002384186,
-    "totalMs": 3754.800000011921
+    "renderMs": 1788.9000000357628,
+    "encodeMs": 305.5999999642372,
+    "totalMs": 2097.400000035763
    }
   },
   {
@@ -736,47 +736,51 @@
     "width": 6000,
     "height": 4000,
     "bytes": 3437178,
-    "renderMs": 6771.300000011921,
-    "encodeMs": 1043.5999999642372,
-    "totalMs": 7822,
+    "renderMs": 3519.800000011921,
+    "encodeMs": 442.19999998807907,
+    "totalMs": 3965,
     "limitMs": 20000,
     "open": {
      "width": 6000,
      "height": 4000,
-     "decodeMs": 652.1999999880791,
-     "analyseMs": 730.8999999761581,
-     "totalMs": 1550.300000011921
+     "decodeMs": 352.60000002384186,
+     "analyseMs": 382.5,
+     "totalMs": 840.6999999880791
     }
    }
+  },
+  {
+   "name": "Lite session: no request for a model file or the on-device runtime was made (nothing was downloaded without consent)",
+   "ok": true
   }
  ],
  "timings": {
   "autoCorrect12MP": {
-   "openMs": 909,
-   "decodeMs": 337,
-   "analyseMs": 415,
-   "clickToPaintMs": 364,
-   "endToEndMs": 1273,
+   "openMs": 917,
+   "decodeMs": 287,
+   "analyseMs": 464,
+   "clickToPaintMs": 421,
+   "endToEndMs": 1339,
    "limitMs": 5000
   },
   "sliderDrag100": {
    "limitMs": 150,
    "dragPreview": {
     "n": 100,
-    "p50": 93.1,
-    "p95": 101.1,
-    "max": 115.4,
-    "workerMsP50": 90.5,
-    "workerMsP95": 109.9,
+    "p50": 62.3,
+    "p95": 86.2,
+    "max": 97.2,
+    "workerMsP50": 46.9,
+    "workerMsP95": 67.3,
     "size": "666 x 500"
    },
    "fullPreview": {
     "n": 100,
-    "p50": 355.3,
-    "p95": 410.1,
-    "max": 449.6,
-    "workerMsP50": 353.9,
-    "workerMsP95": 409.3,
+    "p50": 190.1,
+    "p95": 235.9,
+    "max": 295.8,
+    "workerMsP50": 189.9,
+    "workerMsP95": 239.2,
     "size": "1333 x 1000"
    }
   },
@@ -784,9 +788,9 @@
    "width": 4000,
    "height": 3000,
    "bytes": 1857855,
-   "renderMs": 3304.800000011921,
-   "encodeMs": 445.10000002384186,
-   "totalMs": 3754.800000011921
+   "renderMs": 1788.9000000357628,
+   "encodeMs": 305.5999999642372,
+   "totalMs": 2097.400000035763
   },
   "longTasksMainThread": {
    "count": 0,
@@ -797,16 +801,16 @@
    "width": 6000,
    "height": 4000,
    "bytes": 3437178,
-   "renderMs": 6771.300000011921,
-   "encodeMs": 1043.5999999642372,
-   "totalMs": 7822,
+   "renderMs": 3519.800000011921,
+   "encodeMs": 442.19999998807907,
+   "totalMs": 3965,
    "limitMs": 20000,
    "open": {
     "width": 6000,
     "height": 4000,
-    "decodeMs": 652.1999999880791,
-    "analyseMs": 730.8999999761581,
-    "totalMs": 1550.300000011921
+    "decodeMs": 352.60000002384186,
+    "analyseMs": 382.5,
+    "totalMs": 840.6999999880791
    }
   }
  },
@@ -818,8 +822,8 @@
   "memoryGB": 31
  },
  "network": {
-  "requests": 72,
-  "distinctPaths": 28
+  "requests": 88,
+  "distinctPaths": 36
  },
  "m456": {
   "waterCoverage": 67,
