@@ -31,27 +31,44 @@
     {
      "path": "Xenova/all-MiniLM-L6-v2/config.json",
      "size": 650,
-     "sha256": "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7"
+     "sha256": "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7",
+     "chunks": [
+      "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7"
+     ]
     },
     {
      "path": "Xenova/all-MiniLM-L6-v2/special_tokens_map.json",
      "size": 125,
-     "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+     "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+     "chunks": [
+      "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+     ]
     },
     {
      "path": "Xenova/all-MiniLM-L6-v2/tokenizer.json",
      "size": 711661,
-     "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+     "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+     "chunks": [
+      "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+     ]
     },
     {
      "path": "Xenova/all-MiniLM-L6-v2/tokenizer_config.json",
      "size": 366,
-     "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+     "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+     "chunks": [
+      "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+     ]
     },
     {
      "path": "Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx",
      "size": 22972370,
-     "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+     "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+     "chunks": [
+      "b1cb226a97f48858eb68bac82c979d3029f256f44e01a38f6109c271e366eb32",
+      "0317adae506968f5bd611e9313b78348b456388676e200966c9a225582aa5432",
+      "827345f9467e8a21b44c4cf02ac2205e4a6fd58cbce689c57df6c758ba4fd584"
+     ]
     }
    ]
   },
@@ -73,17 +90,29 @@
     {
      "path": "onnx-community/depth-anything-v2-small/config.json",
      "size": 38,
-     "sha256": "3aee5b9bc4f711ee885c2526d871f0c8c6c8c4b26b8e04253d0167f6a83264f5"
+     "sha256": "3aee5b9bc4f711ee885c2526d871f0c8c6c8c4b26b8e04253d0167f6a83264f5",
+     "chunks": [
+      "3aee5b9bc4f711ee885c2526d871f0c8c6c8c4b26b8e04253d0167f6a83264f5"
+     ]
     },
     {
      "path": "onnx-community/depth-anything-v2-small/preprocessor_config.json",
      "size": 461,
-     "sha256": "03576db3c13dd0471fdf5f5e1428befcb95de063fe699879150b293dc9e0a2c6"
+     "sha256": "03576db3c13dd0471fdf5f5e1428befcb95de063fe699879150b293dc9e0a2c6",
+     "chunks": [
+      "03576db3c13dd0471fdf5f5e1428befcb95de063fe699879150b293dc9e0a2c6"
+     ]
     },
     {
      "path": "onnx-community/depth-anything-v2-small/onnx/model_uint8.onnx",
      "size": 27258801,
-     "sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d"
+     "sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d",
+     "chunks": [
+      "810b1546ac2b2f1af8d0f1464f1e417815d25db56fb5e70946e97c61825f5339",
+      "7e6ddd0f62e1ad469892c13b9d8693873f5eaac089a476cc55fd8e79528c49fe",
+      "9dccfa04045dc3371c7c0854f0fd70b5c10a4ed934a5497c5468e511bf77d6f4",
+      "354fe88a3b6158517ffc23e86daead1af709efe920c7393a4c6316f28dd3b95c"
+     ]
     }
    ]
   },
@@ -105,42 +134,83 @@
     {
      "path": "Xenova/clipseg-rd64-refined/config.json",
      "size": 794,
-     "sha256": "17e418f04a7728ce054371b7536c11965a71f2af147ed9beed6b8e11eaefa7b9"
+     "sha256": "17e418f04a7728ce054371b7536c11965a71f2af147ed9beed6b8e11eaefa7b9",
+     "chunks": [
+      "17e418f04a7728ce054371b7536c11965a71f2af147ed9beed6b8e11eaefa7b9"
+     ]
     },
     {
      "path": "Xenova/clipseg-rd64-refined/merges.txt",
      "size": 524619,
-     "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+     "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+     "chunks": [
+      "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+     ]
     },
     {
      "path": "Xenova/clipseg-rd64-refined/preprocessor_config.json",
      "size": 378,
-     "sha256": "f0ae4c1dd6bffbbfbb9aa2f461489dd72b41f6906743a8bfd258532f09c0332c"
+     "sha256": "f0ae4c1dd6bffbbfbb9aa2f461489dd72b41f6906743a8bfd258532f09c0332c",
+     "chunks": [
+      "f0ae4c1dd6bffbbfbb9aa2f461489dd72b41f6906743a8bfd258532f09c0332c"
+     ]
     },
     {
      "path": "Xenova/clipseg-rd64-refined/special_tokens_map.json",
      "size": 472,
-     "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+     "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+     "chunks": [
+      "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+     ]
     },
     {
      "path": "Xenova/clipseg-rd64-refined/tokenizer.json",
      "size": 2224080,
-     "sha256": "342739d4a4b111d4b1bda83a96f5c518e1b162cc597252ac89ded17681791d31"
+     "sha256": "342739d4a4b111d4b1bda83a96f5c518e1b162cc597252ac89ded17681791d31",
+     "chunks": [
+      "342739d4a4b111d4b1bda83a96f5c518e1b162cc597252ac89ded17681791d31"
+     ]
     },
     {
      "path": "Xenova/clipseg-rd64-refined/tokenizer_config.json",
      "size": 775,
-     "sha256": "d64e766f161ee704a0f5c90419b4d4181239d675e8176d94efdb1c64bbcb0055"
+     "sha256": "d64e766f161ee704a0f5c90419b4d4181239d675e8176d94efdb1c64bbcb0055",
+     "chunks": [
+      "d64e766f161ee704a0f5c90419b4d4181239d675e8176d94efdb1c64bbcb0055"
+     ]
     },
     {
      "path": "Xenova/clipseg-rd64-refined/vocab.json",
      "size": 862328,
-     "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+     "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+     "chunks": [
+      "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+     ]
     },
     {
      "path": "Xenova/clipseg-rd64-refined/onnx/model_uint8.onnx",
      "size": 138145412,
-     "sha256": "ddbb836e96a8ad6f17035001a9d44e75fc03523a131c9b129dea74226854d4c5"
+     "sha256": "ddbb836e96a8ad6f17035001a9d44e75fc03523a131c9b129dea74226854d4c5",
+     "chunks": [
+      "b891798681b508713c810b0e7afa0ff4a987dd924556682b55eecb89a97adc7a",
+      "68c2f31c43e8593a7dd9480f08b4221c6ae0190a85c5cc1e9debf054e9a6d3bb",
+      "0d1bd92981ddbcaad2e217e6abd61cbba87927f100b4672ada6691862e7c24ee",
+      "41f294b2637211a9b5cb66be6966649168e6913088486757569c1575b7cc756b",
+      "bdba5a78005034861a199da53420477ff23e978e6b8736d8c736fc8223fbe342",
+      "ef71c1fdb28eb82d6793234690baa5abfaea5ff37137a8a406ad3cc641e57192",
+      "616793c1e77c05f0f40818d2202e3289eeb551f1fa4f9699b259b43d5b9c1eaa",
+      "9899ad06611aa2fdaf5656553903210f57e4c03c66be7ae0bca5950033afdaaf",
+      "70afc8bfa1130e3deffe91540a7d0399d14964cceeb136a2c44be8d8a88af710",
+      "15e892fb6f04455d28d72f89a6fbd691bb44e0eedcf9d24aebd76df5de6b937a",
+      "0f677b9078d0696eaeecf8089e9adc9868ce285acb1dc30afa57565cb36124fb",
+      "dad3c81246c0f87e8c422639a412594a657ebe2cd934d31168ab83b104585c12",
+      "94de87c4805e3ae127008269e0813c10aacd4103e1720374ca035e9fe045ef11",
+      "acd2bc43880c656cae0ffd56c682637eca34cc3f99b5f6559d216357a5180bc3",
+      "f9e91668d4528a5b6dd29e9dac0c68918355ad5b476782e6c00a6121ea1bc419",
+      "11461130b16bd21ff31e6cf572052a5697e8a2ad5fc6771764514629ad52b88d",
+      "40c7da61af65e5b8b73bd269091d86f856359485b1fbb8780109b43914d580cb",
+      "de74af1b68115ed7d890b5d47d54e4b26e8547a7e6c9d34b12995c4a89324d33"
+     ]
     }
    ]
   }

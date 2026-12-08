@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(here, '..');
 // Revisions are the Hugging Face commit hashes that M0 read (spike/logs/downloads.jsonl, repo-info events).
+export const CHUNK_BYTES = 8000000; // resume granularity with Range support (design 12.2); every chunk has its own SHA-256 so a bad chunk is found and re-fetched alone
 export const MODELS = [
   {
     id: 'matcher', level: 'standard', order: 1, name: 'Request matcher', repo: 'Xenova/all-MiniLM-L6-v2', revision: '751bff37182d3f1213fa05d7196b954e230abad9',
@@ -39,7 +40,9 @@ export function buildManifest(modelsDir) {
     enables: m.enables, time: m.time, memory: m.memory,
     files: m.files.map((f) => {
       const buf = fs.readFileSync(path.join(modelsDir, ...m.repo.split('/'), ...f.split('/')));
-      return { path: `${m.repo}/${f}`, size: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex') };
+      const chunks = [];
+      for (let o = 0; o < buf.length; o += CHUNK_BYTES) chunks.push(crypto.createHash('sha256').update(buf.subarray(o, Math.min(buf.length, o + CHUNK_BYTES))).digest('hex'));
+      return { path: `${m.repo}/${f}`, size: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), chunks };
     }),
   }));
   return {
@@ -48,7 +51,7 @@ export function buildManifest(modelsDir) {
     modelsBase: 'models/',
     cacheName: 'uwe-models-v1',
     partCachePrefix: 'uwe-part-',
-    chunkBytes: 8000000,
+    chunkBytes: CHUNK_BYTES,
     maxPartBytes: 64000000,
     cacheNames: ['webllm/config', 'webllm/wasm', 'webllm/model'],
     note: 'cacheNames are the Cache Storage names that WebLLM 0.2.89 creates (spike report M0 item 2). They are listed for the removal rule only; no WebLLM model is part of this build.',
