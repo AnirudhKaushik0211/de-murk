@@ -1,4 +1,5 @@
-// Matcher threshold choice on the DEV requests only (eval/TUNING-PROTOCOL.md Amendment A2). Writes eval/results/matcher-tuning-dev.json (never overwritten).
+// Matcher threshold choice on the DEV requests only (eval/TUNING-PROTOCOL.md Amendment A2). Writes eval/results/matcher-tuning-dev.json, or the next free
+// name matcher-tuning-dev-<n>.json when an earlier run exists (results are never overwritten; every run stays on record).
 //   node eval/tune-matcher.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,8 +35,12 @@ export function chooseCombination(results) {
   return results.slice().sort((a, b) => a.wrongActions - b.wrongActions || a.unneededClarifications - b.unneededClarifications || b.exact - a.exact || dist(a.thresholds) - dist(b.thresholds) || a.order - b.order)[0];
 }
 async function main() {
-  const out = E('results/matcher-tuning-dev.json');
-  if (fs.existsSync(out)) throw new Error('matcher-tuning-dev.json exists; tuning results are never overwritten');
+  const previous = [];
+  let out = E('results/matcher-tuning-dev.json');
+  for (let k = 2; fs.existsSync(out); k++) { previous.push(path.basename(out)); out = E(`results/matcher-tuning-dev-${k}.json`); }
+  const ri = process.argv.indexOf('--reason');
+  const reason = ri >= 0 ? process.argv[ri + 1] : null;
+  if (previous.length && !reason) throw new Error('a repeated tuning run needs --reason <text>');
   const exemplars = JSON.parse(fs.readFileSync(E('exemplars.json'), 'utf8')).exemplars;
   const requests = JSON.parse(fs.readFileSync(E('requests.json'), 'utf8')).requests.filter((r) => r.split === 'dev');
   const index = await nodeIndex(exemplars);
@@ -49,7 +54,7 @@ async function main() {
     results.push({ order: order++, thresholds, ...tuningCounts(rows) });
   }
   const best = chooseCombination(results);
-  const res = { split: 'dev', n: requests.length, rule: 'fewest wrong actions, then fewest unneeded clarifications, then most exact, then closest to the provisional values (TUNING-PROTOCOL Amendment A2)', grid: MATCHER_GRID, model: { repo: 'Xenova/all-MiniLM-L6-v2', file: 'onnx/model_quantized.onnx', sha256: matcherFileSha256(), runtime: 'onnxruntime-node CPU via transformers.js 3.8.1' }, chosen: best.thresholds, chosenCounts: { wrongActions: best.wrongActions, unneededClarifications: best.unneededClarifications, exact: best.exact }, results, when: new Date().toISOString() };
+  const res = { split: 'dev', n: requests.length, previous, reason, embedding: 'one text per call (src/lang/matcher.mjs embedEach)', rule: 'fewest wrong actions, then fewest unneeded clarifications, then most exact, then closest to the provisional values (TUNING-PROTOCOL Amendment A2)', grid: MATCHER_GRID, model: { repo: 'Xenova/all-MiniLM-L6-v2', file: 'onnx/model_quantized.onnx', sha256: matcherFileSha256(), runtime: 'onnxruntime-node CPU via transformers.js 3.8.1' }, chosen: best.thresholds, chosenCounts: { wrongActions: best.wrongActions, unneededClarifications: best.unneededClarifications, exact: best.exact }, results, when: new Date().toISOString() };
   fs.writeFileSync(out, JSON.stringify(res, null, 1) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ chosen: res.chosen, counts: res.chosenCounts }));
 }

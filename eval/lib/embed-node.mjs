@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { REPO_ROOT } from './frozen-sources.mjs';
-import { exemplarList, buildIndex } from '../../src/lang/matcher.mjs';
+import { exemplarList, buildIndex, embedEach } from '../../src/lang/matcher.mjs';
 export const MATCHER_REPO = 'Xenova/all-MiniLM-L6-v2';
 export const MATCHER_FILE = 'onnx/model_quantized.onnx';
 const MODELS_DIR = path.join(REPO_ROOT, 'models');
@@ -28,7 +28,7 @@ export async function embedNode(texts) {
 }
 export async function nodeIndex(exemplars) {
   const list = exemplarList(exemplars);
-  const vecs = await embedNode(list.map((x) => x.text));
+  const vecs = await embedEach(embedNode, list.map((x) => x.text));
   const dim = vecs[0].length;
   const flat = new Float32Array(list.length * dim);
   vecs.forEach((v, i) => flat.set(v, i * dim));

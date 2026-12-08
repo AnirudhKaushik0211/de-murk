@@ -14,9 +14,53 @@
  "note": "cacheNames are the Cache Storage names that WebLLM 0.2.89 creates (spike report M0 item 2). They are listed for the removal rule only; no WebLLM model is part of this build.",
  "models": [
   {
+   "id": "runtime",
+   "level": "standard",
+   "order": 0,
+   "name": "On-device runtime (needed once by any of the Standard downloads)",
+   "base": "app",
+   "licence": "Apache-2.0 (Transformers.js) and MIT (ONNX Runtime Web)",
+   "source": "npm @huggingface/transformers 3.8.1",
+   "revision": "3.8.1",
+   "enables": "Runs the downloaded files in this browser tab, on the processor (WebAssembly, one thread).",
+   "time": "",
+   "memory": "",
+   "files": [
+    {
+     "path": "vendor/transformers/transformers.min.js",
+     "size": 888173,
+     "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa",
+     "chunks": [
+      "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
+     ]
+    },
+    {
+     "path": "vendor/transformers/ort-wasm-simd-threaded.jsep.mjs",
+     "size": 44484,
+     "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9",
+     "chunks": [
+      "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+     ]
+    },
+    {
+     "path": "vendor/transformers/ort-wasm-simd-threaded.jsep.wasm",
+     "size": 21596019,
+     "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39",
+     "chunks": [
+      "6914a03fbd47e04f4ecbe12793350b39bbc326b6121adda990d14c2bf79bb317",
+      "e568be6e4906bbd1db6c4dc82fb60ba3874ffaf941e7aab3467cfae49d13439a",
+      "f7a9670d5d48ccfb3045ece46b18a73d92e29abe45e27135f478216e64d5565c"
+     ]
+    }
+   ]
+  },
+  {
    "id": "matcher",
    "level": "standard",
    "order": 1,
+   "needs": [
+    "runtime"
+   ],
    "name": "Request matcher",
    "repo": "Xenova/all-MiniLM-L6-v2",
    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
@@ -76,6 +120,9 @@
    "id": "depth",
    "level": "standard",
    "order": 2,
+   "needs": [
+    "runtime"
+   ],
    "name": "Depth for the water estimate",
    "repo": "onnx-community/depth-anything-v2-small",
    "revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
@@ -120,6 +167,9 @@
    "id": "regions",
    "level": "standard",
    "order": 3,
+   "needs": [
+    "runtime"
+   ],
    "name": "Regions by name",
    "repo": "Xenova/clipseg-rd64-refined",
    "revision": "924dc94f85f58739f353f94258b33bc47eae4862",

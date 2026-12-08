@@ -8,6 +8,8 @@ import { initMasks } from './view-masks.mjs';
 import { initReport } from './view-report.mjs';
 import { initSet } from './view-set.mjs';
 import { initPhrase } from './view-phrase.mjs';
+import { initModels } from './view-models.mjs';
+import { initStandard } from './view-standard.mjs';
 
 const $ = (id) => document.getElementById(id);
 const GROUPS = { cast: 'Colour cast', light: 'Light', colour: 'Colour' };
@@ -419,4 +421,7 @@ initMasks(app);
 initReport(app);
 initSet(app);
 initPhrase(app);
+// M8: optional Standard downloads. Nothing is requested from the models folder until the user consents in the Models panel.
+initModels(app).catch(() => {});
+initStandard(app);
 say('Ready. Open a photo to begin.');

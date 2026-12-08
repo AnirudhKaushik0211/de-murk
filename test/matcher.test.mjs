@@ -69,6 +69,18 @@ test('the grid is the pre-declared 3 x 3 x 3 one and the chosen thresholds lie o
 test('the shipped exemplar copy equals eval/exemplars.json byte for byte', () => {
   assert.ok(fs.readFileSync(new URL('../src/lang/exemplars.json', import.meta.url)).equals(fs.readFileSync(new URL('../eval/exemplars.json', import.meta.url))));
 });
+test('each clause is embedded on its own (one text per call), so a vector never depends on the other clauses', async () => {
+  const calls = [];
+  const e = async (t) => { calls.push(t.length); return embed(t); };
+  await matchRequest('too sickly and bake bread', { embed: e, index, thresholds: th });
+  assert.deepEqual(calls, [1, 1]);
+});
+test('with the Regions download, a named subject the rules do not know becomes a region target; without it the clause is refused', async () => {
+  const withRegions = await matchRequest('brighter on the diver', { embed, index, thresholds: th, regions: true });
+  assert.deepEqual(withRegions.plan.ops, [{ intent: 'brighter', amount: 'normal', target: { region: 'diver' } }]);
+  const without = await matchRequest('brighter on the diver', { embed, index, thresholds: th, regions: false });
+  assert.equal(without.plan.ops.length, 0);
+});
 test('empty and over-long input are refused before any embedding', async () => {
   let called = 0;
   const e = async (t) => { called++; return embed(t); };

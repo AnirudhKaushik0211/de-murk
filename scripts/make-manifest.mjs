@@ -2,7 +2,7 @@
 // The sizes and hashes are computed from the local models folder (default <repo>/models, git-ignored), which holds exactly the files that M0 downloaded
 // (spike/logs/downloads.jsonl) and nothing else. The manifest is committed and shipped with the app, so the consent dialog can show exact sizes before any request.
 //   node scripts/make-manifest.mjs [--models <dir>]
-// Unit: MB = 10^6 bytes everywhere (design 4.1). URLs are written without a scheme because the build scan rejects external URLs in shipped files.
+// The partCachePrefix field is informational; the manager keeps verified chunks in Cache Storage uwe-part-v1. Unit: MB = 10^6 bytes everywhere (design 4.1). URLs are written without a scheme because the build scan rejects external URLs in shipped files.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -34,9 +34,18 @@ export const MODELS = [
     files: ['config.json', 'merges.txt', 'preprocessor_config.json', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json', 'onnx/model_uint8.onnx'],
   },
 ];
+// The on-device runtime (Transformers.js 3.8.1 with ONNX Runtime Web, vendored under vendor/transformers/) is downloaded once with the first model, stored
+// in the same cache, and counted in the size the dialog shows. Paths are relative to the app (base 'app'), not to the models folder.
+export const RUNTIME_FILES = ['vendor/transformers/transformers.min.js', 'vendor/transformers/ort-wasm-simd-threaded.jsep.mjs', 'vendor/transformers/ort-wasm-simd-threaded.jsep.wasm'];
+const hashFile = (buf) => {
+  const chunks = [];
+  for (let o = 0; o < buf.length; o += CHUNK_BYTES) chunks.push(crypto.createHash('sha256').update(buf.subarray(o, Math.min(buf.length, o + CHUNK_BYTES))).digest('hex'));
+  return { size: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), chunks };
+};
 export function buildManifest(modelsDir) {
+  const runtime = { id: 'runtime', level: 'standard', order: 0, name: 'On-device runtime (needed once by any of the Standard downloads)', base: 'app', licence: 'Apache-2.0 (Transformers.js) and MIT (ONNX Runtime Web)', source: 'npm @huggingface/transformers 3.8.1', revision: '3.8.1', enables: 'Runs the downloaded files in this browser tab, on the processor (WebAssembly, one thread).', time: '', memory: '', files: RUNTIME_FILES.map((p) => ({ path: p, ...hashFile(fs.readFileSync(path.join(REPO, ...p.split('/')))) })) };
   const models = MODELS.map((m) => ({
-    id: m.id, level: m.level, order: m.order, name: m.name, repo: m.repo, revision: m.revision, variant: m.variant, backend: m.backend, licence: m.licence, source: m.source,
+    id: m.id, level: m.level, order: m.order, needs: ['runtime'], name: m.name, repo: m.repo, revision: m.revision, variant: m.variant, backend: m.backend, licence: m.licence, source: m.source,
     enables: m.enables, time: m.time, memory: m.memory,
     files: m.files.map((f) => {
       const buf = fs.readFileSync(path.join(modelsDir, ...m.repo.split('/'), ...f.split('/')));
@@ -55,7 +64,7 @@ export function buildManifest(modelsDir) {
     maxPartBytes: 64000000,
     cacheNames: ['webllm/config', 'webllm/wasm', 'webllm/model'],
     note: 'cacheNames are the Cache Storage names that WebLLM 0.2.89 creates (spike report M0 item 2). They are listed for the removal rule only; no WebLLM model is part of this build.',
-    models,
+    models: [runtime, ...models],
   };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

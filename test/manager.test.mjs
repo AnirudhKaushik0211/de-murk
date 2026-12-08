@@ -209,6 +209,31 @@ test('a download that would not fit is blocked before any request, with the numb
     assert.equal(t.log.length, 0);
   } finally { await t.srv.close(); }
 });
+test('a model that needs the runtime installs it too, from the app path, with a content type the service worker can serve; the dialog plan counts only missing bytes', async () => {
+  const t = await setup();
+  try {
+    const js = Buffer.from('export const x = 1;\n');
+    fs.mkdirSync(path.join(t.fx.dir, 'vendor'), { recursive: true });
+    fs.writeFileSync(path.join(t.fx.dir, 'vendor', 'rt.mjs'), js);
+    const man = JSON.parse(JSON.stringify(t.fx.manifest));
+    man.models.unshift({ id: 'rt', base: 'app', name: 'Runtime', licence: 'MIT', enables: 'r', files: [{ path: 'vendor/rt.mjs', size: js.length, sha256: sha(js), chunks: [sha(js)] }] });
+    man.models.find((m) => m.id === 'small').needs = ['rt'];
+    const m = createManager({ manifest: man, modelsUrl: t.srv.origin + '/models/', appUrl: t.srv.origin + '/', cacheStorage: t.cacheStorage, estimate: async () => ({ quota: 1e12, usage: 0 }) });
+    const before = await m.planFor(['small']);
+    assert.deepEqual(before.rows.map((r) => r.id), ['rt', 'small']);
+    assert.equal(before.downloadBytes, 30900 + js.length);
+    assert.equal(t.log.length, 0, 'planning makes no request');
+    await m.install(['small'], { consent: true });
+    const c = await t.cacheStorage.open('uwe-models-v1');
+    const hit = await c.match(t.srv.origin + '/vendor/rt.mjs');
+    assert.ok(hit);
+    assert.match(hit.headers.get('content-type'), /javascript/);
+    assert.equal(await m.status('small'), 'installed');
+    assert.equal((await m.planFor(['small'])).downloadBytes, 0);
+    await c.delete(t.srv.origin + '/vendor/rt.mjs');
+    assert.equal(await m.status('small'), 'partial', 'a model without its runtime is not installed');
+  } finally { await t.srv.close(); }
+});
 test('remove deletes the uwe- caches and only the entries under the models path in the recorded WebLLM caches; other caches stay', async () => {
   const t = await setup();
   try {

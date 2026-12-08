@@ -82,7 +82,10 @@ export function decideClause(words, vec, index, th, ctx = {}) {
   const c1 = scores[0].cls;
   const accept = s1 >= th.tau_hi && s1 - s2 >= th.delta;
   const trace = { top: scores.slice(0, 3).map((s) => ({ cls: s.cls, score: Math.round(s.score * 1e4) / 1e4 })), decision: null };
-  const rule = parseRequest(words.join(' '), { maskLabels: ctx.maskLabels || [] });
+  let rule = parseRequest(words.join(' '), { maskLabels: ctx.maskLabels || [] });
+  // with the Regions download, a subject the user names ("brighter on the diver") is a target the mask proposal can serve: read the clause again with that name
+  const named = ctx.regions && rule.ok && !rule.plan.ops.length && rule.plan.unsupported.length ? /no mask is named "([^"]+)"/.exec(rule.plan.unsupported[0].reason) : null;
+  if (named) { const again = parseRequest(words.join(' '), { maskLabels: [...(ctx.maskLabels || []), named[1]] }); if (again.ok && again.plan.ops.length) rule = again; }
   const rulePlan = rule.ok ? rule.plan : null;
   const ruleIntents = rulePlan ? rulePlan.ops.map((o) => o.intent) : [];
   const amount = clauseAmount(words);
@@ -116,6 +119,13 @@ export function decideClause(words, vec, index, th, ctx = {}) {
   }
   return done({ kind: 'unsupported', reason: ruleReason && !/fixed phrases/.test(ruleReason) ? ruleReason : OUT_OF_SCOPE }, 'refuse: below the floor');
 }
+// Embeddings are computed one text at a time. The 8-bit model quantises its activations per tensor (DynamicQuantizeLinear), so a vector depends on the
+// other texts in a padded batch; one text per call gives the same vector in the browser and in Node whatever the request looks like.
+export async function embedEach(embed, texts) {
+  const out = [];
+  for (const t of texts) out.push((await embed([t]))[0]);
+  return out;
+}
 // Whole request. embed: async (texts) => array of Float32Array vectors (one per text). Returns the same shape as rules.parseRequest plus `trace`.
 export async function matchRequest(text, { embed, index, thresholds = MATCHER_THRESHOLDS, maskLabels = [], regions = false } = {}) {
   const raw = typeof text === 'string' ? text : '';
@@ -124,7 +134,7 @@ export async function matchRequest(text, { embed, index, thresholds = MATCHER_TH
   const labels = maskLabels.map((l) => normalisePhrase(l)).filter(Boolean);
   const clauses = splitClauses(normalisePhrase(raw));
   if (!clauses.length) return { ok: false, code: 'E_EMPTY', message: 'Type a request, for example "less green".' };
-  const vecs = await embed(clauses.map((c) => c.join(' ')));
+  const vecs = await embedEach(embed, clauses.map((c) => c.join(' ')));
   const ops = [], unsupported = [], trace = [];
   let clarify = null;
   clauses.forEach((words, i) => {

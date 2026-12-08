@@ -1,4 +1,4 @@
-import './lockdown.mjs';
+﻿import './lockdown.mjs';
 // Pipeline worker (design 6.1): decode, analyse, render previews, tiled export, masks, change report, looks and sets. All pixel work happens here,
 // off the main thread.
 // Protocol: request {id, type, payload}; response {id, ok:true, result} or {id, ok:false, error:{code, message, recoverable}}; progress {id, type:'progress', done, total}.
@@ -171,6 +171,7 @@ function lookFromImage({ name, mode, state }) {
   checkState(state);
   const base = cloneState(state);
   base.regions = [];
+  base.use_depth = false; // a look stores no depth: the switch belongs to one photo
   const res = renderImage(downscale(c.proxy, 512), base, c.analysis);
   const target = targetFromResult(res, c.analysis.estimate);
   return { result: { look: createLook({ name, state: base, mode, target }) } };

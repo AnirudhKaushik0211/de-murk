@@ -40,6 +40,17 @@ export function initMasks(app) {
       if (m) m.pending = false;
       app.setState(next);
     },
+    // M8: a mask proposed by the Regions download (text-prompted, rough). It replaces an earlier proposal of the same name and is pending until accepted.
+    propose(label, data, coverage) {
+      if (!store) return null;
+      let m = store.byLabel(label);
+      if (m && m.source !== 'manual') { store.edit(m.id, (d) => d.set(data)); m.source = 'clipseg'; }
+      else m = store.create({ label: m ? `${label} proposed`.slice(0, 40) : label, source: 'clipseg', data });
+      m.pending = !app.history.state.regions.some((r) => r.mask === m.id);
+      selectedId = m.id;
+      afterMaskChange(m.id);
+      return Object.assign(m, { coverage });
+    },
     // Removes a mask that was only made for a plan and never accepted.
     discardIfPending(id) {
       const m = store && store.get(id);

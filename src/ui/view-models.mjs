@@ -1,0 +1,141 @@
+// Models panel (M8; design 12, FR-30, AC-18). Lists the optional Standard downloads from src/models/manifest.json with exact sizes (MB = 10^6 bytes),
+// licence, purpose, time and memory notes; nothing is requested until the user confirms the consent dialog. Progress is announced politely every 2 s;
+// a download can be cancelled and resumes later from its verified chunks. "Remove downloaded models" deletes only this app's caches.
+import { createManager, mbText } from '../models/manager.mjs';
+import { createModelClients } from './model-clients.mjs';
+const MANIFEST_URL = new URL('../models/manifest.json', import.meta.url);
+const APP_URL = new URL('../../', import.meta.url);
+const STATE_TEXT = { installed: 'Downloaded. Works without the network.', partial: 'Partly downloaded. Choose it and Download to finish.', absent: 'Not downloaded.' };
+export async function initModels(app) {
+  const $ = app.$;
+  const listeners = [];
+  const installed = new Set();
+  let manager = null, manifest = null, busy = null;
+  const clients = createModelClients({ diagnostics: app.diagnostics, onFeatureOff: (f) => { app.fail(new Error(`Not enough memory for this on-device model on this device. ${f === 'matcher' ? 'The fixed phrases are used instead.' : 'The feature is off for this session.'}`)); emit(); } });
+  const emit = () => { for (const fn of listeners) fn(); };
+  app.models = {
+    clients,
+    has: (id) => installed.has(id) && !clients.isOff(id === 'regions' ? 'regions' : id),
+    onChange: (fn) => listeners.push(fn),
+    get manager() { return manager; },
+  };
+  try {
+    manifest = await (await fetch(MANIFEST_URL)).json();
+  } catch (e) { $('model-total').textContent = 'The list of downloads could not be read. Lite works as before.'; return; }
+  manager = createManager({ manifest, modelsUrl: new URL(manifest.modelsBase, APP_URL).href, appUrl: APP_URL.href });
+  const offered = manifest.models.filter((m) => m.id !== 'runtime').sort((a, b) => a.order - b.order);
+  const runtime = manifest.models.find((m) => m.id === 'runtime');
+  const bytesOf = (m) => m.files.reduce((s, f) => s + f.size, 0);
+  const rows = new Map();
+  // ---------- rows ----------
+  const ul = $('model-rows');
+  for (const m of offered) {
+    const li = document.createElement('li');
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox'; box.id = `model-${m.id}`;
+    label.append(box, document.createTextNode(` ${m.name}: ${mbText(bytesOf(m))}`));
+    const what = document.createElement('p'); what.textContent = m.enables;
+    const cost = document.createElement('p'); cost.textContent = `Speed: ${m.time}. Memory: ${m.memory}.`; if (/large|slow/.test(m.time + m.memory)) cost.className = 'warn';
+    const lic = document.createElement('p'); lic.textContent = `Licence: ${m.licence}. Source: ${m.source} (revision ${m.revision.slice(0, 10)}), file ${m.variant}, served from this site.`;
+    const st = document.createElement('p'); st.className = 'state'; st.textContent = 'Checking...';
+    li.append(label, what, cost, lic, st);
+    if (m.id === 'depth') { const n = document.createElement('p'); n.textContent = 'Measured: on 642 held-out benchmark photos the depth path did not improve colour against the reference photos (it was used on 3 % of them). It is kept as an optional, labelled switch.'; li.append(n); }
+    ul.append(li);
+    rows.set(m.id, { box, st });
+    box.addEventListener('change', updateTotal);
+  }
+  $('model-data-note').textContent = `Data use: Lite downloads nothing beyond this page. Each part above is fetched once from this same site and kept in this browser until you remove it. The first part you choose also fetches the on-device runtime (${mbText(bytesOf(runtime))}, once). Your photos are never uploaded. On a metered connection this uses data.`;
+  const selected = () => offered.filter((m) => rows.get(m.id).box.checked).map((m) => m.id);
+  async function updateTotal() {
+    const ids = selected();
+    const p = await manager.planFor(ids);
+    const n = p.downloadBytes;
+    $('model-download').textContent = `Download ${mbText(n)}`;
+    $('model-download').disabled = busy !== null || !ids.length || n === 0;
+    $('model-total').textContent = ids.length ? `Selected: ${p.rows.map((r) => `${r.id === 'runtime' ? 'runtime' : r.name} ${mbText(r.bytes)}${r.installed ? ' (already here)' : ''}`).join(', ')}. To download now: ${mbText(n)}.` : 'Choose one or more parts to see the download size.';
+  }
+  async function refreshStates() {
+    installed.clear();
+    for (const m of offered) {
+      const s = await manager.status(m.id);
+      if (s === 'installed') installed.add(m.id);
+      rows.get(m.id).st.textContent = STATE_TEXT[s];
+    }
+    $('model-remove').disabled = busy !== null;
+    await updateTotal();
+    emit();
+  }
+  // ---------- consent and download ----------
+  const dlg = $('consent-dialog');
+  async function askConsent() {
+    const ids = selected();
+    const p = await manager.planFor(ids);
+    const n = p.downloadBytes;
+    $('consent-title').textContent = `Download ${mbText(n)}?`;
+    $('consent-text').textContent = `This downloads ${mbText(n)} from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data.`;
+    const list = $('consent-list');
+    list.textContent = '';
+    for (const r of p.rows) {
+      if (r.installed) continue;
+      const li = document.createElement('li');
+      li.textContent = `${r.name}: ${mbText(r.missingBytes)}. ${r.enables} Licence: ${r.licence}.${r.time ? ` Speed: ${r.time}.` : ''}${r.memory ? ` Memory: ${r.memory}.` : ''}`;
+      list.append(li);
+    }
+    $('consent-warn').textContent = 'Only one large model runs at a time. On a device with little memory a model can fail to start; the rest of the page keeps working.';
+    $('consent-ok').textContent = `Download ${mbText(n)}`;
+    dlg.returnValue = '';
+    dlg.showModal();
+    $('consent-no').focus();
+  }
+  $('consent-no').addEventListener('click', () => { dlg.close('cancel'); app.say('Nothing was downloaded.'); $('model-download').focus(); });
+  $('consent-ok').addEventListener('click', () => { dlg.close('ok'); download(selected()); });
+  $('model-download').addEventListener('click', () => askConsent().catch((e) => app.fail(e)));
+  async function download(ids) {
+    const ac = new AbortController();
+    busy = ac;
+    $('model-cancel').hidden = false; $('model-cancel').disabled = false;
+    $('model-download').disabled = true; $('model-remove').disabled = true;
+    let lastSay = 0;
+    const t0 = performance.now();
+    try {
+      const r = await manager.install(ids, {
+        consent: true, signal: ac.signal,
+        onProgress: (p) => {
+          const now = performance.now();
+          if (now - lastSay < 2000 && p.percent < 100) return;
+          lastSay = now;
+          const eta = p.etaSeconds !== null && Number.isFinite(p.etaSeconds) ? `, about ${Math.max(1, Math.round(p.etaSeconds))} s left` : '';
+          $('model-progress').textContent = `Downloading: ${mbText(p.doneBytes)} of ${mbText(p.totalBytes)} (${Math.floor(p.percent)} %)${eta}.${p.resumedChunks ? ` Resumed: ${p.resumedChunks} verified chunks were kept from before.` : ''}`;
+        },
+      });
+      app.diagnostics.lastInstall = { ids, ms: performance.now() - t0, resumedChunks: r.resumedChunks, rangeSupported: r.rangeSupported };
+      $('model-progress').textContent = `Done. Downloaded and checked${r.resumedChunks ? ` (${r.resumedChunks} chunks were kept from an earlier attempt)` : ''}. These parts now work without the network.`;
+      app.say('Download finished. The new Standard features are ready.');
+    } catch (e) {
+      $('model-progress').textContent = e.code === 'E_CANCELLED' ? 'Download cancelled. The checked chunks are kept, so Download continues where it stopped.' : e.message;
+      if (e.code !== 'E_CANCELLED') app.fail(e); else app.say('Download cancelled.');
+    } finally {
+      busy = null;
+      $('model-cancel').hidden = true;
+      await refreshStates();
+    }
+  }
+  $('model-cancel').addEventListener('click', () => { if (busy) busy.abort(); });
+  // ---------- removal ----------
+  const rd = $('remove-dialog');
+  $('model-remove').addEventListener('click', () => { rd.showModal(); $('remove-no').focus(); });
+  $('remove-no').addEventListener('click', () => { rd.close(); $('model-remove').focus(); });
+  $('remove-ok').addEventListener('click', async () => {
+    rd.close();
+    try {
+      clients.stopAll();
+      const r = await manager.remove();
+      app.diagnostics.lastRemove = r;
+      $('model-progress').textContent = `Removed. ${r.caches.length ? `Deleted: ${r.caches.join(', ')}.` : 'Nothing was stored.'}`;
+      app.say('The downloaded models were removed. Lite works as before.');
+    } catch (e) { app.fail(e); }
+    await refreshStates();
+  });
+  await refreshStates();
+}

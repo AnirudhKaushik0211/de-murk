@@ -50,6 +50,7 @@
       <button type="button" class="secondary example" data-phrase="brighter water" disabled>brighter water</button>
       <button type="button" class="secondary example" data-phrase="remove the boat" disabled>remove the boat</button>
     </div>
+    <div class="row" id="matcher-row" hidden><label class="inline"><input id="use-matcher" type="checkbox" checked> Understand loose wording (Standard matcher)</label></div>
     <div id="plan-view" class="plan-view" aria-live="polite"></div>
     <div id="clarify" class="clarify"></div>
     <ul id="chips" class="chips" aria-label="Region edits waiting for a mask"></ul>
@@ -68,6 +69,48 @@
     </div>
     <div class="row"><button id="export" type="button" disabled>Export full-size photo</button></div>
     <p id="export-note" class="muted small"></p>
+  </section>
+  <section id="models-panel" class="panel area-models" aria-labelledby="h-models">
+    <h2 id="h-models">Models: optional downloads</h2>
+    <div class="card" id="card-lite">
+      <h3>Lite (in use)</h3>
+      <p class="small">0 MB. Image processing with fixed filters. Nothing to download. Everything on this page works without the downloads below.</p>
+    </div>
+    <div class="card" id="card-standard">
+      <h3>Standard: small on-device AI models (optional)</h3>
+      <p class="small">Each part is a separate download. The models run in this browser tab on the processor. They only suggest: a model picks an edit from the fixed list, proposes a mask or estimates distance, and the fixed filters make every pixel change. Measured results so far: the depth model did not improve colour on the benchmark (see the notes under each part).</p>
+      <ul id="model-rows" class="model-rows"></ul>
+      <p id="model-total" class="small" aria-live="polite"></p>
+      <div class="row">
+        <button id="model-download" type="button" disabled>Download 0 MB</button>
+        <button id="model-cancel" type="button" class="secondary" hidden>Cancel download</button>
+        <button id="model-remove" type="button" class="secondary">Remove downloaded models</button>
+      </div>
+      <p id="model-progress" class="small" aria-live="polite"></p>
+      <p id="model-data-note" class="muted small"></p>
+    </div>
+    <div class="card" id="card-wide">
+      <h3>Wide (not in this version)</h3>
+      <p class="small">A larger on-device language model and an object-removal mode are planned for a later version. Nothing is offered for download here.</p>
+    </div>
+    <dialog id="consent-dialog" aria-labelledby="consent-title">
+      <h3 id="consent-title">Download</h3>
+      <p id="consent-text"></p>
+      <ul id="consent-list" class="small"></ul>
+      <p id="consent-warn" class="small"></p>
+      <div class="row">
+        <button id="consent-ok" type="button">Download</button>
+        <button id="consent-no" type="button" class="secondary">Cancel</button>
+      </div>
+    </dialog>
+    <dialog id="remove-dialog" aria-labelledby="remove-title">
+      <h3 id="remove-title">Remove the downloaded models?</h3>
+      <p class="small">This deletes the files this site stored for the Standard level. Your photos are not stored, so nothing else is removed. You can download them again later.</p>
+      <div class="row">
+        <button id="remove-ok" type="button">Remove</button>
+        <button id="remove-no" type="button" class="secondary">Keep them</button>
+      </div>
+    </dialog>
   </section>
   <section id="about-panel" class="panel area-about">
     <details>
@@ -108,6 +151,11 @@
     <div class="row">
       <button id="mask-water" type="button" disabled>Estimate water (rough)</button>
       <label class="inline"><input id="mask-overlay" type="checkbox" checked disabled> Show the mask on the preview</label>
+    </div>
+    <div class="row" id="subject-row" hidden>
+      <label for="subject-name">Find a subject by name</label><input id="subject-name" type="text" maxlength="40" value="water" disabled>
+      <button id="subject-find" type="button" disabled>Propose a mask</button>
+      <label class="inline"><input id="use-text-masks" type="checkbox" checked> Use this for "water" requests too</label>
     </div>
     <p id="mask-info" class="small" aria-live="polite">Open a photo to make masks.</p>
     <fieldset id="mask-tools" class="group" disabled>
@@ -227,6 +275,10 @@
       <tbody></tbody>
     </table>
     <p id="estimate-method" class="muted small"></p>
+    <div id="depth-row" hidden>
+      <label class="inline"><input id="use-depth" type="checkbox"> Use depth for the water estimate (Standard)</label>
+      <p id="depth-info" class="small" aria-live="polite"></p>
+    </div>
   </section>
   </div>
 </main>

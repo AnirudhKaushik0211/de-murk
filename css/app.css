@@ -142,3 +142,17 @@ fieldset.group label { display: inline-flex; align-items: center; gap: 0.3rem; m
 #set-scatter { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
 table.estimate td, table.estimate th { overflow-wrap: anywhere; }
 table.estimate thead th { font-weight: 700; width: auto; }
+/* M8: Models panel, consent dialog, Standard controls */
+.area-models { order: 11; }
+.card { border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.5rem 0.7rem; margin: 0.5rem 0; }
+.card h3 { margin-top: 0.2rem; }
+.model-rows { list-style: none; padding: 0; margin: 0.4rem 0; }
+.model-rows li { border-top: 1px solid var(--line); padding: 0.4rem 0; }
+.model-rows label { font-weight: 600; display: inline-flex; gap: 0.4rem; align-items: center; }
+.model-rows p { margin: 0.15rem 0 0 1.6rem; font-size: 0.875rem; }
+.model-rows .state { font-weight: 600; }
+.model-rows .warn { color: var(--error-ink); }
+dialog { max-width: min(36rem, 94vw); border: 2px solid var(--accent); border-radius: 0.5rem; padding: 0.8rem 1rem; color: var(--ink); background: var(--panel); }
+dialog::backdrop { background: rgba(18, 34, 43, 0.45); }
+#depth-row, #subject-row { margin-top: 0.5rem; }
+#subject-name { min-height: 2.25rem; border: 1px solid var(--muted); border-radius: 0.3rem; padding: 0.2rem 0.4rem; font: inherit; }

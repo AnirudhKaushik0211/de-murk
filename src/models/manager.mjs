@@ -16,13 +16,16 @@ const sha256Hex = async (buf) => {
 export const mb = (bytes) => bytes / 1e6;
 export const mbText = (bytes) => `${mb(bytes).toFixed(1)} MB`;
 export function fileUrl(modelsUrl, file) { return new URL(file.path, modelsUrl).href; }
+// Content type of a stored file, so the service worker can serve module scripts and WebAssembly from the cache (both are type-checked by the browser).
+export function contentType(p) { return /\.m?js$/.test(p) ? 'text/javascript; charset=utf-8' : /\.wasm$/.test(p) ? 'application/wasm' : /\.json$/.test(p) ? 'application/json' : 'application/octet-stream'; }
 // Sum of bytes of the given model ids (all their files).
 export function totalBytes(manifest, ids) {
   let t = 0;
   for (const m of manifest.models) if (ids.includes(m.id)) for (const f of m.files) t += f.size;
   return t;
 }
-// opts: { manifest, modelsUrl (absolute URL of the models folder, ending in /), fetchFn, cacheStorage, estimate (async () => ({quota, usage})), now }
+// opts: { manifest, modelsUrl (absolute URL of the models folder, ending in /), appUrl (absolute URL of the app folder, for files with base 'app'),
+//         fetchFn, cacheStorage, estimate (async () => ({quota, usage})), now }
 export function createManager(opts) {
   const manifest = opts.manifest;
   const modelsUrl = opts.modelsUrl.endsWith('/') ? opts.modelsUrl : opts.modelsUrl + '/';
@@ -31,12 +34,18 @@ export function createManager(opts) {
   const estimate = opts.estimate || (async () => (globalThis.navigator && navigator.storage && navigator.storage.estimate ? navigator.storage.estimate() : { quota: Infinity, usage: 0 }));
   const now = opts.now || (() => Date.now());
   const byId = new Map(manifest.models.map((m) => [m.id, m]));
+  const appUrl = opts.appUrl || new URL('../', modelsUrl).href;
+  const baseOf = new Map();
+  for (const m of manifest.models) for (const f of m.files) baseOf.set(f, m.base === 'app' ? appUrl : modelsUrl);
+  const urlOf = (file) => new URL(file.path, baseOf.get(file) || modelsUrl).href;
+  // the selected ids plus what they need (the runtime), in manifest order
+  const expand = (ids) => { const want = new Set(ids); for (const id of ids) for (const n of (byId.get(id) && byId.get(id).needs) || []) want.add(n); return manifest.models.filter((m) => want.has(m.id)).map((m) => m.id); };
   const chunkBytes = manifest.chunkBytes;
   const state = { rangeSupported: null };
   const partKey = (file, i) => `${new URL('uwe-part/', modelsUrl).href}${encodeURIComponent(file.path)}/${i}`;
   async function fileInstalled(file) {
     const cache = await cs().open(manifest.cacheName);
-    const hit = await cache.match(fileUrl(modelsUrl, file));
+    const hit = await cache.match(urlOf(file));
     if (!hit) return false;
     return hit.headers.get('x-uwe-sha256') === file.sha256 && Number(hit.headers.get('content-length')) === file.size;
   }
@@ -45,7 +54,8 @@ export function createManager(opts) {
     if (!m) throw new UweError('E_MODEL', `Unknown model ${id}`);
     let have = 0;
     for (const f of m.files) if (await fileInstalled(f)) have++;
-    return have === m.files.length ? 'installed' : have > 0 ? 'partial' : 'absent';
+    if (have === m.files.length) { for (const n of m.needs || []) if ((await status(n)) !== 'installed') return 'partial'; return 'installed'; }
+    return have > 0 ? 'partial' : 'absent';
   }
   async function installedIds() {
     const out = [];
@@ -63,6 +73,19 @@ export function createManager(opts) {
       }
     }
     return t;
+  }
+  // What a download of these ids would fetch now: one row per model (the runtime included when needed), with what is already installed.
+  async function planFor(ids) {
+    const rows = [];
+    let need = 0;
+    for (const id of expand(ids)) {
+      const m = byId.get(id);
+      let bytes = 0, missing = 0;
+      for (const f of m.files) { bytes += f.size; if (!(await fileInstalled(f))) missing += f.size; }
+      need += missing;
+      rows.push({ id, name: m.name, licence: m.licence, enables: m.enables, time: m.time, memory: m.memory, bytes, missingBytes: missing, installed: missing === 0 });
+    }
+    return { rows, downloadBytes: need };
   }
   function plan(ids) {
     const chosen = manifest.models.filter((m) => ids.includes(m.id));
@@ -133,10 +156,10 @@ export function createManager(opts) {
   // Segments of one file. A file that the manifest lists as parts (each at most maxPartBytes, hosted as separate files) is fetched part by part, each part whole.
   // Any other file is fetched in chunks of manifest.chunkBytes with Range requests, or whole when the server has no Range support.
   function segmentsOf(file) {
-    if (file.parts) return file.parts.map((p, i) => ({ i, url: fileUrl(modelsUrl, p), start: 0, size: p.size, sha256: p.sha256, whole: true }));
+    if (file.parts) return file.parts.map((p, i) => ({ i, url: new URL(p.path, baseOf.get(file) || modelsUrl).href, start: 0, size: p.size, sha256: p.sha256, whole: true }));
     const out = [];
     const n = Math.ceil(file.size / chunkBytes);
-    for (let i = 0; i < n; i++) out.push({ i, url: fileUrl(modelsUrl, file), start: i * chunkBytes, size: Math.min(chunkBytes, file.size - i * chunkBytes), sha256: file.chunks ? file.chunks[i] : null, whole: false });
+    for (let i = 0; i < n; i++) out.push({ i, url: urlOf(file), start: i * chunkBytes, size: Math.min(chunkBytes, file.size - i * chunkBytes), sha256: file.chunks ? file.chunks[i] : null, whole: false });
     return out;
   }
   async function fetchSegment(seg, ctx, wholeFile) {
@@ -194,15 +217,16 @@ export function createManager(opts) {
       throw new UweError('E_INTEGRITY', 'A downloaded file failed its final check. Nothing was installed. Choose Download to try again.', false);
     }
     const cache = await cs().open(manifest.cacheName);
-    await cache.put(fileUrl(modelsUrl, file), new Response(buf, { status: 200, headers: { 'content-type': 'application/octet-stream', 'content-length': String(file.size), 'x-uwe-sha256': file.sha256 } }));
+    await cache.put(urlOf(file), new Response(buf, { status: 200, headers: { 'content-type': contentType(file.path), 'content-length': String(file.size), 'x-uwe-sha256': file.sha256 } }));
     await dropParts(file, segs.length);
     ctx.onFileDone(file);
   }  // ids: model ids. opts: { consent: true (required), signal, onProgress({doneBytes, totalBytes, percent, rateBps, etaSeconds, file, resumedChunks}) }
   async function install(ids, o = {}) {
     if (o.consent !== true) throw new UweError('E_CONSENT', 'Nothing is downloaded without your consent.', true);
-    const chosen = manifest.models.filter((m) => ids.includes(m.id));
+    const all = expand(ids);
+    const chosen = manifest.models.filter((m) => all.includes(m.id));
     if (!chosen.length) return { installed: [], resumedChunks: 0 };
-    const need = await remainingBytes(ids);
+    const need = await remainingBytes(all);
     await checkQuota(need);
     const total = chosen.reduce((s, m) => s + m.files.reduce((a, f) => a + f.size, 0), 0);
     const ctx = { signal: o.signal, resumed: 0, wholeBytes: null, samples: [] };
@@ -249,5 +273,5 @@ export function createManager(opts) {
     }
     return removed;
   }
-  return { status, installedIds, plan, install, remove, remainingBytes, fileInstalled, get rangeSupported() { return state.rangeSupported; }, modelsUrl, model: (id) => byId.get(id) };
+  return { status, installedIds, plan, planFor, expand, install, remove, remainingBytes, fileInstalled, get rangeSupported() { return state.rangeSupported; }, modelsUrl, model: (id) => byId.get(id) };
 }

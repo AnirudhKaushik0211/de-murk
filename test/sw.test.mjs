@@ -9,13 +9,15 @@ globalThis.self = {
   addEventListener: (type, fn) => { listeners[type] = fn; },
   skipWaiting: () => { listeners.skipped = true; },
   clients: { claim: () => Promise.resolve(), matchAll: async () => [{ postMessage: (m) => posted.push(m) }] },
+  caches: { match: async (url, o) => { cacheCalls.push([url, o && o.cacheName]); return url.endsWith('/models/a.onnx') ? new Response('cached') : undefined; } },
 };
+const cacheCalls = [];
 await import('../sw.js');
 
-function fire(url, destination = 'empty') {
+function fire(url, destination = 'empty', extra = {}) {
   const out = { responded: null, waits: [] };
   listeners.fetch({
-    request: { url, destination },
+    request: { url, destination, ...extra },
     respondWith: (r) => { out.responded = r; },
     waitUntil: (p) => out.waits.push(p),
   });
@@ -51,4 +53,15 @@ test('other project on the same origin, userinfo and data: are blocked', () => {
   for (const u of ['https://user.example.test/other-project/a.js', 'https://user.example.test@example.com/underwater-enhancer/a.js', 'data:text/plain,hi']) {
     assert.equal(fire(u).responded.type, 'error', u);
   }
+});
+test('M8: a GET under vendor/ or models/ is answered from uwe-models-v1 when stored there; Range requests and other paths are not touched', async () => {
+  const base = 'https://user.example.test/underwater-enhancer/';
+  const hdr = (range) => ({ has: (k) => k === 'range' && range });
+  const hit = fire(base + 'models/a.onnx', 'empty', { method: 'GET', headers: hdr(false) });
+  assert.ok(hit.responded);
+  assert.equal(await (await hit.responded).text(), 'cached');
+  assert.deepEqual(cacheCalls.at(-1), [base + 'models/a.onnx', 'uwe-models-v1']);
+  assert.equal(fire(base + 'models/a.onnx', 'empty', { method: 'GET', headers: hdr(true) }).responded, null, 'Range requests go to the network');
+  assert.equal(fire(base + 'src/ui/app.mjs', 'script', { method: 'GET', headers: hdr(false) }).responded, null, 'app files are not cached in M8');
+  assert.equal(fire(base + 'vendor/x.mjs', 'script', { method: 'POST', headers: hdr(false) }).responded, null);
 });

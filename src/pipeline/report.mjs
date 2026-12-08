@@ -1,4 +1,4 @@
-// Change report (design 19, FR-16, AC-11): what an edit did, measured on the analysis proxy and written in plain language.
+﻿// Change report (design 19, FR-16, AC-11): what an edit did, measured on the analysis proxy and written in plain language.
 // Inputs are the original proxy P0, the edited proxy P1 (same size), the provenance map, the EditState, optional masks and the water-colour estimate.
 // Every number is computed here from pixels; the sentences are templates keyed by parameter. Nothing in this module changes pixels.
 import { SRGB_TO_LINEAR, linearToLab, ciede2000, hueDegrees } from '../core/colour.mjs';
