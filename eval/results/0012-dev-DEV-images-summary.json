@@ -1,0 +1,271 @@
+{
+ "record": "0012-dev-DEV-images.jsonl",
+ "decision": "DEV",
+ "split": "dev",
+ "G3": {
+  "gate": "G3",
+  "groups": [
+   {
+    "request": "R01",
+    "tag": "green",
+    "tier": "A",
+    "n": 75,
+    "medianImprovement": 0.1326,
+    "ci": {
+     "lo": -0.1605,
+     "hi": 0.3473
+    },
+    "meanImprovement": 0.0388,
+    "winRate": 0.5867,
+    "pass": false
+   },
+   {
+    "request": "R03",
+    "tag": "dark",
+    "tier": "A",
+    "n": 75,
+    "medianImprovement": -1.2235,
+    "ci": {
+     "lo": -2.138,
+     "hi": -0.2006
+    },
+    "meanImprovement": -1.4978,
+    "winRate": 0.32,
+    "pass": false,
+    "waterMaskFound": 75
+   },
+   {
+    "request": "R05",
+    "tag": "blue",
+    "tier": "A",
+    "n": 75,
+    "medianImprovement": -1.3256,
+    "ci": {
+     "lo": -1.4978,
+     "hi": -1.0591
+    },
+    "meanImprovement": -1.2412,
+    "winRate": 0.0933,
+    "pass": false
+   },
+   {
+    "request": "R07",
+    "tag": "redweak",
+    "tier": "A",
+    "n": 75,
+    "medianImprovement": -0.4461,
+    "ci": {
+     "lo": -0.7051,
+     "hi": -0.3342
+    },
+    "meanImprovement": -0.5106,
+    "winRate": 0.2,
+    "pass": false
+   },
+   {
+    "request": "R09",
+    "tag": "green",
+    "tier": "B",
+    "n": 75,
+    "medianImprovement": 0.1326,
+    "ci": {
+     "lo": -0.1605,
+     "hi": 0.3473
+    },
+    "meanImprovement": 0.0388,
+    "winRate": 0.5867,
+    "pass": false
+   },
+   {
+    "request": "R11",
+    "tag": "hazy",
+    "tier": "B",
+    "n": 75,
+    "medianImprovement": 1.7391,
+    "ci": {
+     "lo": 1.145,
+     "hi": 2.3842
+    },
+    "meanImprovement": 1.8639,
+    "winRate": 0.8,
+    "pass": true
+   },
+   {
+    "request": "R14",
+    "tag": "dark",
+    "tier": "B",
+    "n": 75,
+    "medianImprovement": -8.4736,
+    "ci": {
+     "lo": -10.6609,
+     "hi": -6.0798
+    },
+    "meanImprovement": -7.6861,
+    "winRate": 0.12,
+    "pass": false
+   },
+   {
+    "request": "R17",
+    "tag": "green",
+    "tier": "C",
+    "n": 75,
+    "medianImprovement": 0.1476,
+    "ci": {
+     "lo": -0.1641,
+     "hi": 0.444
+    },
+    "meanImprovement": -0.0031,
+    "winRate": 0.56,
+    "pass": false
+   },
+   {
+    "request": "R31",
+    "tag": "washed",
+    "tier": "A",
+    "n": 75,
+    "medianImprovement": -0.1828,
+    "ci": {
+     "lo": -0.2845,
+     "hi": -0.0757
+    },
+    "meanImprovement": -0.2336,
+    "winRate": 0.3333,
+    "pass": false
+   },
+   {
+    "request": "R37",
+    "tag": "green",
+    "tier": "B",
+    "n": 75,
+    "medianImprovement": 0.1326,
+    "ci": {
+     "lo": -0.1605,
+     "hi": 0.3473
+    },
+    "meanImprovement": 0.0388,
+    "winRate": 0.5867,
+    "pass": false
+   },
+   {
+    "request": "R38",
+    "tag": "hazy",
+    "tier": "B",
+    "n": 75,
+    "medianImprovement": 1.7391,
+    "ci": {
+     "lo": 1.145,
+     "hi": 2.3842
+    },
+    "meanImprovement": 1.8639,
+    "winRate": 0.8,
+    "pass": true
+   },
+   {
+    "request": "R39",
+    "tag": "dark",
+    "tier": "B",
+    "n": 75,
+    "medianImprovement": -0.3584,
+    "ci": {
+     "lo": -1.2689,
+     "hi": 0.4078
+    },
+    "meanImprovement": -0.4815,
+    "winRate": 0.4533,
+    "pass": false
+   },
+   {
+    "request": "R40",
+    "tag": "washed",
+    "tier": "B",
+    "n": 75,
+    "medianImprovement": -0.1828,
+    "ci": {
+     "lo": -0.2845,
+     "hi": -0.0757
+    },
+    "meanImprovement": -0.2336,
+    "winRate": 0.3333,
+    "pass": false
+   },
+   {
+    "request": "R45",
+    "tag": "green",
+    "tier": "C",
+    "n": 75,
+    "medianImprovement": -6.1391,
+    "ci": {
+     "lo": -6.6418,
+     "hi": -5.6582
+    },
+    "meanImprovement": -5.7752,
+    "winRate": 0.0133,
+    "pass": false
+   },
+   {
+    "request": "R46",
+    "tag": "flat",
+    "tier": "C",
+    "n": 75,
+    "medianImprovement": -0.2169,
+    "ci": {
+     "lo": -0.4924,
+     "hi": -0.0784
+    },
+    "meanImprovement": -0.2571,
+    "winRate": 0.36,
+    "pass": false
+   },
+   {
+    "request": "R47",
+    "tag": "blue",
+    "tier": "C",
+    "n": 75,
+    "medianImprovement": -0.0509,
+    "ci": {
+     "lo": -0.5385,
+     "hi": 0.8557
+    },
+    "meanImprovement": 0.2386,
+    "winRate": 0.48,
+    "pass": false
+   },
+   {
+    "request": "R48",
+    "tag": "dark",
+    "tier": "C",
+    "n": 75,
+    "medianImprovement": -1.3064,
+    "ci": {
+     "lo": -1.8698,
+     "hi": -0.497
+    },
+    "meanImprovement": -1.4803,
+    "winRate": 0.28,
+    "pass": false,
+    "waterMaskFound": 75
+   },
+   {
+    "request": "R49",
+    "tag": "green",
+    "tier": "C",
+    "n": 75,
+    "medianImprovement": -0.3752,
+    "ci": {
+     "lo": -0.897,
+     "hi": 1.0757
+    },
+    "meanImprovement": -0.6353,
+    "winRate": 0.4667,
+    "pass": false
+   }
+  ],
+  "passingGroups": 2,
+  "groupsTotal": 18,
+  "needed": 9,
+  "pass": false,
+  "wording": "Applying the user's intended edit after auto-correct did not move colour toward the references."
+ },
+ "pairs": 1350,
+ "images": 248
+}
