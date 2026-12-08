@@ -1,0 +1,21 @@
+{
+ "split": "dev",
+ "rule": "fewest wrong actions, then fewest unneeded clarifications, then most exact, then P1 (Amendment A3)",
+ "variants": [
+  {
+   "prompt": "P1",
+   "record": "0010-dev-DEV-parse.jsonl",
+   "wrongActions": 14,
+   "unneededClarifications": 3,
+   "exact": 11
+  },
+  {
+   "prompt": "P2",
+   "record": "0011-dev-DEV-parse.jsonl",
+   "wrongActions": 10,
+   "unneededClarifications": 7,
+   "exact": 11
+  }
+ ],
+ "chosen": "P2"
+}

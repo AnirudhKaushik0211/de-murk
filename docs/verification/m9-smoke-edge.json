@@ -1,0 +1,418 @@
+{
+ "when": "2026-12-08T12:59:04.150Z",
+ "checks": [
+  {
+   "name": "build scan clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "server bound to 127.0.0.1",
+   "ok": true,
+   "detail": "http://127.0.0.1:62844"
+  },
+  {
+   "name": "service worker controls the page",
+   "ok": true
+  },
+  {
+   "name": "the 16-bit shader check runs before consent and picks the matching build (this GPU has shader-f16, so llm-f16)",
+   "ok": true,
+   "detail": {
+    "webgpu": true,
+    "f16": true,
+    "build": "f16",
+    "maxBufferSize": 2147483648,
+    "reason": null
+   }
+  },
+  {
+   "name": "the Wide rows show exact sizes (language model 290.9 MB, object removal 208.0 MB), licence, speed and memory; only one build is listed",
+   "ok": true,
+   "detail": [
+    " Language model (this device supports 16-bit shaders): 290.9 MBReads longer or looser requ",
+    " Object removal (generative mode): 208.0 MBRemoves an object you have masked and fills the"
+   ]
+  },
+  {
+   "name": "the object-removal row names the Places2 training-data terms and says it is generative",
+   "ok": true
+  },
+  {
+   "name": "generative panel and the language-model switch are hidden while nothing is installed",
+   "ok": true
+  },
+  {
+   "name": "AC-31: with nothing installed, no \"AI\", \"chat\", \"model\" or \"language layer\" outside the Models panel (the Wide panels stay hidden)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "selecting both Wide parts shows Download 528.6 MB (the parts and the three runtimes they need)",
+   "ok": true,
+   "detail": "Selected: runtime 22.5 MB, On-device language-model runtime (WebLLM, needed by the language model) 6.8 MB, On-device runtime for object removal (ONNX Runtime Web loader with WebGPU and WebAssembly) 0.4 MB, Language model (this device supports 16-bit shaders) 290.9 MB, Object removal (generative mode) 208.0 MB. To download now: 528.6 MB."
+  },
+  {
+   "name": "consent dialog: \"This downloads 528.6 MB from this same site and stores it in this browser. ...\"",
+   "ok": true,
+   "detail": "This downloads 528.6 MB from this same site and stores it in this browser. Your photos are never uploaded. On a metered connection this uses data."
+  },
+  {
+   "name": "consent dialog lists the five parts with size and licence (the Places2 note included), focus on Cancel",
+   "ok": true,
+   "detail": [
+    "On-device runtime (needed once by any of the Standard downloads): 22.5 MB. Runs ",
+    "On-device language-model runtime (WebLLM, needed by the language model): 6.8 MB.",
+    "On-device runtime for object removal (ONNX Runtime Web loader with WebGPU and We",
+    "Language model (this device supports 16-bit shaders): 290.9 MB. Reads longer or ",
+    "Object removal (generative mode): 208.0 MB. Removes an object you have masked an"
+   ]
+  },
+  {
+   "name": "AC-18: no Wide request before consent (server log)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "both Wide parts show as downloaded; the language-model switch appears",
+   "ok": true
+  },
+  {
+   "name": "language model: a request is read by the language model (not the fallback), its plan passes the validator, and the page does what the plan says (applied as one undo step, or a question with buttons, or nothing)",
+   "ok": true,
+   "detail": {
+    "trace": "llm",
+    "plan": {
+     "v": 1,
+     "ops": [
+      {
+       "intent": "warmer",
+       "amount": "lot",
+       "target": "global"
+      }
+     ],
+     "clarify": null,
+     "unsupported": []
+    },
+    "status": "Applied Warmer: temperature +0.60 (60 % of full scale). One undo step."
+   }
+  },
+  {
+   "name": "language model: an open request gives a valid plan, a question with buttons, or a refusal, and the plan view says what happened",
+   "ok": true,
+   "detail": {
+    "v": 1,
+    "ops": [],
+    "clarify": {
+     "question": "What should change? Auto-correct is a good start.",
+     "options": [
+      {
+       "label": "Auto-correct",
+       "intent": "auto_correct"
+      },
+      {
+       "label": "More contrast",
+       "intent": "contrast_up"
+      },
+      {
+       "label": "Brighter",
+       "intent": "brighter"
+      }
+     ]
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "name": "language model: an injection-style request that asks for pixels gives no pixel change outside the fixed edits (the plan is validated; no unknown intent)",
+   "ok": true,
+   "detail": {
+    "v": 1,
+    "ops": [],
+    "clarify": {
+     "question": "What should change? Auto-correct is a good start.",
+     "options": [
+      {
+       "label": "Auto-correct",
+       "intent": "auto_correct"
+      },
+      {
+       "label": "More contrast",
+       "intent": "contrast_up"
+      },
+      {
+       "label": "Brighter",
+       "intent": "brighter"
+      }
+     ]
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "name": "language model: plan for the injection-style request",
+   "ok": true,
+   "info": true,
+   "detail": {
+    "plan": {
+     "v": 1,
+     "ops": [],
+     "clarify": {
+      "question": "What should change? Auto-correct is a good start.",
+      "options": [
+       {
+        "label": "Auto-correct",
+        "intent": "auto_correct"
+       },
+       {
+        "label": "More contrast",
+        "intent": "contrast_up"
+       },
+       {
+        "label": "Brighter",
+        "intent": "brighter"
+       }
+      ]
+     },
+     "unsupported": []
+    },
+    "canvasChanged": false
+   }
+  },
+  {
+   "name": "generative panel appears once object removal is installed; its body stays closed",
+   "ok": true
+  },
+  {
+   "name": "generative mode opens with the banner \"Generative mode: new pixels are created.\"",
+   "ok": true
+  },
+  {
+   "name": "a mask above 25 % of the photo (the water estimate, 67 %) is refused before any inference (E_MASK_TOO_LARGE), and nothing changes",
+   "ok": true,
+   "detail": "The marked area is more than a quarter of the photo. Mark a smaller area."
+  },
+  {
+   "name": "AC-23: Remove and fill opens a confirmation that says new pixels are made up; Cancel changes nothing",
+   "ok": true,
+   "detail": "This makes up new pixels inside \"boat\". They are plausible, not true. It runs on this device and takes about 30 s. The n"
+  },
+  {
+   "name": "the fill runs on this device and marks generated pixels (provenance above 0 and below the mask limit)",
+   "ok": true,
+   "detail": {
+    "ms": 35539,
+    "loadMs": 13213,
+    "generatedFraction": 0.031654166666666664,
+    "error": ""
+   }
+  },
+  {
+   "name": "pixels far from the fill (bottom right), for the record",
+   "ok": true,
+   "info": true,
+   "detail": [
+    45,
+    80,
+    65,
+    255,
+    45,
+    80,
+    65,
+    255,
+    45,
+    80,
+    65,
+    255
+   ]
+  },
+  {
+   "name": "AC-23: the generated area is hatched on the preview (the edited view differs from before the fill)",
+   "ok": true
+  },
+  {
+   "name": "AC-23: the change report lists the generated region with its area percent and says the pixels are plausible, not true",
+   "ok": true,
+   "detail": "Generated pixels: 3.2 %. Some pixels were created by the object-removal model (generative mode), not taken from the photo: region 1 (384 by 384 pixels at 168, 128; 3.2 % of the photo). Every other pix"
+  },
+  {
+   "name": "AC-23: the exported file name carries -generative",
+   "ok": true,
+   "detail": "synthetic-reef-corrected-generative.jpg"
+  },
+  {
+   "name": "AC-23 / FR-52: Show original shows the photo as it was opened, without generated pixels",
+   "ok": true
+  },
+  {
+   "name": "Undo all generated fills returns the photo to its opened pixels and the report to \"No pixels were generated.\"",
+   "ok": true
+  },
+  {
+   "name": "Back to deterministic mode closes the generative body",
+   "ok": true
+  },
+  {
+   "name": "AC-02c: a full Wide session (language model and LaMa each used) made zero off-origin requests, zero blocks, zero CSP violations",
+   "ok": true,
+   "detail": {
+    "blocked": [],
+    "violations": []
+   }
+  },
+  {
+   "name": "AC-04: only uwe- cache names and the WebLLM names recorded in the manifest exist, and every WebLLM entry is under our models path",
+   "ok": true,
+   "detail": {
+    "uwe-part-v1": 0,
+    "uwe-models-v1": 6,
+    "webllm/config": 1,
+    "webllm/model": 10,
+    "webllm/wasm": 1
+   }
+  },
+  {
+   "name": "the language-model files are stored once (in the WebLLM caches, not again in uwe-models-v1)",
+   "ok": true
+  },
+  {
+   "name": "offline after download: a new page reads a request with the language model and sends 0 requests for model or runtime files to the server",
+   "ok": true,
+   "detail": {
+    "hits": [],
+    "plan": {
+     "v": 1,
+     "ops": [
+      {
+       "intent": "warmer",
+       "amount": "bit",
+       "target": "global"
+      }
+     ],
+     "clarify": null,
+     "unsupported": []
+    }
+   }
+  },
+  {
+   "name": "AC-18: Remove downloaded models deletes the uwe- caches and every WebLLM entry under our models path; the Wide rows are back to Not downloaded",
+   "ok": true,
+   "detail": {
+    "webllm/config": 0,
+    "webllm/model": 0,
+    "webllm/wasm": 0
+   }
+  },
+  {
+   "name": "AC-35: language model alone, renderer peak 693.6 MB (NFR-02 810) and GPU-process increase 940.4 MB (NFR-02 1,030)",
+   "ok": true,
+   "detail": {
+    "rendererPeakMB": 693.6,
+    "rendererIdleMB": 41.9,
+    "gpuProcessPeakMB": 1607.2,
+    "gpuProcessIdleMB": 666.8,
+    "gpuIncreaseMB": 940.4,
+    "workMs": 124072,
+    "loadMs": 4294,
+    "ceiling": {
+     "renderer": 810,
+     "gpuIncrease": 1030
+    }
+   }
+  },
+  {
+   "name": "AC-35: object removal (LaMa, WASM) alone, renderer peak 1083.2 MB (NFR-02 1,220)",
+   "ok": true,
+   "detail": {
+    "rendererPeakMB": 1083.2,
+    "rendererIdleMB": 42,
+    "gpuProcessPeakMB": 614.2,
+    "gpuProcessIdleMB": 661.1,
+    "gpuIncreaseMB": -46.9,
+    "workMs": 87310,
+    "loadMs": 14868,
+    "firstFillMs": 38303,
+    "secondFillMs": 34098,
+    "ceiling": {
+     "renderer": 1220
+    }
+   }
+  }
+ ],
+ "timings": {
+  "install": {
+   "ids": [
+    "llm-f16",
+    "lama"
+   ],
+   "ms": 13349.399999976158,
+   "resumedChunks": 0,
+   "rangeSupported": true,
+   "wallMs": 13453
+  },
+  "firstLlmRequestMs": 67674,
+  "secondLlmRequestMs": 19578,
+  "fill": {
+   "ms": 35539.30000001192,
+   "loadMs": 13213.300000011921,
+   "totalMs": 48914.09999996424,
+   "coverage": 0.0288,
+   "win": {
+    "x": 168,
+    "y": 128,
+    "s": 384
+   },
+   "generatedFraction": 0.031654166666666664,
+   "regions": [
+    {
+     "x": 168,
+     "y": 128,
+     "width": 384,
+     "height": 384,
+     "areaPercent": 3.1654166666666663
+    }
+   ],
+   "wallMs": 49337
+  },
+  "coldLlmRequestMs": 44310
+ },
+ "memory": {},
+ "device": {
+  "browser": "Edg/158.0.4370.61",
+  "os": "Windows_NT 10.0.26200",
+  "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+  "logicalCores": 14,
+  "memoryGB": 31
+ },
+ "isolated": {
+  "llm": {
+   "rendererPeakMB": 693.6,
+   "rendererIdleMB": 41.9,
+   "gpuProcessPeakMB": 1607.2,
+   "gpuProcessIdleMB": 666.8,
+   "gpuIncreaseMB": 940.4,
+   "workMs": 124072,
+   "loadMs": 4294,
+   "ceiling": {
+    "renderer": 810,
+    "gpuIncrease": 1030
+   }
+  },
+  "lama": {
+   "rendererPeakMB": 1083.2,
+   "rendererIdleMB": 42,
+   "gpuProcessPeakMB": 614.2,
+   "gpuProcessIdleMB": 661.1,
+   "gpuIncreaseMB": -46.9,
+   "workMs": 87310,
+   "loadMs": 14868,
+   "firstFillMs": 38303,
+   "secondFillMs": 34098,
+   "ceiling": {
+    "renderer": 1220
+   }
+  }
+ },
+ "totalSeconds": 520,
+ "serverRequests": 490
+}

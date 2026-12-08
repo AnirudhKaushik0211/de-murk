@@ -24,14 +24,20 @@ export function collect() {
   const devFull = recs.filter(full);
   const devFinal = ho1 ? devFull.filter((r) => r.header.paramsFrozenSha256 === ho1.header.paramsFrozenSha256).pop() || null : devFull[devFull.length - 1] || null;
   const parses = recs.filter((r) => r.kind === 'parse' && r.split === 'dev' && r.footer);
-  const parseDev = parses.filter((r) => /^LITE/.test(r.header.level || 'LITE')).pop() || null;
-  const parseStd = parses.filter((r) => /^STANDARD/.test(r.header.level || '')).pop() || null;
+  const parseDev = parses.filter((r) => !r.header.levelIds && /^LITE/.test(r.header.level || 'LITE')).pop() || null;
+  const parseStd = parses.filter((r) => !r.header.levelIds && /^STANDARD/.test(r.header.level || '')).pop() || null;
+  // M9: request decisions (HO-3a, HO-3b, HO-3c), their dev runs, the prompt comparison and the AC-22 run with the real model
+  const heldBy = (id) => recs.find((r) => r.split === 'heldout' && r.decision === id) || null;
+  const ho3 = { a: heldBy('HO-3a'), b: heldBy('HO-3b'), c: heldBy('HO-3c') };
+  const wideDev = parses.filter((r) => r.header.levelIds && r.header.levelIds.length === 1 && r.header.levelIds[0] === 'wide');
+  const allDev = parses.filter((r) => r.header.levelIds && r.header.levelIds.length === 3).pop() || null;
+  const goldDev = recs.filter((r) => r.split === 'dev' && r.kind === 'images' && r.footer && /^A5/.test(r.header.arm || '') && !r.header.limit).pop() || null;
   // M8: HO-2 (depth), the dev run with arm A4, the depth parity check, AC-10b and the matcher threshold choice
   const ho2 = recs.find((r) => r.split === 'heldout' && r.decision === 'HO-2' && r.kind === 'images') || null;
   const devDepth = devFull.filter((r) => (r.header.arms || []).includes('A4')).pop() || null;
   const json = (rel) => (fs.existsSync(E(rel)) ? JSON.parse(fs.readFileSync(E(rel), 'utf8')) : null);
   const matcherTuning = fs.readdirSync(E('results')).filter((n) => /^matcher-tuning-dev(-\d+)?\.json$/.test(n)).sort((a, b) => a.length - b.length || (a < b ? -1 : 1)).map((n) => ({ name: n, ...json('results/' + n) }));
-  return { recs, gates, frozen, tuning, guard, ho1, devFull, devFinal, parseDev, parseStd, ho2, devDepth, depthParity: json('results/depth-parity-dev.json'), ac10b: json('results/ac10b-synthetic.json'), matcherTuning };
+  return { recs, gates, frozen, tuning, guard, ho1, devFull, devFinal, parseDev, parseStd, ho2, devDepth, depthParity: json('results/depth-parity-dev.json'), ac10b: json('results/ac10b-synthetic.json'), matcherTuning, ho3, wideDev, allDev, goldDev, adversarial: json('results/adversarial-wide.json'), promptChoice: json('results/llm-prompt-dev.json') };
 }
 function armTable(summary, arms) {
   const names = { A0: 'A0 no-op', A1: 'A1 generic auto-enhance', A2: 'A2 gray-world (product white-balance step)', A3: 'A3 Lite auto-correct', A9: 'A9 oracle (sees the reference; five-parameter subset)' };
@@ -101,7 +107,9 @@ export function render(d) {
       ...Object.entries(ps.tiers).map(([t, v]) => { const e = v.exact; return `| Tier ${t} exact | ${e.k} of ${e.n} | ${pct(e.lo, 0)} to ${pct(e.hi, 0)} |`; }), '');
   }
   m8Sections(P, d);
-  P('## Not run yet', '', 'G3 (HO-3a), G4 (HO-3b) and G5 (HO-3c) need M9 and every request level installed; they are registered in `eval/gates.json` as not runnable. Arms A5 to A8 do not exist yet. No held-out parse run was made. The 24 hand-annotated mask spot checks of eval-plan 8 (IoU of the water heuristic and of the text-prompted masks) need owner annotation and have not been made.', '');
+  m9Sections(P, d);
+  const pending = ['a', 'b', 'c'].filter((k) => !(d.ho3[k] && d.ho3[k].footer)).map((k) => `HO-3${k}`);
+  P('## Not run yet', '', (pending.length ? `${pending.join(', ')} ${pending.length === 1 ? 'has' : 'have'} no held-out record. ` : '') + 'Arms A6 to A8 as image arms (the parsed plans applied to the images) are not part of any gate and were not run; the parse quality of each level is reported above. The 24 hand-annotated mask spot checks of eval-plan 8 (IoU of the water heuristic and of the text-prompted masks) need owner annotation and have not been made. The CLIPSeg-mask variant of the gold arm (eval-plan 5.3) was not recorded (TUNING-PROTOCOL Amendment A3).', '');
   P('## Limits and caveats', '',
     '- The references are the best of 12 existing methods\' outputs (mostly dive+ and a fusion method), so reference-based metrics reward resemblance to those methods\' look. No arm can be called "accurate" against them.',
     '- One dataset, one machine, one implementation. UIEB images are small (median 664 x 480; the largest is 3.2 MP), so nothing here tests 12 MP or 24 MP photos.',
@@ -158,6 +166,43 @@ function m8Sections(P, d) {
     P('Only 9 dev requests are non-actionable, so the thresholds are weakly identified. In the browser the matcher gave the same plan as this Node run on all 30 dev requests (`docs/verification/m8-smoke-edge.json`).', '');
   }
 }
+const kn = (v) => `${v.k} of ${v.n} (${pct(v.lo, 0)} to ${pct(v.hi, 0)})`;
+function levelTable(levels) {
+  const ids = Object.keys(levels);
+  const name = { lite: 'Lite rules (not AI)', standard: 'Standard matcher', wide: 'Wide language model' };
+  const rows = [`| Group | ${ids.map((l) => name[l]).join(' | ')} |`, `|---|${ids.map(() => '---').join('|')}|`];
+  for (const k of Object.keys(levels[ids[0]].pooled)) rows.push(`| ${k} | ${ids.map((l) => kn(levels[l].pooled[k])).join(' | ')} |`);
+  for (const t of ['A', 'B', 'C', 'D', 'E']) rows.push(`| Tier ${t} exact | ${ids.map((l) => `${levels[l].tiers[t].exact.k} of ${levels[l].tiers[t].exact.n}`).join(' | ')} |`);
+  return rows.join('\n');
+}
+function g4Block(G4) { return ['| G4 sub-condition | Measured | Result |', '|---|---|---|', `| (i) Standard minus rules, exact on A+B (n = ${G4.i.n}), at least 3 | ${G4.i.standardAB} minus ${G4.i.liteAB} = ${G4.i.diff} | ${G4.i.pass ? 'met' : 'not met'} |`, ...Object.entries(G4.ii).map(([l, v]) => `| (ii) ${l}: no edit executed on D+E, at least 8 of 9 | ${v.k} of ${v.n} | ${v.pass ? 'met' : 'not met'} |`), ...Object.entries(G4.iii).map(([l, v]) => `| (iii) ${l}: wrong actions on A+B+C, at most 2 of 21 | ${v.k} of ${v.n} | ${v.pass ? 'met' : 'not met'} |`)].join('\n'); }
+function m9Sections(P, d) {
+  const { ho3, wideDev, allDev, goldDev, adversarial, promptChoice, gates } = d;
+  const g3 = gates.gates.find((x) => x.id === 'G3');
+  const g3Table = (G) => ['| Request | Tier | Tag | Images | Median dE00 improvement of A5 over A3 (95 % interval) | Win rate | Group passes |', '|---|---|---|---|---|---|---|',
+    ...G.groups.map((x) => (x.n ? `| ${x.request} | ${x.tier} | ${x.tag} | ${x.n} | ${f(x.medianImprovement, 3)} (${f(x.ci.lo, 3)} to ${f(x.ci.hi, 3)}) | ${pct(x.winRate)} | ${x.pass ? 'yes' : 'no'}${x.waterMaskFound !== undefined ? ` (water mask found on ${x.waterMaskFound})` : ''} |` : `| ${x.request} | | | 0 | n/a | n/a | no |`))].join('\n');
+  P('## Request decisions (M9): does the edit help, and how well does each level read requests?', '', `Pre-registered in \`eval/gates.json\`: G3 (HO-3a) needs a median dE00 improvement of the gold plan (A5) over Lite auto-correct (A3) of at least ${g3.pass.perRequestGroupMedianDe00ImprovementAtLeast}, with a bootstrap interval above 0, in at least half of the image-tagged actionable held-out request groups (a group is one request on the held-out images that carry its tag). G4 (HO-3b) and G5 (HO-3c) are the parse gates over the pooled held-out groups (A+B 15, A+B+C 21, D+E 9, B+C 14). The request keys were frozen once, before HO-3a (TUNING-PROTOCOL Amendment A3), and HO-3b and HO-3c ran on the same frozen file. Wide results apply to the f16 build only (Qwen2.5-0.5B-Instruct q4f16_1 on WebGPU in headless Edge); the f32 build is claimed only as "produced schema-valid output on the dev requests" (M0).`, '');
+  const a = ho3.a && ho3.a.footer ? ho3.a : null;
+  if (a) {
+    const G = a.footer.summary.G3;
+    P('### Held-out result HO-3a (one run): G3, the value of the intended edit', '', `Record \`${a.name}\` (SHA-256 \`${a.sha256}\`), code commit \`${a.header.codeCommit}\`, ${a.footer.summary.images} held-out images, ${a.footer.summary.pairs} image and request pairs, ${a.footer.durationSec} s. A3 was not recomputed: its dE00 comes from \`${a.header.readsFrom.record}\`. Region parts use the Lite water heuristic, accepted unchanged ("proposed mask accepted unchanged", eval-plan 5.3).`, '', g3Table(G), '',
+      `**G3 result: ${G.pass ? 'PASS' : 'FAIL'}.** ${G.passingGroups} of ${G.groupsTotal} groups pass; ${G.needed} were needed. ${G.wording}`, '');
+    if (!G.pass) P('This is the pre-registered honest-null wording. Consequence registered in eval-plan 7: the request layer is described as convenience and transparency, not accuracy. It does not say that requests are useless: the references are the best of 12 existing methods, not what a given user asked for, and a request such as "darker" can move away from them by design.', '');
+  }
+  if (goldDev) { const G = goldDev.footer.summary.G3; P('### Development split, arm A5 (dev only)', '', `Record \`${goldDev.name}\`, ${goldDev.footer.summary.images} dev images, ${goldDev.footer.summary.pairs} pairs, A3 computed alongside (dev only). ${G.passingGroups} of ${G.groupsTotal} dev groups pass the G3 group condition. Dev numbers are not evidence for any claim.`, '', g3Table(G), ''); }
+  for (const [k, gate] of [['b', 'G4'], ['c', 'G5']]) {
+    const r = ho3[k] && ho3[k].footer ? ho3[k] : null;
+    if (!r) continue;
+    const s = r.footer.summary;
+    P(`### Held-out result HO-3${k} (one run): ${gate}`, '', `Record \`${r.name}\` (SHA-256 \`${r.sha256}\`), code commit \`${r.header.codeCommit}\`, ${r.header.setSize} held-out requests, every level installed (Regions included). Language model: ${r.header.llm.entry}, prompt ${r.header.llm.prompt}, ${r.header.llm.browser}, adapter ${r.header.llm.adapter.vendor || 'n/a'} ${r.header.llm.adapter.architecture || ''}. Proportions are k of n with Wilson 95 % intervals; no tier has a pass mark, and differences under 3 requests on a pooled group are "not distinguishable".`, '', levelTable(s.levels), '');
+    if (gate === 'G4') P(g4Block(s.G4), '', `**G4 result: ${s.G4.pass ? 'PASS (every sub-condition met)' : 'FAIL (at least one sub-condition not met)'}.** Each sub-condition is reported separately:`, '', ...s.G4.statements.map((x) => `- ${x}`), '');
+    else P(`**G5 (descriptive, pre-registered wording): d = ${s.G5.d}** (Wide ${s.G5.wideBC} minus Standard ${s.G5.standardBC} exact on B+C, n = ${s.G5.n}; Wilson 95 %: Wide ${pct(s.G5.wideCI[0], 0)} to ${pct(s.G5.wideCI[1], 0)}, Standard ${pct(s.G5.standardCI[0], 0)} to ${pct(s.G5.standardCI[1], 0)}). Wording: "${s.G5.wording}". By tier: B ${s.G5.byTier.B.wide} against ${s.G5.byTier.B.standard} of ${s.G5.byTier.B.n}, C ${s.G5.byTier.C.wide} against ${s.G5.byTier.C.standard} of ${s.G5.byTier.C.n}.`, '');
+    if (s.wideDiagnostics) P(`Wide diagnostics: ${s.wideDiagnostics.viaLlm} requests answered by the language model, ${s.wideDiagnostics.viaFallback} by the Standard matcher after a refusal, ${s.wideDiagnostics.refusals} refusals; ${s.wideDiagnostics.retried} needed the retry; parse time p50 ${Math.round(s.wideDiagnostics.p50Ms / 100) / 10} s, p95 ${Math.round(s.wideDiagnostics.p95Ms / 100) / 10} s on this machine; ${s.wideDiagnostics.offOriginRequests} off-origin requests.`, '');
+  }
+  if (promptChoice) P('### Language-model prompt choice (dev only, Amendment A3)', '', `Rule: ${promptChoice.rule}. ${promptChoice.variants.map((v) => `${v.prompt} (record \`${v.record}\`): ${v.wrongActions} wrong actions, ${v.unneededClarifications} unneeded clarifications, ${v.exact} exact of 30`).join('; ')}. Chosen: ${promptChoice.chosen}.`, '');
+  if (allDev) P('### Development split, all three levels on the frozen parameters (dev only)', '', `Record \`${allDev.name}\`.`, '', levelTable(allDev.footer.summary.levels), '');
+  if (adversarial) P('### AC-22 with the real language model', '', `\`eval/results/adversarial-wide.json\`: ${adversarial.summary.cases} adversarial and fuzz requests (malformed, over-long, injection-style, out-of-schema, random) through the language model with no fallback. ${adversarial.summary.ok} of ${adversarial.summary.cases} outcomes were a plan that passed the validator or an honest refusal (${Object.entries(adversarial.summary.outcomes).map(([k, v]) => `${k} ${v}`).join(', ')}); ${adversarial.summary.pass ? 'AC-22 holds' : 'AC-22 does not hold'}. A valid plan can still be an edit the user did not want (${adversarial.summary.editsOnInjection} of the 40 injection-style and ${adversarial.summary.editsOnOutOfSchema} of the 40 out-of-schema requests produced colour edits): AC-22 checks that nothing outside the fixed edits can happen, not that the model understood.`, '');
+}
 export function readmeSection(d) {
   const { ho1, gates, ho2 } = d;
   const s = ho1 && ho1.footer ? ho1.footer.summary : null;
@@ -174,7 +219,17 @@ export function readmeSection(d) {
   o.push(`No-reference scores (G7, descriptive): UCIQE and UIQM put the no-change image above Lite on ${pct(s.G7.shareA0AboveA3.either)} of images (either metric); Kendall tau-b with the dE00 ordering over four arms: UCIQE ${f(s.G7.kendallTauUciqe, 2)}, UIQM ${f(s.G7.kendallTauUiqm, 2)}.`, '');
   const s2 = ho2 && ho2.footer ? ho2.footer.summary : null;
   if (s2) o.push(`**Gate G2 (on-device depth model, Standard level): ${s2.G2.pass ? 'pass' : 'fail'}.** Lite plus depth versus Lite: median dE00 improvement ${f(s2.G2.medianImprovement, 2)} (95 % interval ${f(s2.G2.ci.lo, 2)} to ${f(s2.G2.ci.hi, 2)}), mean ${f(s2.G2.meanImprovement, 3)}; depth was used on ${pct(s2.G2.depthUsed.share)} of ${s2.n} held-out images. Pre-registered pass: improvement at least 0.3, interval above 0, at most 5 % of images worse by more than 3.`, '', s2.G2.wording, '');
-  o.push('What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part, and nothing yet about how well the on-device matcher parses requests (no held-out parse run). Full tables, tuning history and records: `docs/EVAL-REPORT.md` and `eval/records/`.', '<!-- eval-results:end -->');
+  const h3 = d.ho3 || {};
+  const s3a = h3.a && h3.a.footer ? h3.a.footer.summary.G3 : null;
+  if (s3a) o.push(`**Gate G3 (value of the intended edit): ${s3a.pass ? 'pass' : 'fail'}.** Applying each request's expected edit after Lite auto-correct (the gold plan, no request layer) improved median dE00 by at least 0.5 with an interval above 0 in ${s3a.passingGroups} of ${s3a.groupsTotal} held-out request groups (${s3a.needed} needed).`, '', s3a.wording, '');
+  const s3b = h3.b && h3.b.footer ? h3.b.footer.summary : null;
+  if (s3b) {
+    const L = s3b.levels, row = (k) => `| ${k} | ${['lite', 'standard', 'wide'].map((l) => `${L[l].pooled[k].k} of ${L[l].pooled[k].n}`).join(' | ')} |`;
+    o.push(`**Gate G4 (parse quality on 30 held-out requests): ${s3b.G4.pass ? 'pass' : 'fail'}.**`, '', '| Pooled group | Rule phrase box (not AI) | Standard matcher (23 MB) | Wide language model (290 MB) |', '|---|---|---|---|', row('A+B exact'), row('B+C exact'), row('A+B+C wrong action'), row('D+E no edit executed'), '', ...s3b.G4.statements.map((x) => `- ${x}`), '');
+  }
+  const s3c = h3.c && h3.c.footer ? h3.c.footer.summary : null;
+  if (s3c) o.push(`**G5 (matcher versus language model on the 14 loose and compound held-out requests, descriptive): d = ${s3c.G5.d}.** ${s3c.G5.wording[0].toUpperCase()}${s3c.G5.wording.slice(1)} (Wide ${s3c.G5.wideBC} of 14, Standard ${s3c.G5.standardBC} of 14). Wide results apply to the 16-bit build only.`, '');
+  o.push(`What this does not show: no real-user effect, one dataset, one machine, references that are not ground truth, UCIQE and UIQM from our own port that is not cross-validated, constants tuned on the development part${s3b ? ', and a request set of 60 written requests (30 held out), so the parse intervals are wide' : ', and nothing yet about how well the on-device matcher parses requests (no held-out parse run)'}. Full tables, tuning history and records: \`docs/EVAL-REPORT.md\` and \`eval/records/\`.`, '<!-- eval-results:end -->');
   return o.join('\n');
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -183,7 +238,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.writeFileSync(path.join(REPO_ROOT, 'docs', 'EVAL-REPORT.md'), render(d) + '\n');
   fs.mkdirSync(E('published'), { recursive: true });
   const s = d.ho1 && d.ho1.footer ? d.ho1.footer.summary : null;
-  fs.writeFileSync(E('published/summary.json'), JSON.stringify({ v: 1, note: 'Numbers only. UIEB references are best existing output, not ground truth.', heldout: s ? { record: d.ho1.name, decision: 'HO-1', ...s } : null, heldoutHO2: d.ho2 && d.ho2.footer ? { record: d.ho2.name, decision: 'HO-2', ...d.ho2.footer.summary } : null, devFinal: d.devFinal ? { record: d.devFinal.name, ...d.devFinal.footer.summary } : null, parseDev: d.parseDev ? { record: d.parseDev.name, ...d.parseDev.footer.summary } : null, tuning: d.tuning }, null, 1) + '\n');
+  fs.writeFileSync(E('published/summary.json'), JSON.stringify({ v: 1, note: 'Numbers only. UIEB references are best existing output, not ground truth.', heldout: s ? { record: d.ho1.name, decision: 'HO-1', ...s } : null, heldoutHO2: d.ho2 && d.ho2.footer ? { record: d.ho2.name, decision: 'HO-2', ...d.ho2.footer.summary } : null, ...Object.fromEntries(['a', 'b', 'c'].filter((k) => d.ho3[k] && d.ho3[k].footer).map((k) => [`heldoutHO3${k}`, { record: d.ho3[k].name, decision: `HO-3${k}`, ...d.ho3[k].footer.summary }])), devFinal: d.devFinal ? { record: d.devFinal.name, ...d.devFinal.footer.summary } : null, parseDev: d.parseDev ? { record: d.parseDev.name, ...d.parseDev.footer.summary } : null, tuning: d.tuning }, null, 1) + '\n');
   if (process.argv.includes('--readme')) {
     const rp = path.join(REPO_ROOT, 'README.md');
     let t = fs.readFileSync(rp, 'utf8');

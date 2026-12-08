@@ -49,7 +49,7 @@ export const PROMPT_VARIANTS = Object.freeze({
     '- A request to remove, erase or get rid of an object uses propose_removal for that part, and no colour edit for it.',
   ].join('\n'),
 });
-export const LLM_PROMPT_ID = 'P1';
+export const LLM_PROMPT_ID = 'P2'; // chosen on dev by the rule of Amendment A3 (eval/results/llm-prompt-dev.json: 10 against 14 wrong actions)
 export const SYSTEM_PROMPT = PROMPT_VARIANTS[LLM_PROMPT_ID];
 // Six worked examples (design 11.3). Written after eval/requests.json was committed; a test fails if one is equal to or within normalised edit distance 0.25
 // of any of the 60 requests (the same rule as the matcher exemplars, eval-plan 5.1).

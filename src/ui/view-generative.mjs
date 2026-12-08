@@ -41,7 +41,8 @@ export function initGenerative(app) {
   if (m) m.onChange(show);
   app.on('loaded', () => { open = false; busy = false; hatch = null; hatchKey = ''; show(); });
   app.on('state', show);
-  $('gen-mask').addEventListener('focus', refreshMasks);
+  $('gen-mask').addEventListener('focus', show); // masks made since the mode opened appear in the list
+  $('gen-mask').addEventListener('change', show);
   // Opens the mode. text (optional): the request that led here ("remove the diver"); with the Regions download a named subject gets a proposed mask.
   G.open = async (text) => {
     if (!G.available()) { app.say('Object removal is not downloaded. Choose it in the Models panel first.'); return; }
