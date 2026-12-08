@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T09:57:12.569Z",
+ "when": "2026-12-08T10:52:26.382Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,7 +9,7 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:65377"
+   "detail": "http://127.0.0.1:62551"
   },
   {
    "name": "service worker controls the page after one reload",
@@ -184,7 +184,7 @@
   {
    "name": "JPEG with EXIF opens",
    "ok": true,
-   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 23 ms, analysis 118 ms."
+   "detail": "Opened exif-input.jpg, 1200 by 800 pixels (1.0 megapixels). Decode 23 ms, analysis 105 ms."
   },
   {
    "name": "(b) keyboard: Tab then Space on Auto-correct runs it",
@@ -627,7 +627,7 @@
   {
    "name": "(M5) a set photo opens in the editor with the look applied (undoable)",
    "ok": true,
-   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 4 ms, analysis 64 ms."
+   "detail": "Opened m456-dive-2.png, 480 by 320 pixels (0.2 megapixels). Decode 4 ms, analysis 63 ms."
   },
   {
    "name": "(M6) the phrase box and new panels never say \"AI\", \"chat\", \"model\" or \"language layer\"",
@@ -673,11 +673,11 @@
    "name": "(d) AC-34 / NFR-01: Auto-correct on a 12 MP image (open + analyse + correct + paint) under 5 s",
    "ok": true,
    "detail": {
-    "openMs": 917,
-    "decodeMs": 287,
-    "analyseMs": 464,
-    "clickToPaintMs": 421,
-    "endToEndMs": 1339,
+    "openMs": 774,
+    "decodeMs": 262,
+    "analyseMs": 370,
+    "clickToPaintMs": 341,
+    "endToEndMs": 1115,
     "limitMs": 5000
    }
   },
@@ -686,25 +686,25 @@
    "ok": true,
    "detail": {
     "n": 100,
-    "p50": 62.3,
-    "p95": 86.2,
-    "max": 97.2,
-    "workerMsP50": 46.9,
-    "workerMsP95": 67.3,
+    "p50": 90.3,
+    "p95": 124.9,
+    "max": 215.5,
+    "workerMsP50": 59.2,
+    "workerMsP95": 76.1,
     "size": "666 x 500"
    }
   },
   {
-   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 235.9 ms, limit 150 ms, over",
+   "name": "(d) NFR-01, full 1600 px preview after release (the design allows the smaller drag preview when this exceeds 150 ms): p95 309.8 ms, limit 150 ms, over",
    "ok": true,
    "info": true,
    "detail": {
     "n": 100,
-    "p50": 190.1,
-    "p95": 235.9,
-    "max": 295.8,
-    "workerMsP50": 189.9,
-    "workerMsP95": 239.2,
+    "p50": 232.5,
+    "p95": 309.8,
+    "max": 503.1,
+    "workerMsP50": 231.8,
+    "workerMsP95": 318.7,
     "size": "1333 x 1000"
    }
   },
@@ -715,9 +715,9 @@
     "width": 4000,
     "height": 3000,
     "bytes": 1857855,
-    "renderMs": 1788.9000000357628,
-    "encodeMs": 305.5999999642372,
-    "totalMs": 2097.400000035763
+    "renderMs": 3291,
+    "encodeMs": 447.4000000357628,
+    "totalMs": 3744.5
    }
   },
   {
@@ -736,16 +736,16 @@
     "width": 6000,
     "height": 4000,
     "bytes": 3437178,
-    "renderMs": 3519.800000011921,
-    "encodeMs": 442.19999998807907,
-    "totalMs": 3965,
+    "renderMs": 10097.799999952316,
+    "encodeMs": 2078.5,
+    "totalMs": 12185.800000011921,
     "limitMs": 20000,
     "open": {
      "width": 6000,
      "height": 4000,
-     "decodeMs": 352.60000002384186,
-     "analyseMs": 382.5,
-     "totalMs": 840.6999999880791
+     "decodeMs": 558.5,
+     "analyseMs": 522.3000000119209,
+     "totalMs": 1276.199999988079
     }
    }
   },
@@ -756,31 +756,31 @@
  ],
  "timings": {
   "autoCorrect12MP": {
-   "openMs": 917,
-   "decodeMs": 287,
-   "analyseMs": 464,
-   "clickToPaintMs": 421,
-   "endToEndMs": 1339,
+   "openMs": 774,
+   "decodeMs": 262,
+   "analyseMs": 370,
+   "clickToPaintMs": 341,
+   "endToEndMs": 1115,
    "limitMs": 5000
   },
   "sliderDrag100": {
    "limitMs": 150,
    "dragPreview": {
     "n": 100,
-    "p50": 62.3,
-    "p95": 86.2,
-    "max": 97.2,
-    "workerMsP50": 46.9,
-    "workerMsP95": 67.3,
+    "p50": 90.3,
+    "p95": 124.9,
+    "max": 215.5,
+    "workerMsP50": 59.2,
+    "workerMsP95": 76.1,
     "size": "666 x 500"
    },
    "fullPreview": {
     "n": 100,
-    "p50": 190.1,
-    "p95": 235.9,
-    "max": 295.8,
-    "workerMsP50": 189.9,
-    "workerMsP95": 239.2,
+    "p50": 232.5,
+    "p95": 309.8,
+    "max": 503.1,
+    "workerMsP50": 231.8,
+    "workerMsP95": 318.7,
     "size": "1333 x 1000"
    }
   },
@@ -788,9 +788,9 @@
    "width": 4000,
    "height": 3000,
    "bytes": 1857855,
-   "renderMs": 1788.9000000357628,
-   "encodeMs": 305.5999999642372,
-   "totalMs": 2097.400000035763
+   "renderMs": 3291,
+   "encodeMs": 447.4000000357628,
+   "totalMs": 3744.5
   },
   "longTasksMainThread": {
    "count": 0,
@@ -801,16 +801,16 @@
    "width": 6000,
    "height": 4000,
    "bytes": 3437178,
-   "renderMs": 3519.800000011921,
-   "encodeMs": 442.19999998807907,
-   "totalMs": 3965,
+   "renderMs": 10097.799999952316,
+   "encodeMs": 2078.5,
+   "totalMs": 12185.800000011921,
    "limitMs": 20000,
    "open": {
     "width": 6000,
     "height": 4000,
-    "decodeMs": 352.60000002384186,
-    "analyseMs": 382.5,
-    "totalMs": 840.6999999880791
+    "decodeMs": 558.5,
+    "analyseMs": 522.3000000119209,
+    "totalMs": 1276.199999988079
    }
   }
  },

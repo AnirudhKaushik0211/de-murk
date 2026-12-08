@@ -298,8 +298,8 @@ async function main() {
   await ev("document.getElementById('auto').click()");
   check('Lite still works after removal', !!(await waitStatus(/^Auto-correct applied/, 30000)));
   // ---------- AC-35: memory of each model in isolation (as in M0: a fresh profile, the page idle, one model worker, renderer process peak) ----------
-  // Ceilings: NFR-02 as amended in M8 from the M0 measurements (requirements.md, docs/DECISIONS.md M8-07).
-  const CEILING = { matcher: 340, depth: 620, regions: 1080 };
+  // Ceilings: NFR-02 as amended by the owner to the M8 measurements (requirements.md, docs/DECISIONS.md M8-07 and M8-12).
+  const CEILING = { matcher: 600, depth: 720, regions: 1450 };
   const synth = underwater(makeScene(1200, 800), { beta: [0.4, 0.08, 0.04], B: [0.02, 0.24, 0.38], z0: 2.0, gz: 1.4, gx: 0.3 });
   const synthB64 = Buffer.from(synth.data.buffer, synth.data.byteOffset, synth.data.length).toString('base64');
   out.isolated = {};
@@ -331,7 +331,7 @@ async function main() {
       const peak = si.summarize(t0, Date.now()), base = si.summarize(t0 - 2500, t0);
       const r = (s) => s.max_single_process_priv_MB.renderer || 0;
       out.isolated[kind] = { rendererPeakMB: r(peak), rendererIdleMB: r(base), ceilingMB: CEILING[kind], workMs: Math.round(res.ms), gpuProcessPeakMB: peak.by_type_priv_MB['gpu-process'] || 0 };
-      check(`AC-35: ${kind} alone, renderer process peak ${r(peak)} MB, NFR-02 ceiling ${CEILING[kind]} MB (M8 amendment from M0)`, r(peak) <= CEILING[kind], out.isolated[kind]);
+      check(`AC-35: ${kind} alone, renderer process peak ${r(peak)} MB, NFR-02 ceiling ${CEILING[kind]} MB (owner amendment to the M8 measurements)`, r(peak) <= CEILING[kind], out.isolated[kind]);
     } finally { si.stop(); await di.close(); }
   }
   out.totalSeconds = Math.round((Date.now() - tStart) / 1000);

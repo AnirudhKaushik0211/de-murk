@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T10:00:50.831Z",
+ "when": "2026-12-08T10:49:01.270Z",
  "checks": [
   {
    "name": "build scan clean",
@@ -9,7 +9,7 @@
   {
    "name": "server bound to 127.0.0.1",
    "ok": true,
-   "detail": "http://127.0.0.1:62875"
+   "detail": "http://127.0.0.1:51368"
   },
   {
    "name": "service worker controls the page",
@@ -239,10 +239,10 @@
    "ok": true,
    "detail": {
     "label": "colour chart",
-    "ms": 8395.199999988079,
-    "totalMs": 11893.099999964237,
+    "ms": 6094.400000035763,
+    "totalMs": 7825.800000011921,
     "coverage": 0.5570520833333333,
-    "loadMs": 2925
+    "loadMs": 1404.3999999761581
    }
   },
   {
@@ -345,36 +345,36 @@
    "ok": true
   },
   {
-   "name": "AC-35: matcher alone, renderer process peak 563.7 MB, NFR-02 ceiling 340 MB (M8 amendment from M0)",
-   "ok": false,
+   "name": "AC-35: matcher alone, renderer process peak 520.6 MB, NFR-02 ceiling 600 MB (owner amendment to the M8 measurements)",
+   "ok": true,
    "detail": {
-    "rendererPeakMB": 563.7,
+    "rendererPeakMB": 520.6,
     "rendererIdleMB": 0,
-    "ceilingMB": 340,
-    "workMs": 8925,
-    "gpuProcessPeakMB": 162.9
+    "ceilingMB": 600,
+    "workMs": 5947,
+    "gpuProcessPeakMB": 164.3
    }
   },
   {
-   "name": "AC-35: depth alone, renderer process peak 659.6 MB, NFR-02 ceiling 620 MB (M8 amendment from M0)",
-   "ok": false,
+   "name": "AC-35: depth alone, renderer process peak 697.2 MB, NFR-02 ceiling 720 MB (owner amendment to the M8 measurements)",
+   "ok": true,
    "detail": {
-    "rendererPeakMB": 659.6,
-    "rendererIdleMB": 58.4,
-    "ceilingMB": 620,
-    "workMs": 37224,
-    "gpuProcessPeakMB": 157.3
+    "rendererPeakMB": 697.2,
+    "rendererIdleMB": 65.8,
+    "ceilingMB": 720,
+    "workMs": 24317,
+    "gpuProcessPeakMB": 163.4
    }
   },
   {
-   "name": "AC-35: regions alone, renderer process peak 1152.9 MB, NFR-02 ceiling 1080 MB (M8 amendment from M0)",
-   "ok": false,
+   "name": "AC-35: regions alone, renderer process peak 1168 MB, NFR-02 ceiling 1450 MB (owner amendment to the M8 measurements)",
+   "ok": true,
    "detail": {
-    "rendererPeakMB": 1152.9,
-    "rendererIdleMB": 574.8,
-    "ceilingMB": 1080,
-    "workMs": 54034,
-    "gpuProcessPeakMB": 158.3
+    "rendererPeakMB": 1168,
+    "rendererIdleMB": 565.1,
+    "ceilingMB": 1450,
+    "workMs": 36110,
+    "gpuProcessPeakMB": 154.1
    }
   }
  ],
@@ -384,14 +384,14 @@
     "matcher",
     "depth"
    ],
-   "ms": 1659.6000000238419,
+   "ms": 2208.699999988079,
    "resumedChunks": 1,
    "rangeSupported": true,
-   "wallMs": 1993
+   "wallMs": 2532
   },
-  "matcherFirstRequestMs": 6364,
-  "matcherReadyMs": 5865.800000011921,
-  "matcherRequestMs": 579,
+  "matcherFirstRequestMs": 5173,
+  "matcherReadyMs": 4639,
+  "matcherRequestMs": 565,
   "depth": {
    "used": false,
    "reason": "the fit found no attenuation with distance in one colour channel",
@@ -401,10 +401,10 @@
    "r2": null,
    "patches": 0,
    "text": "Depth was not used for this photo: the fit found no attenuation with distance in one colour channel. The estimate is the one without depth.",
-   "ms": 85.19999998807907,
-   "modelMs": 5578.199999988079,
-   "totalMs": 7032.899999976158,
-   "inferMs": 6946.299999952316,
+   "ms": 55.69999998807907,
+   "modelMs": 3916.399999976158,
+   "totalMs": 5139,
+   "inferMs": 5082.5,
    "width": 518,
    "height": 350
   },
@@ -412,50 +412,50 @@
    "ids": [
     "regions"
    ],
-   "ms": 6014.599999964237,
+   "ms": 3480,
    "resumedChunks": 0,
    "rangeSupported": true,
-   "wallMs": 6207
+   "wallMs": 3577
   },
   "segmentFirst": {
    "label": "colour chart",
-   "ms": 8395.199999988079,
-   "totalMs": 11893.099999964237,
+   "ms": 6094.400000035763,
+   "totalMs": 7825.800000011921,
    "coverage": 0.5570520833333333,
-   "loadMs": 2925
+   "loadMs": 1404.3999999761581
   },
   "segmentSecond": {
    "label": "diver",
-   "ms": 8274.5,
-   "totalMs": 8616,
+   "ms": 4910.899999976158,
+   "totalMs": 5072.399999976158,
    "coverage": 0,
    "loadMs": 0
   }
  },
  "memory": {
   "matcher": {
-   "rendererPeakMB": 714.7,
-   "rendererBeforeMB": 219.6,
-   "addedMB": 495.1,
-   "totalPrivatePeakMB": 1195.3,
-   "gpuProcessPeakMB": 204.5,
-   "samples": 17
+   "rendererPeakMB": 686.6,
+   "rendererBeforeMB": 226.8,
+   "addedMB": 459.8,
+   "totalPrivatePeakMB": 1111.4,
+   "gpuProcessPeakMB": 202.3,
+   "samples": 16
   },
   "depth": {
-   "rendererPeakMB": 701.7,
-   "rendererBeforeMB": 566.3,
-   "addedMB": 135.4,
-   "totalPrivatePeakMB": 1111.9,
-   "gpuProcessPeakMB": 203.8,
-   "samples": 24
+   "rendererPeakMB": 651.6,
+   "rendererBeforeMB": 624.2,
+   "addedMB": 27.4,
+   "totalPrivatePeakMB": 1047.2,
+   "gpuProcessPeakMB": 195.2,
+   "samples": 18
   },
   "regions": {
-   "rendererPeakMB": 2414,
-   "rendererBeforeMB": 1038,
-   "addedMB": 1376,
-   "totalPrivatePeakMB": 2706.1,
-   "gpuProcessPeakMB": 225.6,
-   "samples": 54
+   "rendererPeakMB": 2474.7,
+   "rendererBeforeMB": 1046.6,
+   "addedMB": 1428.1,
+   "totalPrivatePeakMB": 2788.8,
+   "gpuProcessPeakMB": 225,
+   "samples": 39
   }
  },
  "device": {
@@ -472,27 +472,27 @@
  },
  "isolated": {
   "matcher": {
-   "rendererPeakMB": 563.7,
+   "rendererPeakMB": 520.6,
    "rendererIdleMB": 0,
-   "ceilingMB": 340,
-   "workMs": 8925,
-   "gpuProcessPeakMB": 162.9
+   "ceilingMB": 600,
+   "workMs": 5947,
+   "gpuProcessPeakMB": 164.3
   },
   "depth": {
-   "rendererPeakMB": 659.6,
-   "rendererIdleMB": 58.4,
-   "ceilingMB": 620,
-   "workMs": 37224,
-   "gpuProcessPeakMB": 157.3
+   "rendererPeakMB": 697.2,
+   "rendererIdleMB": 65.8,
+   "ceilingMB": 720,
+   "workMs": 24317,
+   "gpuProcessPeakMB": 163.4
   },
   "regions": {
-   "rendererPeakMB": 1152.9,
-   "rendererIdleMB": 574.8,
-   "ceilingMB": 1080,
-   "workMs": 54034,
-   "gpuProcessPeakMB": 158.3
+   "rendererPeakMB": 1168,
+   "rendererIdleMB": 565.1,
+   "ceilingMB": 1450,
+   "workMs": 36110,
+   "gpuProcessPeakMB": 154.1
   }
  },
- "totalSeconds": 280,
- "serverRequests": 507
+ "totalSeconds": 200,
+ "serverRequests": 505
 }

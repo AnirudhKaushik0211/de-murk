@@ -70,7 +70,7 @@
    "source": "huggingface.co/Xenova/all-MiniLM-L6-v2",
    "enables": "Understands loose wording such as \"it looks too sickly green\" and maps it to the fixed list of edits. It asks you when it is not sure. It never edits pixels.",
    "time": "well under 1 s per request after about 4 s of preparation the first time",
-   "memory": "about 0.6 GB of memory while it runs (M8 measurement: 576 MB for the browser tab process)",
+   "memory": "about 0.6 GB of memory while it runs (M8 measurements: 500 to 576 MB for the browser tab process)",
    "files": [
     {
      "path": "Xenova/all-MiniLM-L6-v2/config.json",
@@ -132,7 +132,7 @@
    "source": "huggingface.co/onnx-community/depth-anything-v2-small",
    "enables": "Estimates how far each part of the photo is from the camera, to refine the per-photo water-colour estimate. It is a toggle and the change report says whether it was used.",
    "time": "about 3 to 4 s per photo on a mid-range laptop processor",
-   "memory": "about 0.7 GB of memory while it runs (M8 measurement: 695 MB for the browser tab process)",
+   "memory": "about 0.7 GB of memory while it runs (M8 measurements: 646 to 704 MB for the browser tab process)",
    "files": [
     {
      "path": "onnx-community/depth-anything-v2-small/config.json",
@@ -179,7 +179,7 @@
    "source": "huggingface.co/Xenova/clipseg-rd64-refined",
    "enables": "Proposes a rough mask for a named subject such as \"the diver\" or \"coral\". You see it as an overlay, edit it, and only then apply a region edit to it.",
    "time": "slow: about 5 to 7 s per named subject on a mid-range laptop processor",
-   "memory": "large: about 1.2 GB of memory while it runs (M8 measurement: 1,156 MB for the browser tab process)",
+   "memory": "large: about 1.2 to 1.4 GB of memory while it runs (M8 measurements: 1,153 to 1,422 MB for the browser tab process)",
    "files": [
     {
      "path": "Xenova/clipseg-rd64-refined/config.json",
