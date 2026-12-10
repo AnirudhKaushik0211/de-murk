@@ -87,6 +87,7 @@ export function initReport(app) {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
   const base = () => (app.orig.name.replace(/\.[^.]+$/, '') || 'photo');
+  app.report = { refresh }; // M11: the landing examples refresh the report after an action
   $('report-refresh').addEventListener('click', refresh);
   $('report-html').addEventListener('click', () => { if (!report) return; download(`${base()}-change-report.html`, 'text/html', reportToHtml(report)); app.say('Change report downloaded as HTML. It contains numbers and text only, no photo.'); });
   $('report-json').addEventListener('click', () => { if (!report) return; download(`${base()}-change-report.json`, 'application/json', reportToJson(report)); app.say('Change report downloaded as JSON. It contains numbers and text only, no photo.'); });

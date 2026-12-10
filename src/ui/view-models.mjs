@@ -99,9 +99,24 @@ export async function initModels(app) {
     dlg.showModal();
     $('consent-no').focus();
   }
+  // M11: the landing examples ask for a download through this same dialog. settle() answers the waiting example; closing the dialog any other way (Cancel, Escape) answers no.
+  let waiting = null;
+  const settle = (ok) => { if (waiting) { const w = waiting; waiting = null; w(ok); } };
+  dlg.addEventListener('close', () => { if (dlg.returnValue !== 'ok') settle(false); });
   $('consent-no').addEventListener('click', () => { dlg.close('cancel'); app.say('Nothing was downloaded.'); $('model-download').focus(); });
-  $('consent-ok').addEventListener('click', () => { dlg.close('ok'); download(selected()); });
+  $('consent-ok').addEventListener('click', () => { const ids = selected(); dlg.close('ok'); download(ids).then(() => settle(ids.every((id) => installed.has(id)))); });
   $('model-download').addEventListener('click', () => askConsent().catch((e) => app.fail(e)));
+  // M11: for the landing examples. Resolves true when every listed part is installed (asking first if not), false when the user declines or the download fails.
+  app.models.sizeFor = async (ids) => (await manager.planFor(ids)).downloadBytes;
+  app.models.require = async (ids) => {
+    if (ids.every((id) => installed.has(id))) return true;
+    if (busy || waiting) { app.say('A download is already running.'); return false; }
+    for (const m of offered) rows.get(m.id).box.checked = ids.includes(m.id);
+    await updateTotal();
+    const answer = new Promise((resolve) => { waiting = resolve; });
+    await askConsent();
+    return answer;
+  };
   async function download(ids) {
     const ac = new AbortController();
     busy = ac;

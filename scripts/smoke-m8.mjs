@@ -46,6 +46,8 @@ async function main() {
   check('server bound to 127.0.0.1', srv.address === '127.0.0.1', srv.origin);
   const origin = srv.origin;
   const d = await openEdge({ downloadDir: DL });
+  // M11: Adjust and Advanced are closed by default; these checks drive the sliders and the mask tools, so the remembered state is set to open (the new smoke-m11 checks the defaults).
+  await d.addPreload("try { localStorage.setItem('uwe-adjust-open', '1'); localStorage.setItem('uwe-advanced-open', '1'); } catch (e) {}");
   const sampler = startSampler(d.dir, 250);
   out.device = { browser: d.version, os: `${os.type()} ${os.release()}`, cpu: os.cpus()[0].model, logicalCores: os.cpus().length, memoryGB: Math.round(os.totalmem() / 2 ** 30) };
   const ev = (s, ms) => d.evaluate(s, ms);
@@ -281,13 +283,15 @@ async function main() {
   out.isolated = {};
   for (const kind of ['matcher', 'regions']) {
     const di = await openEdge({});
+    // M11: the landing opens a sample photo, which starts the pipeline worker. This measurement is of one model worker in an idle page (as in M0 and M8), so the sample is blocked here.
+    await di.setBlocked(['*/data/samples/diver-on-reef.jpg']);
     const si = startSampler(di.dir, 200);
     try {
       await di.goto(origin + '/');
-      await di.waitFor(async () => (await di.evaluate("/^Ready/.test(document.getElementById('status').textContent)")) || null, 30000);
+      await di.waitFor(async () => (await di.evaluate("/^(Ready|Opened)/.test(document.getElementById('status').textContent) || document.getElementById('error').textContent !== ''")) || null, 30000);
       await di.evaluate(`(async () => { const { createManager } = await import('/src/models/manager.mjs'); const manifest = await (await fetch('/src/models/manifest.json')).json(); await createManager({ manifest, modelsUrl: location.origin + '/models/' }).install([${JSON.stringify(kind)}], { consent: true }); return true; })()`, 300000);
       await di.goto(origin + '/'); // a fresh page: the download buffers are gone, the files stay in the cache
-      await di.waitFor(async () => (await di.evaluate("/^Ready/.test(document.getElementById('status').textContent)")) || null, 30000);
+      await di.waitFor(async () => (await di.evaluate("/^(Ready|Opened)/.test(document.getElementById('status').textContent) || document.getElementById('error').textContent !== ''")) || null, 30000);
       await sleep(3000);
       const t0 = Date.now();
       const res = await di.evaluate(`(async () => {

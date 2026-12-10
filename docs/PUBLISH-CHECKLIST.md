@@ -57,7 +57,7 @@ Required: every line `PASS` and the last line `anonymous fetch ok`. The script s
 ## 6. Content review
 
 - [ ] README: read the lead and the results section. It must say what the benchmark found (four nulls), with no accuracy or AI-superiority claim. `docs/CLAIMS-LEDGER.md` lists every public claim with its evidence.
-- [ ] Screenshots in `docs/screenshots/` are made from the synthetic sample only (`data/samples/ATTRIBUTION.md`). `docs/m0-montage.png` and `docs/m0-lama.png` use one NOAA public-domain photograph (Wikimedia Commons); delete them if you want only synthetic images.
+- [ ] Screenshots in `docs/screenshots/` are made from the samples only (`data/samples/ATTRIBUTION.md`: the synthetic chart, and since M11 the public-domain NOAA photograph `data/samples/diver-on-reef.jpg`, licence checked on its Commons file page). `docs/m0-montage.png` and `docs/m0-lama.png` use one NOAA public-domain photograph (Wikimedia Commons); delete them if you want only synthetic images.
 - [ ] The planning documents (`requirements.md`, `design.md`, `eval-plan.md` in the `.agents` folder) are not in the repository, and the README says so. Copy `eval-plan.md` into `docs/` if you want the pre-registration public; check it first for anything you do not want public.
 - [x] `LICENSE` names "Anirudh Kaushik" as the copyright holder, and commits carry the AnirudhKaushik0211 noreply identity. Confirm both are what you want public.
 - [ ] Personal accounts only for both repositories and for GitHub Pages.

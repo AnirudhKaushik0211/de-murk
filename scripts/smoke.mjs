@@ -97,6 +97,8 @@ async function main() {
   const shot = async (name) => { if (process.argv.includes('--no-shots')) return name; const buf = await d.screenshot({ captureBeyondViewport: true }); fs.writeFileSync(path.join(SHOTS, name), buf); return name; };
   const ready = () => until("document.getElementById('status').textContent.startsWith('Ready') || document.getElementById('status').textContent.startsWith('Opened')");
 
+  // M11: Adjust and Advanced are closed by default; these checks drive the sliders and the mask tools, so the remembered state is set to open (the new smoke-m11 checks the defaults).
+  await d.addPreload("try { localStorage.setItem('uwe-adjust-open', '1'); localStorage.setItem('uwe-advanced-open', '1'); } catch (e) {}");
   await d.addPreload("window.__long = []; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__long.push(e.duration))).observe({ type: 'longtask', buffered: true }); } catch (e) {}");
 
   // ---------- load, service worker takes control, positive network check ----------

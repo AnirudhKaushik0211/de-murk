@@ -10,7 +10,14 @@ A private, on-device, reversible underwater photo editor. Your photo stays in th
 
 So the value of this tool is transparency, control and privacy. It makes no accuracy claim and no claim that AI makes photos better. The numbers are on the results page of the app (`results.html`) and in `docs/EVAL-REPORT.md`; the UIEB reference images are the best existing output among 12 methods, not ground truth, and the benchmark says nothing about real users.
 
-![The editor after Auto-correct](docs/screenshots/lite-1400-2-auto-corrected.png)
+**The first screen.** The page opens on a sample underwater photo (a public-domain NOAA photograph of a diver over a reef with orange sponges, `data/samples/ATTRIBUTION.md`) with the phrase box in front, a line saying that edits run on this device, and three one-click examples:
+- **Less green water** runs at once with no download: the phrase box moves the fixed colour filters, and the change report below the examples lists what moved. On this blue-green sample the cast moves towards blue.
+- **Select the orange sponge** needs the Regions download (164.3 MB with its runtime the first time). The consent dialog shows the size and nothing is fetched until you agree. Regions is asked for "orange sponge" and proposes a rough mask; no pixel changes until you use it. (The plan was "Select the fish". On the public-domain photos tried, Regions found no usable fish mask in a photo whose diver was also small enough for one fill, so the example was changed to what this sample contains; see `docs/DECISIONS.md` M11-02.)
+- **Remove the diver** needs Regions and object removal (372.7 MB the first time, after the same consent dialog). Regions is asked for "scuba diver", then the generative confirmation dialog opens. New pixels are made up only after you confirm, and they are hatched on the preview and listed in the report.
+
+"Use your own photo" (or dropping a file on the preview) replaces the sample at any time. The sliders sit in the **Adjust** panel, closed by default (the browser remembers whether you left it open); masks, reference match, looks, sets and the water-colour estimate are under **Advanced**. The header links to the results page: "What we measured, and what didn't work".
+
+![The first screen: the sample photo, the phrase box and the three examples](docs/screenshots/m11-1400-landing.png)
 
 ## Levels
 - **Lite** (default, nothing to download). Image processing with fixed filters: red recovery, white balance, channel stretch, dehaze, exposure, contrast and saturation. Auto-correct picks starting values from the photo and moves the sliders so that you can take over. A phrase box reads simple requests with fixed rules ("less green", "a bit more contrast") and moves the same sliders. Masks, region edits, a reference match, saved looks, photo sets and a change report are all Lite. Lite is not AI.
@@ -28,6 +35,7 @@ node scripts/check-imports.mjs  # import-graph and lockdown-first lint
 node scripts/build.mjs          # writes dist/ (with an offline file list) and scans it
 node scripts/smoke.mjs          # headless Edge or Chrome checks, screenshots in docs/screenshots/
 node scripts/smoke-m10.mjs      # offline shell, CSP, results page, accessibility scan
+node scripts/smoke-m11.mjs      # the landing: sample, examples, consent first, Adjust panel (add --with-models to run the model examples)
 ```
 The model files are not in the repository. To try the optional downloads locally, put them in a `models/` folder (git-ignored; layout `<repo>/<file>`, see `models/README.md`) and run `node scripts/split-models.mjs` once to write the 64 MB parts that the manifest lists.
 
@@ -51,7 +59,7 @@ This project: MIT (`LICENSE`). Bundled libraries (Transformers.js with ONNX Runt
 ## Layout
 - `index.html`, `results.html`, `css/`, `sw.js`: the page, the results page and the service worker (network gate and offline shell).
 - `src/core`: colour maths, statistics, edit-state schema, errors. `src/pipeline`: analysis and filters. `src/workers`: lockdown and the pipeline worker. `src/ui`: page code. `src/lang`, `src/ai`, `src/models`, `src/generative`: the phrase box, the optional model clients and the model manager. All of `core` and `pipeline` is free of browser APIs, so Node tests run the same code. The product name is the constant `PRODUCT_NAME` in `src/ui/strings.mjs`; `src/hosting.mjs` names the folder of the model files.
-- `scripts/`: server, build, manifest and split tools, scans, browser checks. `test/`: Node tests. `eval/`: the evaluation harness and its records. `data/`: the synthetic sample and `results.json`.
+- `scripts/`: server, build, manifest and split tools, scans, browser checks. `test/`: Node tests. `eval/`: the evaluation harness and its records. `data/`: the samples (a synthetic chart and one public-domain NOAA photograph, see `data/samples/ATTRIBUTION.md`) and `results.json`.
 - `docs/`: decisions, evaluation report, data usage, claims ledger, third-party licences, publish checklist, spike report, screenshots and verification records. `spike/`: M0 feasibility code, not product code.
 - The design, requirements and evaluation plan live in a planning folder next to this repository and are not part of it.
 

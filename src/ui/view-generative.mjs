@@ -89,6 +89,7 @@ export function initGenerative(app) {
       app.diagnostics.lastFill = { ms: r.ms, loadMs: r.loadMs, totalMs: performance.now() - t0, coverage: prep.coverage, win: prep.win, generatedFraction: done.generatedFraction, regions: done.regions };
       $('gen-info').textContent = `Done in ${Math.round((performance.now() - t0) / 1000)} s. ${(done.generatedFraction * 100).toFixed(1)} % of the photo is now generated and hatched on the preview. Show original brings back the photo as opened.`;
       app.say('The fill is done. The new area is hatched on the preview.');
+      app.emit('generated', { fraction: done.generatedFraction });
     } catch (e) {
       if (e && e.code === 'E_CANCELLED') { $('gen-info').textContent = 'Cancelled. Nothing was changed.'; app.say('Cancelled. Nothing was changed.'); }
       else { $('gen-info').textContent = ''; app.fail(e instanceof UweError || (e && e.code) ? e : new Error('The fill could not be made. Your photo is unchanged.')); }

@@ -44,6 +44,8 @@ async function main() {
   check('server bound to 127.0.0.1', srv.address === '127.0.0.1', srv.origin);
   const origin = srv.origin;
   const d = await openEdge({ downloadDir: DL });
+  // M11: Adjust and Advanced are closed by default; these checks drive the sliders and the mask tools, so the remembered state is set to open (the new smoke-m11 checks the defaults).
+  await d.addPreload("try { localStorage.setItem('uwe-adjust-open', '1'); localStorage.setItem('uwe-advanced-open', '1'); } catch (e) {}");
   out.device = { browser: d.version, os: `${os.type()} ${os.release()}`, cpu: os.cpus()[0].model, logicalCores: os.cpus().length, memoryGB: Math.round(os.totalmem() / 2 ** 30) };
   const ev = (s, ms) => d.evaluate(s, ms);
   const until = async (expr, ms = 30000, step = 100) => d.waitFor(async () => { const v = await ev(expr); return v || null; }, ms, step);
@@ -204,18 +206,22 @@ async function main() {
   for (const kind of ['lama']) { // the language model left the product in M10; its memory record stays in the earlier m9-smoke-edge.json (git history)
     const prof = path.join(TMP, `profile-m9-${kind}-${Date.now()}`);
     const d0 = await openEdge({ userDataDir: prof });
+    // M11: the landing opens a sample photo, which starts the pipeline worker. This measurement is of one model worker in an idle page (as in M0 and M8), so the sample is blocked here.
+    await d0.setBlocked(['*/data/samples/diver-on-reef.jpg']);
     try {
       await d0.goto(origin + '/');
-      await d0.waitFor(async () => (await d0.evaluate("/^Ready/.test(document.getElementById('status').textContent)")) || null, 30000);
+      await d0.waitFor(async () => (await d0.evaluate("/^(Ready|Opened)/.test(document.getElementById('status').textContent) || document.getElementById('error').textContent !== ''")) || null, 30000);
       await d0.evaluate('navigator.serviceWorker.ready.then(() => true)');
       await d0.evaluate(`(async () => { const { createManager } = await import('/src/models/manager.mjs'); const manifest = await (await fetch('/src/models/manifest.json')).json(); await createManager({ manifest, modelsUrl: location.origin + '/models/' }).install([${JSON.stringify(kind === 'llm' ? 'llm-f16' : 'lama')}], { consent: true }); return true; })()`, 900000);
     } finally { await d0.close(); }
     await sleep(2000);
     const di = await openEdge({ userDataDir: prof });
+    // M11: the landing opens a sample photo, which starts the pipeline worker. This measurement is of one model worker in an idle page (as in M0 and M8), so the sample is blocked here.
+    await di.setBlocked(['*/data/samples/diver-on-reef.jpg']);
     const si = startSampler(di.dir, 200);
     try {
       await di.goto(origin + '/');
-      await di.waitFor(async () => (await di.evaluate("/^Ready/.test(document.getElementById('status').textContent)")) || null, 30000);
+      await di.waitFor(async () => (await di.evaluate("/^(Ready|Opened)/.test(document.getElementById('status').textContent) || document.getElementById('error').textContent !== ''")) || null, 30000);
       await di.evaluate('navigator.serviceWorker.ready.then(() => true)');
       await sleep(6000); // the idle level is read from the 5.5 s before the work starts (the process sampler needs a few readings)
       const t0 = Date.now();

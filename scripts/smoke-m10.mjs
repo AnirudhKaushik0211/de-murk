@@ -106,7 +106,7 @@ async function main() {
   const down = await new Promise((resolve) => { fetch(origin + '/index.html', { signal: AbortSignal.timeout(2000) }).then(() => resolve(false), () => resolve(true)); });
   check('the server is stopped (a request from Node fails)', down);
   await d.goto(origin + '/');
-  const offReady = await until("/^Ready/.test(document.getElementById('status').textContent)", 20000);
+  const offReady = await until("/^(Ready|Opened)/.test(document.getElementById('status').textContent)", 20000);
   check('AC-01 offline: with the server stopped the page loads from the service worker cache', !!offReady && (await ev("document.getElementById('product-name').textContent")) === 'De-murk');
   await ev("document.getElementById('sample').click()");
   await waitStatus(/^Opened/);

@@ -1,0 +1,283 @@
+{
+ "when": "2026-12-10T07:29:32.736Z",
+ "checks": [
+  {
+   "name": "build scan clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the sample photo and its attribution are in the build and small",
+   "ok": true,
+   "detail": {
+    "size": 284934,
+    "sha256": "44471b25ab1e737916e5cee8706e95fe9f325e4d99bc5263b44d6894e9ed38b2"
+   }
+  },
+  {
+   "name": "server bound to 127.0.0.1",
+   "ok": true,
+   "detail": "http://127.0.0.1:63263"
+  },
+  {
+   "name": "first visit: the sample photo (diver-on-reef.jpg) opens by itself",
+   "ok": true,
+   "detail": "Opened diver-on-reef.jpg, 1280 by 851 pixels (1.1 megapixels). Decode 54 ms, analysis 190 ms."
+  },
+  {
+   "name": "first visit: the preview describes the sample and it is the edited view; the empty-state text is hidden",
+   "ok": true
+  },
+  {
+   "name": "first visit: the phrase box is enabled and the three examples are enabled",
+   "ok": true
+  },
+  {
+   "name": "the example buttons are labelled \"Select the orange sponge\" (the brief's \"Select the fish\" adapted to the sample, M11-02), \"Remove the diver\", \"Less green water\"",
+   "ok": true,
+   "detail": [
+    "Select the orange sponge",
+    "Remove the diver",
+    "Less green water"
+   ]
+  },
+  {
+   "name": "the model examples show the download size before anything is clicked; \"Less green water\" says no download",
+   "ok": true,
+   "detail": [
+    "Asks first, then downloads 164.3 MB once.",
+    "Asks first, then downloads 372.7 MB once.",
+    "Runs now. No download."
+   ]
+  },
+  {
+   "name": "the device line is on the page (\"Edits run on this device\")",
+   "ok": true
+  },
+  {
+   "name": "the header has the link \"What we measured, and what didn't work\" to results.html",
+   "ok": true,
+   "detail": "results.html"
+  },
+  {
+   "name": "\"Use your own photo\" is on the page with the file input",
+   "ok": true
+  },
+  {
+   "name": "every control has an accessible name",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "keyboard: Tab reaches the phrase box, then the three example buttons in order, within a few presses",
+   "ok": true,
+   "detail": {
+    "phrase": 3,
+    "phrase-apply": 1,
+    "try-sponge": 1,
+    "try-diver": 1,
+    "try-green": 1
+   }
+  },
+  {
+   "name": "the Adjust panel is closed by default and the sliders are not visible",
+   "ok": true
+  },
+  {
+   "name": "the Advanced panel is closed by default",
+   "ok": true
+  },
+  {
+   "name": "Adjust opens from the keyboard (Enter on the summary) and the sliders are usable",
+   "ok": true
+  },
+  {
+   "name": "a slider still changes the photo (contrast 0.3)",
+   "ok": true
+  },
+  {
+   "name": "the Adjust state is remembered locally across a reload (open now), and Advanced stays closed",
+   "ok": true
+  },
+  {
+   "name": "closing Adjust is remembered too (closed after reload)",
+   "ok": true
+  },
+  {
+   "name": "axe-core (landing (sample open, Adjust closed)): zero serious or critical violations",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "375 px: no horizontal scroll on the landing",
+   "ok": true
+  },
+  {
+   "name": "375 px: the example buttons and the phrase box fit the width",
+   "ok": true,
+   "detail": [
+    {
+     "i": "phrase",
+     "top": 922,
+     "left": 33,
+     "right": 249,
+     "h": 40
+    },
+    {
+     "i": "try-sponge",
+     "top": 970,
+     "left": 33,
+     "right": 247,
+     "h": 40
+    },
+    {
+     "i": "try-diver",
+     "top": 1048,
+     "left": 33,
+     "right": 189,
+     "h": 40
+    },
+    {
+     "i": "try-green",
+     "top": 1126,
+     "left": 33,
+     "right": 184,
+     "h": 40
+    },
+    {
+     "i": "preview",
+     "top": 338,
+     "left": 43,
+     "right": 317,
+     "h": 182
+    }
+   ]
+  },
+  {
+   "name": "\"Less green water\" runs without any download: the phrase is applied and the change report is shown",
+   "ok": true,
+   "detail": {
+    "ms": 875,
+    "via": "rules",
+    "model": []
+   }
+  },
+  {
+   "name": "\"Less green water\": the history has one edit (Undo is enabled) and the sliders moved",
+   "ok": true
+  },
+  {
+   "name": "\"Select the orange sponge\": the consent dialog opens first, names the size and the parts, before any model request",
+   "ok": true,
+   "detail": {
+    "title": "Download 164.3 MB?",
+    "list": "On-device runtime (needed once by any of the Standard downloads): 22.5 MB. Runs the downloaded files in this browser tab, on the processor (WebAssembly, one thr",
+    "requests": []
+   }
+  },
+  {
+   "name": "\"Select the orange sponge\": Cancel downloads nothing and the photo is unchanged",
+   "ok": true,
+   "detail": {
+    "requests": [],
+    "result": "Nothing was downloadedThe example did not run, and nothing in the photo was changed. You can choose it again at any time."
+   }
+  },
+  {
+   "name": "\"Remove the diver\": the consent dialog opens first, names the size and the parts, before any model request",
+   "ok": true,
+   "detail": {
+    "title": "Download 372.7 MB?",
+    "list": "On-device runtime (needed once by any of the Standard downloads): 22.5 MB. Runs the downloaded files in this browser tab, on the processor (WebAssembly, one thr",
+    "requests": []
+   }
+  },
+  {
+   "name": "\"Remove the diver\": the consent lists Regions (to find the diver) and object removal together",
+   "ok": true,
+   "detail": "On-device runtime (needed once by any of the Standard downloads): 22.5 MB. Runs the downloaded files in this browser tab, on the processor (WebAssembly, one thread). Licence: Apache-2.0 (Transformers.js) and MIT (ONNX Runtime Web).On-device runtime for object removal (ONNX Runtime Web loader with We"
+  },
+  {
+   "name": "\"Remove the diver\": Cancel downloads nothing and the photo is unchanged",
+   "ok": true,
+   "detail": {
+    "requests": [],
+    "result": "Nothing was downloadedThe example did not run, and nothing in the photo was changed. You can choose it again at any time."
+   }
+  },
+  {
+   "name": "Escape closes the consent dialog and counts as no (nothing downloaded)",
+   "ok": true
+  },
+  {
+   "name": "own photo: choosing a file replaces the sample and the editor works on it",
+   "ok": true
+  },
+  {
+   "name": "own photo: Auto-correct runs on it",
+   "ok": true
+  },
+  {
+   "name": "\"Use the sample photo\" brings the sample back",
+   "ok": true
+  },
+  {
+   "name": "the results link opens results.html with its numbers",
+   "ok": true
+  },
+  {
+   "name": "axe-core (results page): zero serious or critical violations",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "CSP: the shipped meta equals src/csp.mjs and script-src is 'self' 'wasm-unsafe-eval' only",
+   "ok": true,
+   "detail": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'"
+  },
+  {
+   "name": "the service worker and the CSP blocked nothing on the landing, the examples and the own-photo flow",
+   "ok": true,
+   "detail": {
+    "blocked": [],
+    "violations": []
+   }
+  },
+  {
+   "name": "zero third-party network requests in the whole session",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the app shell cache holds the sample photo and its attribution",
+   "ok": true,
+   "detail": [
+    "/data/samples/ATTRIBUTION.md",
+    "/data/samples/diver-on-reef.jpg",
+    "/data/samples/synthetic-reef.png"
+   ]
+  },
+  {
+   "name": "offline: with the server stopped the page loads and opens the sample from the cache",
+   "ok": true
+  },
+  {
+   "name": "offline: \"Less green water\" runs",
+   "ok": true
+  }
+ ],
+ "device": {
+  "browser": "Edg/158.0.4370.61",
+  "os": "Windows_NT 10.0.26200",
+  "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+  "logicalCores": 14
+ },
+ "axe": {
+  "landing (sample open, Adjust closed)": [],
+  "results page": []
+ },
+ "timings": {
+  "firstVisitToSampleOpenMs": 1019,
+  "lessGreenMs": 875
+ }
+}
