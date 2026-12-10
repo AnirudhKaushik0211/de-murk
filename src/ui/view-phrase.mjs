@@ -159,8 +159,9 @@ export function initPhrase(app) {
     heldPlan = null;
     if (via === 'matcher' && r.trace) app.diagnostics.lastTrace = r.trace;
     if (!r.plan.ops.length) { showResult(text, null, r); app.say(r.plan.unsupported.length ? 'Nothing was changed. See the list below the box.' : 'Nothing to change.'); return; }
-    execute(r.plan, text);
+    return execute(r.plan, text);
   }
+  app.phrase = { submit }; // M11: the landing examples send a phrase through the same path as the box
   $('phrase-form').addEventListener('submit', (e) => { e.preventDefault(); if (app.hasImage) submit(); });
   for (const b of document.querySelectorAll('.example')) b.addEventListener('click', () => { $('phrase').value = b.dataset.phrase; if (app.hasImage) submit(); });
   app.on('loaded', () => { chips.length = 0; renderChips(); $('plan-view').textContent = ''; $('clarify').textContent = ''; heldPlan = null; enable(); });

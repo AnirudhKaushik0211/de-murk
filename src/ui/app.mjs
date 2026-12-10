@@ -12,6 +12,7 @@ import { initModels } from './view-models.mjs';
 import { initStandard } from './view-standard.mjs';
 import { initWide } from './view-wide.mjs';
 import { initGenerative } from './view-generative.mjs';
+import { initLanding } from './view-landing.mjs';
 
 const $ = (id) => document.getElementById(id);
 const GROUPS = { cast: 'Colour cast', light: 'Light', colour: 'Colour' };
@@ -74,7 +75,7 @@ const canvas = $('preview');
 const ctx = canvas.getContext('2d');
 
 // What the view modules (masks, report, looks and sets, phrase box) can use. They never touch the history or the worker directly.
-const listeners = { loaded: [], state: [], draw: [] };
+const listeners = { loaded: [], state: [], draw: [], generated: [] };
 const app = {
   $, call, diagnostics,
   say: (m) => say(m), fail: (e) => fail(e), clearError: () => clearError(),
@@ -290,6 +291,7 @@ async function openBuffer(buffer, name, via = null, initialState = null) {
 
 async function openFile(file) {
   if (!file) return;
+  userChose = true;
   const buf = await file.arrayBuffer();
   await openBuffer(buf, file.name);
 }
@@ -370,6 +372,7 @@ async function exportPhoto(ev) {
 }
 
 async function loadSample() {
+  userChose = true;
   clearError();
   say('Loading the synthetic sample...');
   try {
@@ -379,11 +382,28 @@ async function loadSample() {
   } catch (e) { fail(e); }
 }
 
+// M11: the landing opens on a public-domain NOAA photograph (data/samples/ATTRIBUTION.md), so there is something to act on at once. A photo the user chose first is never replaced.
+let userChose = false;
+async function loadLandingSample(force = false) {
+  if (force) userChose = true;
+  clearError();
+  say('Loading the sample photo...');
+  try {
+    const res = await fetch('data/samples/diver-on-reef.jpg');
+    if (!res.ok) throw new Error('The sample photo could not be loaded. You can still open your own photo.');
+    const buf = await res.arrayBuffer();
+    if (userChose && !force) return;
+    await openBuffer(buf, 'diver-on-reef.jpg');
+  } catch (e) { fail(e); }
+}
+app.openLandingSample = () => loadLandingSample(true);
+
 // ---------- wiring ----------
 buildSliders();
 setControlsEnabled(false);
 $('file').addEventListener('change', (e) => openFile(e.target.files[0]));
 $('sample').addEventListener('click', loadSample);
+$('sample-photo').addEventListener('click', () => loadLandingSample(true));
 $('auto').addEventListener('click', autoCorrect);
 $('undo').addEventListener('click', undo);
 $('redo').addEventListener('click', redo);
@@ -441,4 +461,5 @@ initStandard(app);
 // M9: Wide. The language model for the phrase box and the generative object-removal mode; both appear only when their download is installed.
 initWide(app);
 initGenerative(app);
-say('Ready. Open a photo to begin.');
+initLanding(app);
+loadLandingSample();

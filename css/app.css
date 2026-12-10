@@ -45,14 +45,14 @@ h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
 }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.75rem 1rem; min-width: 0; }
 .col { display: contents; min-width: 0; }
-.area-actions { order: 1; }
-.area-stage { order: 2; }
-.area-phrase { order: 3; }
+.area-stage { order: 1; }
+.area-phrase { order: 2; }
+.area-actions { order: 3; }
 .area-sliders { order: 4; }
-.area-masks { order: 5; }
+.area-advanced { order: 7; }
 .area-report { order: 6; }
-.area-set { order: 7; }
-.area-estimate { order: 8; }
+
+
 .area-export { order: 9; }
 .area-about { order: 10; }
 .layout { grid-template-columns: minmax(0, 1fr); }
@@ -167,3 +167,14 @@ dialog::backdrop { background: rgba(18, 34, 43, 0.45); }
 .results h2 { font-size: 1.15rem; margin-top: 0; }
 caption { text-align: left; font-size: 0.875rem; color: var(--muted); padding: 0.25rem 0; }
 a { color: var(--accent); }
+
+/* M11: AI-first landing */
+.try-list { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.4rem; }
+.try-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; }
+button.try { font-weight: 600; }
+.try-result { border: 2px solid var(--accent); border-radius: 0.4rem; background: #eef6f9; padding: 0.4rem 0.7rem; margin: 0.5rem 0; }
+.try-result p { margin: 0.2rem 0; }
+.try-result ul { margin: 0.2rem 0; padding-left: 1.2rem; }
+details.panel > summary { font-size: 1.1rem; font-weight: 700; }
+#adjust-panel > summary { font-size: 1.1rem; font-weight: 700; min-height: 2.5rem; display: flex; align-items: center; }
+details.panel > section.panel { margin-top: 0.75rem; }

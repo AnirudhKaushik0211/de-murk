@@ -1,30 +1,34 @@
 {
- "buildHash": "bb63359d8bd9ff5d",
- "fileCount": 67,
+ "buildHash": "b14ff2e84c874c48",
+ "fileCount": 69,
  "files": {
   "LICENSE": {
    "size": 1073,
    "sha256": "d9bb01b0eddc9896ed6289d41a26ecaaac3ddeed390afe2158a141bcf670ec86"
   },
   "css/app.css": {
-   "size": 9757,
-   "sha256": "a8fe26363c066f0912f637c5a8d07c675a1d3c5e43e1d7d3887af9d3bd71b8f2"
+   "size": 10422,
+   "sha256": "ff95987923cb2697ee18a7f797c475d50f858696b32fb778eac947d03bbe85ce"
   },
   "data/results.json": {
    "size": 8069,
    "sha256": "64df84794464596233b35023f103a582ff36a8a850b4628e41ed99c2585ef224"
   },
   "data/samples/ATTRIBUTION.md": {
-   "size": 327,
-   "sha256": "5ad76ef351a6a36e005dcef8aa7c76d068f523694f85ec05a1129db6c8a3b473"
+   "size": 1355,
+   "sha256": "7f8079aab5d689a68771460c06db754072fd2a6c3b0058d50135740704eaeb9e"
+  },
+  "data/samples/diver-on-reef.jpg": {
+   "size": 284934,
+   "sha256": "44471b25ab1e737916e5cee8706e95fe9f325e4d99bc5263b44d6894e9ed38b2"
   },
   "data/samples/synthetic-reef.png": {
    "size": 82562,
    "sha256": "66cce4b308bf8520aa66f08390d65c16870e630437ad23ede0abe07e8c62a44d"
   },
   "index.html": {
-   "size": 20232,
-   "sha256": "5d9025e054655750a6de2cc562c60fe689b097d5b6719b297680328a1f5dbf79"
+   "size": 21687,
+   "sha256": "ae6c1d3d72dfdd2b2ff0b4f75b053928c6e64b56f6911f114396ca6a3fdfc19b"
   },
   "results.html": {
    "size": 3699,
@@ -175,8 +179,8 @@
    "sha256": "007f2602bfc537fc3c26c1066306b88e9f67d15d9c714c8cd97a9527606f8c35"
   },
   "src/ui/app.mjs": {
-   "size": 20808,
-   "sha256": "4d111927a32eb8e0e0b900f85f418c612ce2ab9d7f14d95c8a2b9488b146f7b7"
+   "size": 21721,
+   "sha256": "61709586b1963e6c12bc93aee8dd2cb412093788c6be811d0d0487387dee30a0"
   },
   "src/ui/model-clients.mjs": {
    "size": 4258,
@@ -195,24 +199,28 @@
    "sha256": "c4d8fac274a9f034140f4b1c38faf8c6416976398fa83073efca71921e648b85"
   },
   "src/ui/view-generative.mjs": {
-   "size": 8762,
-   "sha256": "b774599bceb1899a7e9cf84c3fc88bdd962905d9bb7c19723c7c2f224f90d8be"
+   "size": 8829,
+   "sha256": "3d410225bd30274f96836c86c97742a9dd7eb372f53264a70b4c0c420e8ea43e"
+  },
+  "src/ui/view-landing.mjs": {
+   "size": 8607,
+   "sha256": "9dd570239eed7bcdb25d0fc5fd38686130bd9847ff883d8c0782160749aeb52c"
   },
   "src/ui/view-masks.mjs": {
    "size": 20785,
    "sha256": "cb91bbf2bc3524d8e7d961f9184a766b9a88d97cb57d0452d7e12a2050057cc3"
   },
   "src/ui/view-models.mjs": {
-   "size": 10897,
-   "sha256": "4799d51958d90a3bef6317513dbf5f409455b21d03c39d4be7698f40378e2cbd"
+   "size": 11995,
+   "sha256": "b22115fa18e722023097f3a33977060dacc3b8bb084ac26a9a56a1ebb3aec002"
   },
   "src/ui/view-phrase.mjs": {
-   "size": 11081,
-   "sha256": "57cc8290e0fc8824a18f9dba4b4a15fd59630292b3e3264061667c0166c0f606"
+   "size": 11191,
+   "sha256": "beacc513ad82b5a9d2e39eacabe668ab9d8247199d272a869a3dca63ef02fd1d"
   },
   "src/ui/view-report.mjs": {
-   "size": 6521,
-   "sha256": "627ef6e7f2ab8112c3d3e803d84928713cc873a42070790a7c8afccedadf2cac"
+   "size": 6613,
+   "sha256": "0c0e4ff88f87f37b880dd0d627b5556cad6e5c2f81835ce18b6dd78b59ccdce6"
   },
   "src/ui/view-set.mjs": {
    "size": 13107,
@@ -236,7 +244,7 @@
   },
   "sw.js": {
    "size": 4482,
-   "sha256": "0057ea97421a48fa91f055a3ed7f07a34be09e0209a1ec5addbc4c16bf0f45e3"
+   "sha256": "06597fe35f47d0ec43309f6109e191190af1c99b0689d0f941bf5f14ebda884d"
   },
   "vendor/MANIFEST.json": {
    "size": 2092,
